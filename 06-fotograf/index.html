@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мария Ветрова — свадебный фотограф</title>
+<meta name="description" content="Свадебный и семейный фотограф. Живые кадры без постановки. Готовые фото через 3 недели.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Raleway:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #FFFFFF; --kit-ink: #000000; --kit-accent: #000000; --kit-on-accent: #FFFFFF;
+    --kit-font: "Raleway", system-ui, sans-serif; --kit-display: "Prata", Georgia, serif;
+    --white: #FFFFFF; --black: #000000; --grey: #8C8579; --line: #E2DED8; --blush: #E8D5CF;
+    --display: "Prata", Georgia, serif; --body: "Raleway", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--black); font: 17px/1.7 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; margin: 0; }
+  h2 { font-size: clamp(34px, 5vw, 64px); margin-bottom: 40px; }
+  section { padding: 110px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+  .logo { font-family: var(--display); font-size: 22px; text-decoration: none; }
+  .links { display: flex; gap: 32px; font-size: 15px; }
+  .links a { text-decoration: none; color: var(--grey); }
+  .links a:hover { color: var(--black); }
+  .btn { display: inline-block; padding: 15px 30px; background: var(--black); color: var(--white); text-decoration: none; font-weight: 600; font-size: 15px; transition: background .25s, color .25s; border: 1px solid var(--black); }
+  .btn:hover { background: var(--white); color: var(--black); }
+  .btn.out { background: var(--white); color: var(--black); }
+  .btn.out:hover { background: var(--black); color: var(--white); }
+
+  /* Главный экран: затвор камеры открывается и показывает кадр */
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; padding: 32px 0 110px; }
+  .hero .frame { aspect-ratio: 5 / 4; }
+  .hero h1 { font-size: clamp(44px, 5.4vw, 80px); }
+  .hero p { color: var(--grey); max-width: 26em; margin: 28px 0 36px; }
+  .frame { position: relative; aspect-ratio: 4 / 5; background: linear-gradient(165deg, #D9D2C7 0%, #A79E91 55%, #6E665B 100%); overflow: hidden; }
+  .frame span { position: absolute; left: 20px; bottom: 16px; color: var(--white); font-size: 14px; }
+  .shutter { position: absolute; inset: 0; background: var(--black); -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0, transparent var(--r), #000 calc(var(--r) + 1px)); mask: radial-gradient(circle at 50% 50%, transparent 0, transparent var(--r), #000 calc(var(--r) + 1px)); animation: open 1.4s .3s cubic-bezier(.7,0,.2,1) forwards; --r: 0%; }
+  @property --r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+  @keyframes open { to { --r: 150%; } } /* 150%: затвор открывается полностью и в углах кадра */
+  .blades { position: absolute; inset: 0; pointer-events: none; animation: spin 1.4s .3s cubic-bezier(.7,0,.2,1) forwards; opacity: 1; }
+  .blades i { position: absolute; left: 50%; top: 50%; width: 140%; height: 140%; transform-origin: 0 0; border-left: 1px solid rgba(255,255,255,.18); transform: rotate(calc(var(--k) * 60deg)); }
+  @keyframes spin { to { transform: rotate(60deg); opacity: 0; } }
+  .meta { display: flex; gap: 22px; color: var(--grey); font-size: 14px; margin-top: 14px; }
+
+  .strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 0 28px; }
+  .strip div { flex: 0 0 clamp(220px, 28vw, 340px); aspect-ratio: 2 / 3; scroll-snap-align: start; background: linear-gradient(170deg, var(--a), var(--b)); display: grid; place-items: end start; padding: 14px; font-size: 13px; color: var(--white); filter: grayscale(1); transition: filter .4s; }
+  .strip div:hover, .strip div:focus { filter: none; }
+  .hint { color: var(--grey); font-size: 14px; }
+
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--black); }
+  .pack { padding: 36px 28px 36px 0; border-right: 1px solid var(--line); }
+  .pack + .pack { padding-left: 28px; }
+  .pack:last-child { border-right: 0; }
+  .pack h3 { font-size: 30px; }
+  .pack .sum { font-family: var(--display); font-size: 40px; margin: 14px 0; }
+  .pack ul { padding-left: 18px; color: var(--grey); margin: 0; }
+
+  .quote { background: var(--blush); }
+  .quote blockquote { margin: 0 auto; max-width: 860px; font-family: var(--display); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.3; }
+  .quote cite { display: block; margin-top: 24px; font-family: var(--body); font-style: normal; font-size: 15px; color: var(--grey); }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .about .ph { aspect-ratio: 1; background: linear-gradient(140deg, #CFC7BC, #8C8579); display: grid; place-items: end start; padding: 16px; color: var(--white); font-size: 14px; }
+  .about p { color: var(--grey); }
+
+  details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--display); font-size: 24px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--body); transition: transform .3s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--grey); max-width: 44em; margin: 10px 0 0; }
+
+  .contact { background: var(--black); color: var(--white); text-align: center; }
+  .contact h2 { font-size: clamp(40px, 7vw, 96px); }
+  .contact p { color: #B9B2A7; max-width: 30em; margin: -12px auto 36px; }
+  .contact .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact .btn { background: var(--white); color: var(--black); border-color: var(--white); }
+  .contact .btn.out { background: var(--black); color: var(--white); }
+  footer { background: var(--black); color: #B9B2A7; padding: 0 0 40px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .hero, .about { grid-template-columns: 1fr; }
+    .packs { grid-template-columns: 1fr; }
+    .pack, .pack + .pack { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    section { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  /* Узкие телефоны: компактная шапка */
+  @media (max-width: 480px) {
+    nav { gap: 12px; }
+    nav .btn { padding: 10px 14px; font-size: 14px; box-shadow: none; white-space: nowrap; }
+    .logo { font-size: 18px; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Мария Ветрова — свадебный фотограф">
+<meta property="og:description" content="Свадебный и семейный фотограф. Живые кадры без постановки. Готовые фото через 3 недели.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23000000'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#">Мария Ветрова</a>
+    <div class="links"><a href="#works">Работы</a><a href="#prices">Пакеты</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Узнать дату</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Ваша свадьба такой, какой она была</h1>
+      <p>Снимаю живые моменты без постановки: слёзы папы, смех друзей, первый танец. Готовые фотографии — через 3 недели.</p>
+      <a class="btn" href="#contact">Проверить свободную дату</a>
+    </div>
+    <div>
+      <div class="frame" role="img" aria-label="Главная фотография">
+        <span>Замените на свой лучший кадр</span>
+        <div class="shutter" aria-hidden="true"></div>
+        <div class="blades" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div>
+      </div>
+      <div class="meta"><span>Москва и область</span><span>Выезд по России</span><span>Сезон 2027 открыт</span></div>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="wrap">
+      <h2>Свадьбы этого сезона</h2>
+      <div class="strip" tabindex="0" aria-label="Галерея, листается вбок">
+        <div tabindex="0" style="--a:#D9D2C7;--b:#6E665B">Анна и Дмитрий</div>
+        <div tabindex="0" style="--a:#E8D5CF;--b:#9C7F76">Катя и Олег</div>
+        <div tabindex="0" style="--a:#C9D3D6;--b:#55656B">Лиза и Артём</div>
+        <div tabindex="0" style="--a:#E3DCCB;--b:#8A7B5A">Вера и Илья</div>
+        <div tabindex="0" style="--a:#D6C8C0;--b:#6B5850">Соня и Макс</div>
+      </div>
+      <p class="hint">Листайте вбок. Наведите на кадр, чтобы увидеть его в цвете.</p>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2>Пакеты</h2>
+      <div class="packs">
+        <div class="pack"><h3>Роспись</h3><div class="sum">25 000 ₽</div><ul><li>2 часа съёмки</li><li>150+ фотографий</li><li>Онлайн-галерея</li></ul></div>
+        <div class="pack"><h3>Полный день</h3><div class="sum">70 000 ₽</div><ul><li>До 10 часов: сборы, прогулка, банкет</li><li>600+ фотографий</li><li>20 кадров в ретуши</li></ul></div>
+        <div class="pack"><h3>Love story</h3><div class="sum">15 000 ₽</div><ul><li>1,5 часа на локации</li><li>80+ фотографий</li><li>Помогу с идеей и образами</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <blockquote>Пример отзыва: «Мы плакали, когда открыли галерею. На фотографиях — не позы, а мы настоящие».<cite>Анна и Дмитрий, свадьба в августе</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="ph" role="img" aria-label="Фото фотографа">Ваш портрет</div>
+      <div>
+        <h2>Обо мне</h2>
+        <p>Я снимаю свадьбы 9 лет и за сезон беру не больше 25 пар — чтобы на каждую хватало внимания.</p>
+        <p>На съёмке я почти незаметна: не командую и не прошу «улыбнуться в камеру». Вы проживаете день, а я его сохраняю.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <details><summary>Как забронировать дату?</summary><p>Подписываем договор онлайн и вносите предоплату 30%. Дата закрепляется за вами.</p></details>
+      <details><summary>Сколько ждать фотографии?</summary><p>Превью из 30 кадров — через 3 дня, всю съёмку — через 3 недели.</p></details>
+      <details><summary>Выезжаете в другие города?</summary><p>Да. Дорогу и проживание оплачивает пара, стоимость съёмки не меняется.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Расскажите о своём дне</h2>
+    <p>Напишите дату и город — отвечу, свободна ли я, и пришлю полное портфолио.</p>
+    <div class="actions"><a class="btn" href="https://t.me/username">Telegram</a><a class="btn out" href="https://wa.me/79990000000">WhatsApp</a><a class="btn out" href="mailto:mail@example.ru">Почта</a></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© Мария Ветрова</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Мария Ветрова, свадебный фотограф",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Узнать свободную дату",
+    formHint: "Дата и город свадьбы",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

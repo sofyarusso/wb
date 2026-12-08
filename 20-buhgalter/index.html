@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бухгалтер для ИП и ООО — Ирина Павлова</title>
+<meta name="description" content="Бухгалтерия для ИП и малого бизнеса: УСН, патент, сотрудники, отчётность. Фиксированная цена, ответ в чате за 2 часа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Цвета и шрифты меняются здесь */
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #F4F6F8; --kit-ink: #1F2A44; --kit-accent: #2BB673; --kit-on-accent: #FFFFFF;
+    --kit-font: "IBM Plex Sans", system-ui, sans-serif; --kit-display: "IBM Plex Sans", Georgia, serif;
+    --bg: #F4F6F8; --navy: #1F2A44; --navy-2: #2C3A5C; --green: #2BB673; --green-dark: #1E8A55; --white: #FFFFFF; --muted: #5E6878; --line: #DDE2E8; --paper: #FFFEFA;
+    --display: "IBM Plex Sans", system-ui, sans-serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--navy); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; margin: 0; letter-spacing: -.015em; }
+  h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 36em; margin: 0 0 40px; }
+  section { padding: 96px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; gap: 20px; }
+  .logo { font-weight: 700; font-size: 20px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo i { width: 30px; height: 30px; border-radius: 8px; background: var(--green); display: grid; place-items: center; color: var(--white); font-style: normal; font-family: var(--mono); font-weight: 600; font-size: 16px; }
+  .links { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--navy); }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; background: var(--green); color: var(--white); text-decoration: none; font-weight: 700; transition: background .2s; }
+  .btn:hover { background: var(--green-dark); }
+  .btn.ghost { background: var(--white); color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
+
+  /* Главный экран: из кассы печатается чек с итогом */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; padding: 48px 24px 96px; }
+  .hero h1 { font-size: clamp(38px, 5vw, 64px); }
+  .hero p { color: var(--muted); max-width: 30em; margin: 22px 0 32px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 40px; font-size: 15px; color: var(--muted); }
+  .trust b { color: var(--navy); }
+  .till { justify-self: center; width: 100%; max-width: 380px; }
+  .slot { height: 22px; background: var(--navy); border-radius: 12px 12px 4px 4px; position: relative; z-index: 2; box-shadow: 0 10px 20px rgba(31,42,68,.25); }
+  .slot::after { content: ""; position: absolute; left: 8%; right: 8%; top: 9px; height: 4px; border-radius: 2px; background: #0F1626; }
+  .receipt-clip { overflow: hidden; margin: -6px 6% 0; position: relative; z-index: 1; }
+  .receipt { background: var(--paper); font-family: var(--mono); font-size: 14px; padding: 22px 22px 30px; transform: translateY(-100%); animation: print 2.6s .4s steps(14, end) forwards; box-shadow: 0 16px 30px rgba(31,42,68,.12); position: relative; }
+  .receipt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: radial-gradient(circle 7px at 9px 7px, var(--bg) 6.5px, transparent 7px) 0 0 / 18px 7px repeat-x; }
+  @keyframes print { to { transform: translateY(0); } }
+  .receipt .c { text-align: center; }
+  .receipt hr { border: 0; border-top: 1.5px dashed #B9C0CA; margin: 12px 0; }
+  .receipt .r { display: flex; justify-content: space-between; gap: 12px; }
+  .receipt .tot { font-weight: 600; font-size: 18px; }
+  .receipt .ok { color: var(--green-dark); font-weight: 600; text-align: center; margin-top: 10px; opacity: 0; animation: show .4s 3.1s forwards; }
+  @keyframes show { to { opacity: 1; } }
+
+  /* Услуги */
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .svc div { background: var(--white); border-radius: 16px; padding: 26px; border: 1px solid var(--line); }
+  .svc h3 { font-size: 20px; margin-bottom: 6px; }
+  .svc p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Калькулятор стоимости */
+  .calc-wrap { background: var(--navy); color: var(--white); }
+  .calc-wrap .lead { color: #B6C0D4; }
+  .calc { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: start; }
+  .panel { background: var(--navy-2); border-radius: 20px; padding: clamp(22px, 3vw, 34px); display: grid; gap: 26px; }
+  .q > span { display: block; font-weight: 500; margin-bottom: 10px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg label { cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg i { display: block; font-style: normal; padding: 10px 16px; border-radius: 10px; background: rgba(255,255,255,.08); font-size: 15px; }
+  .seg input:checked + i { background: var(--green); color: var(--white); }
+  .seg input:focus-visible + i { outline: 3px solid var(--white); outline-offset: 2px; }
+  .range { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
+  .range input { width: 100%; accent-color: var(--green); }
+  .range output { font-family: var(--mono); font-size: 18px; min-width: 3ch; text-align: right; }
+  .sum { background: var(--white); color: var(--navy); border-radius: 20px; padding: 28px; position: sticky; top: 96px; }
+  .sum small { color: var(--muted); }
+  .sum output { display: block; font-family: var(--mono); font-weight: 600; font-size: clamp(36px, 4.4vw, 48px); line-height: 1.1; margin: 6px 0 18px; }
+  .sum ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; font-size: 15px; }
+  .sum li { padding-left: 24px; position: relative; }
+  .sum li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 7px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
+  .sum .btn { width: 100%; text-align: center; }
+
+  .get { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .chat { background: var(--white); border-radius: 22px; padding: 22px; border: 1px solid var(--line); display: grid; gap: 10px; font-size: 15px; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; }
+  .msg.me { background: #E6F7EE; justify-self: end; border-bottom-right-radius: 4px; }
+  .msg.her { background: var(--bg); border-bottom-left-radius: 4px; }
+  .msg small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .get ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+  .get li b { display: block; font-size: 18px; }
+  .get li span { color: var(--muted); font-size: 15px; }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+  .steps li { counter-increment: s; background: var(--white); border-radius: 16px; padding: 24px; border: 1px solid var(--line); }
+  .steps li::before { content: counter(s); font-family: var(--mono); font-weight: 600; color: var(--green-dark); display: block; font-size: 15px; margin-bottom: 10px; }
+  .steps h3 { font-size: 19px; margin-bottom: 6px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .guarantee { background: #E6F7EE; border-radius: 24px; padding: clamp(26px, 4vw, 44px); display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin-top: 56px; }
+  .guarantee b { width: 72px; height: 72px; border-radius: 50%; background: var(--green); color: var(--white); display: grid; place-items: center; font-size: 30px; }
+  .guarantee h3 { font-size: 24px; margin-bottom: 6px; }
+  .guarantee p { margin: 0; color: var(--muted); }
+
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  blockquote { margin: 0; background: var(--white); border-radius: 16px; padding: 24px; border: 1px solid var(--line); font-size: 16px; }
+  blockquote footer { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  details { background: var(--white); border-radius: 14px; padding: 18px 22px; margin-bottom: 10px; border: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--green-dark); font-family: var(--mono); font-size: 22px; line-height: 1; transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .contact { background: var(--navy); color: var(--white); }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .contact p { color: #B6C0D4; }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .contact dl { margin: 0; }
+  .contact dt { font-size: 14px; color: #8F9AB0; margin-top: 16px; }
+  .contact dd { margin: 2px 0 0; font-size: 19px; }
+  .site-footer { background: var(--navy); color: #8F9AB0; padding: 0 0 36px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--navy-2); padding-top: 22px; }
+
+  @media (max-width: 900px) {
+    .hero, .calc, .get, .contact .wrap { grid-template-columns: 1fr; }
+    .svc, .steps, .quotes { grid-template-columns: 1fr; }
+    .sum { position: static; }
+    .guarantee { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 14px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бухгалтер для ИП и ООО — Ирина Павлова">
+<meta property="og:description" content="Бухгалтерия для ИП и малого бизнеса: УСН, патент, сотрудники, отчётность. Фиксированная цена, ответ в чате за 2 часа.">
+<meta name="theme-color" content="#F4F6F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232BB673'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#"><i>₽</i>Ирина Павлова</a>
+    <div class="links"><a href="#services">Услуги</a><a href="#price">Стоимость</a><a href="#how">Как перейти</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Консультация</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Бухгалтерия для ИП, о которой можно не думать</h1>
+      <p>Веду учёт, считаю налоги и сдаю отчётность вовремя. Вы получаете календарь платежей и ответ на любой вопрос в чате за 2 часа.</p>
+      <div class="actions"><a class="btn" href="#price">Рассчитать стоимость</a><a class="btn ghost" href="#contact">Задать вопрос</a></div>
+      <div class="trust"><span><b>12 лет</b> в бухгалтерии</span><span><b>90+</b> клиентов на обслуживании</span><span><b>0 ₽</b> штрафов по нашей вине</span></div>
+    </div>
+    <div class="till" aria-hidden="true">
+      <div class="slot"></div>
+      <div class="receipt-clip">
+        <div class="receipt">
+          <div class="c">ИП ВАШЕ ДЕЛО<br>Отчёт за квартал</div>
+          <hr>
+          <div class="r"><span>Учёт доходов</span><span>✓</span></div>
+          <div class="r"><span>Налог УСН рассчитан</span><span>✓</span></div>
+          <div class="r"><span>Взносы оплачены</span><span>✓</span></div>
+          <div class="r"><span>Декларация сдана</span><span>✓</span></div>
+          <div class="r"><span>Зарплата 3 сотр.</span><span>✓</span></div>
+          <hr>
+          <div class="r"><span>Штрафов</span><span>0,00</span></div>
+          <div class="r"><span>Ваше время</span><span>0 ч</span></div>
+          <hr>
+          <div class="r tot"><span>ИТОГО</span><span>ВСЁ СДАНО</span></div>
+          <div class="ok">Спасибо, что доверяете!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Что беру на себя</h2>
+      <p class="lead">Работаю с ИП и небольшими ООО на любом режиме налогообложения. Дистанционно, по всей России.</p>
+      <div class="svc">
+        <div><h3>Учёт и налоги</h3><p>Веду книгу доходов, считаю авансовые платежи, напоминаю о сроках.</p></div>
+        <div><h3>Отчётность</h3><p>Декларации, отчёты в налоговую и фонды. Сдаю электронно, вам не нужно никуда ехать.</p></div>
+        <div><h3>Сотрудники</h3><p>Оформление, зарплата, больничные, отпускные, кадровые документы.</p></div>
+        <div><h3>Открытие ИП</h3><p>Помогу выбрать систему налогообложения и сэкономить с первого дня.</p></div>
+        <div><h3>Восстановление учёта</h3><p>Разберу завалы за прошлые периоды и закрою долги перед налоговой.</p></div>
+        <div><h3>Общение с налоговой</h3><p>Отвечаю на требования, готовлю пояснения, сопровождаю проверки.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" class="calc-wrap">
+    <div class="wrap">
+      <h2>Сколько стоит</h2>
+      <p class="lead">Цена фиксированная и не растёт в отчётный сезон. Ответьте на три вопроса.</p>
+      <form class="calc" id="calc" onsubmit="return false">
+        <div class="panel">
+          <div class="q"><span>Форма бизнеса</span>
+            <div class="seg">
+              <label><input type="radio" name="form" value="0" checked><i>ИП</i></label>
+              <label><input type="radio" name="form" value="3000"><i>ООО</i></label>
+            </div>
+          </div>
+          <div class="q"><span>Система налогообложения</span>
+            <div class="seg">
+              <label><input type="radio" name="tax" value="2500"><i>Патент</i></label>
+              <label><input type="radio" name="tax" value="3500" checked><i>УСН «Доходы»</i></label>
+              <label><input type="radio" name="tax" value="5500"><i>УСН «Доходы минус расходы»</i></label>
+              <label><input type="radio" name="tax" value="9000"><i>ОСНО</i></label>
+            </div>
+          </div>
+          <div class="q"><span>Сотрудников</span>
+            <div class="range"><input type="range" id="staff" min="0" max="30" value="0" aria-label="Количество сотрудников"><output id="staffV">0</output></div>
+          </div>
+          <div class="q"><span>Операций по банку в месяц</span>
+            <div class="range"><input type="range" id="ops" min="0" max="300" step="10" value="30" aria-label="Операций по банку в месяц"><output id="opsV">30</output></div>
+          </div>
+        </div>
+        <div class="sum">
+          <small>Обслуживание в месяц</small>
+          <output id="total" aria-live="polite"></output>
+          <ul><li>Вся отчётность и налоги</li><li>Календарь платежей</li><li>Ответ в чате за 2 часа</li><li>Ответственность по договору</li></ul>
+          <a class="btn" href="#contact">Обсудить обслуживание</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap get">
+      <div class="chat" aria-hidden="true">
+        <div class="msg me">Ирина, клиент прислал деньги на карту, это нормально?<small>10:14</small></div>
+        <div class="msg her">Лучше на расчётный счёт: на карту — это риск блокировки. Пришлите скрин перевода, я учту доход и напишу, как оформить чек.<small>10:41</small></div>
+        <div class="msg me">Спасибо! А когда платить налог?<small>10:43</small></div>
+        <div class="msg her">До 28 числа, сумму и реквизиты уже прислала в календарь 👍<small>10:45</small></div>
+      </div>
+      <div>
+        <h2>Бухгалтер, который на связи</h2>
+        <p class="lead">Не нужно ждать ответа неделю или ловить бухгалтера по телефону.</p>
+        <ul>
+          <li><b>Ответ в чате за 2 часа</b><span>В рабочее время, в WhatsApp или Telegram</span></li>
+          <li><b>Календарь платежей</b><span>Заранее присылаю суммы и реквизиты — остаётся оплатить</span></li>
+          <li><b>Понятным языком</b><span>Объясняю без терминов, что и зачем нужно сделать</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Как перейти ко мне</h2>
+      <p class="lead">Переход от другого бухгалтера занимает около недели. Сама запрошу всё, что нужно.</p>
+      <ol class="steps">
+        <li><h3>Консультация</h3><p>Бесплатно разберу вашу ситуацию и назову цену.</p></li>
+        <li><h3>Договор</h3><p>Фиксируем объём работ, цену и ответственность.</p></li>
+        <li><h3>Проверка учёта</h3><p>Смотрю, что было сделано раньше, и нахожу ошибки.</p></li>
+        <li><h3>Работа</h3><p>Веду учёт, вы получаете календарь и спокойствие.</p></li>
+      </ol>
+      <div class="guarantee">
+        <b aria-hidden="true">✓</b>
+        <div><h3>Штрафы по моей вине оплачиваю сама</h3><p>Это прописано в договоре. Ответственность застрахована.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <h2>Отзывы</h2>
+      <div class="quotes" style="margin-top: 32px">
+        <blockquote>Перешла от бухгалтера, которая пропала в апреле. Ирина за неделю всё восстановила и сдала декларацию в срок.<footer>Елена, ИП, интернет-магазин</footer></blockquote>
+        <blockquote>Подсказала перейти на патент — экономлю 140 тысяч в год. Это больше, чем стоит её работа.<footer>Артур, ИП, автомастерская</footer></blockquote>
+        <blockquote>Я просто пересылаю документы в чат. Всё остальное — не моя головная боль.<footer>Виктория, ООО, кофейня</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <details><summary>Работаете удалённо?</summary><p>Да, с клиентами по всей России. Документы — через электронный документооборот и мессенджеры.</p></details>
+      <details><summary>Нужна ли мне 1С?</summary><p>Нет. Учёт веду в своей программе, вам ничего покупать не нужно.</p></details>
+      <details><summary>Что если у меня нет операций?</summary><p>Нулевая отчётность для ИП — 1 500 ₽ в месяц. Сдаю всё, чтобы не было штрафов.</p></details>
+      <details><summary>Можно разово — только декларацию?</summary><p>Да. Декларация УСН для ИП без сотрудников — от 3 000 ₽.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Расскажите о вашем бизнесе</h2>
+      <p>Первая консультация бесплатно. Напишите форму бизнеса и систему налогообложения — назову точную цену.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/79990000000">Написать в WhatsApp</a><a class="btn ghost" href="https://t.me/username">Telegram</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Почта</dt><dd><a href="mailto:mail@example.ru">mail@example.ru</a></dd>
+      <dt>Работаю</dt><dd>Пн–пт, 9:00–18:00 по Москве</dd>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© ИП Павлова И. С., ИНН 000000000000</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+  // Стоимость: режим налогообложения + доплата за ООО + сотрудники + банковские операции сверх 30
+  const calc = document.getElementById("calc");
+  const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+  function monthly(tax, form, staff, ops) {
+    return tax + form + staff * 700 + Math.max(0, ops - 30) * 25;
+  }
+  function update() {
+    const pick = n => +calc.querySelector(`input[name="${n}"]:checked`).value;
+    const staff = +document.getElementById("staff").value, ops = +document.getElementById("ops").value;
+    document.getElementById("staffV").textContent = staff;
+    document.getElementById("opsV").textContent = ops;
+    document.getElementById("total").textContent = fmt(monthly(pick("tax"), pick("form"), staff, ops));
+  }
+  calc.addEventListener("input", update);
+  update();
+  console.assert(monthly(3500, 0, 0, 30) === 3500 && monthly(5500, 3000, 2, 100) === 11650, "accounting price");
+</script>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Ирина Павлова, бухгалтер",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Получить консультацию",
+    formHint: "ИП или ООО, система налогообложения",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

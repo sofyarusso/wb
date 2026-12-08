@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ремонт квартир под ключ — бригада «Отвес»</title>
+<meta name="description" content="Ремонт квартир под ключ по фиксированной смете. Гарантия 3 года, фотоотчёт каждый день.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #D9D9D6; --kit-ink: #1A1A1A; --kit-accent: #FF6A13; --kit-on-accent: #1A1A1A;
+    --kit-font: "Manrope", system-ui, sans-serif; --kit-display: "Russo One", Georgia, serif;
+    --concrete: #D9D9D6; --light: #EDEDEA; --orange: #FF6A13; --black: #1A1A1A; --white: #FFFFFF; --muted: #55554F; --tape: #FFD100;
+    --display: "Russo One", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--concrete); color: var(--black); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; margin: 0; }
+  h2 { font-size: clamp(32px, 4.6vw, 54px); margin-bottom: 36px; }
+  section { padding: 96px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .logo { font-family: var(--display); font-size: 24px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo i { width: 14px; height: 26px; background: var(--orange); clip-path: polygon(50% 0, 100% 70%, 50% 100%, 0 70%); }
+  .links { display: flex; gap: 26px; font-size: 15px; font-weight: 600; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--black); }
+  .btn { display: inline-block; padding: 16px 28px; background: var(--orange); color: var(--black); text-decoration: none; font-weight: 800; border: 2px solid var(--black); transition: transform .15s, box-shadow .15s; box-shadow: 5px 5px 0 var(--black); }
+  .btn:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--black); }
+  .btn.white { background: var(--white); }
+
+  /* Главный экран: рулетка отмеряет ширину, затем слайдер «до/после» */
+  .hero { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; padding: 32px 0 96px; }
+  .hero h1 { font-size: clamp(40px, 5.6vw, 72px); }
+  .hero p { color: var(--muted); max-width: 30em; margin: 22px 0 32px; }
+  .tape { height: 26px; background: var(--tape); border: 2px solid var(--black); margin-bottom: 14px; position: relative; overflow: hidden; width: 0; animation: measure 1.2s .2s cubic-bezier(.6,0,.2,1) forwards;
+    background-image: repeating-linear-gradient(90deg, var(--black) 0 2px, transparent 2px 12px), repeating-linear-gradient(90deg, var(--black) 0 2px, transparent 2px 60px);
+    background-size: 100% 8px, 100% 16px; background-repeat: repeat-x; background-position: 0 0, 0 0; }
+  .tape::after { content: "6,2 м"; position: absolute; right: 8px; top: 2px; font-family: var(--display); font-size: 14px; opacity: 0; animation: show .3s 1.3s forwards; }
+  @keyframes measure { to { width: 100%; } }
+  @keyframes show { to { opacity: 1; } }
+
+  .ba { position: relative; aspect-ratio: 4 / 3; border: 2px solid var(--black); overflow: hidden; --pos: 50%; user-select: none; }
+  .ba .before, .ba .after { position: absolute; inset: 0; display: grid; place-items: end start; padding: 16px; font-weight: 800; }
+  .ba .before { background: repeating-linear-gradient(45deg, #9E9A90 0 18px, #8F8B81 18px 36px); color: var(--white); }
+  .ba .after { background: linear-gradient(160deg, #F4EFE6, #CBBBA2 70%, #A38D6D); clip-path: inset(0 0 0 var(--pos)); place-items: end end; }
+  .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: var(--orange); pointer-events: none; }
+  .ba .handle::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: var(--orange); border: 2px solid var(--black); display: grid; place-items: center; font-weight: 800; }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .ba-note { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+  .stripe { height: 18px; background: repeating-linear-gradient(-45deg, var(--black) 0 18px, var(--tape) 18px 36px); }
+
+  .calc { background: var(--white); border: 2px solid var(--black); padding: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .calc label { display: block; font-weight: 800; margin: 0 0 8px; }
+  .calc input[type="range"] { width: 100%; accent-color: var(--orange); }
+  .calc .val { font-family: var(--display); font-size: 22px; }
+  .calc fieldset { border: 0; padding: 0; margin: 24px 0 0; }
+  .calc legend { font-weight: 800; margin-bottom: 8px; }
+  .opts { display: grid; gap: 8px; }
+  .opts label { font-weight: 400; display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 2px solid var(--concrete); cursor: pointer; margin: 0; }
+  .opts label:has(input:checked) { border-color: var(--orange); background: #FFF3EB; }
+  .opts input { accent-color: var(--orange); }
+  .total { background: var(--black); color: var(--white); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+  .total output { display: block; font-family: var(--display); font-size: clamp(36px, 5vw, 56px); color: var(--orange); transition: transform .2s; }
+  .total small { color: #B5B5AF; }
+
+  .works { list-style: none; counter-reset: s; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 2px solid var(--black); background: var(--white); }
+  .works li { counter-increment: s; padding: 24px 20px; border-right: 2px solid var(--black); }
+  .works li:last-child { border-right: 0; }
+  .works li::before { content: counter(s); font-family: var(--display); font-size: 40px; color: var(--orange); display: block; }
+  .works h3 { font-size: 19px; margin: 6px 0; }
+  .works p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .why div { background: var(--light); border-left: 6px solid var(--orange); padding: 24px; }
+  .why h3 { font-size: 22px; margin-bottom: 6px; }
+  .why p { margin: 0; color: var(--muted); }
+
+  details { background: var(--white); border: 2px solid var(--black); padding: 18px 22px; margin-bottom: 10px; }
+  summary { cursor: pointer; list-style: none; font-weight: 800; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--display); color: var(--orange); transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .contact { background: var(--black); color: var(--white); }
+  .contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .contact p { color: #B5B5AF; }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .contact .btn { box-shadow: 5px 5px 0 var(--orange); border-color: var(--white); }
+  .contact dt { color: #B5B5AF; font-size: 14px; margin-top: 14px; }
+  .contact dd { margin: 2px 0 0; font-size: 20px; }
+  footer { background: var(--black); color: #B5B5AF; padding: 0 0 40px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .links { display: none; }
+    .hero, .calc, .contact .wrap { grid-template-columns: 1fr; }
+    .works { grid-template-columns: 1fr; }
+    .works li { border-right: 0; border-bottom: 2px solid var(--black); }
+    .works li:last-child { border-bottom: 0; }
+    .why { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  /* Узкие телефоны: компактная шапка */
+  @media (max-width: 480px) {
+    nav { gap: 12px; }
+    nav .btn { padding: 10px 14px; font-size: 14px; box-shadow: none; white-space: nowrap; }
+    .logo { font-size: 18px; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ремонт квартир под ключ — бригада «Отвес»">
+<meta property="og:description" content="Ремонт квартир под ключ по фиксированной смете. Гарантия 3 года, фотоотчёт каждый день.">
+<meta name="theme-color" content="#D9D9D6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FF6A13'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#"><i></i>Отвес</a>
+    <div class="links"><a href="#calc">Калькулятор</a><a href="#steps">Этапы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Вызвать замерщика</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Ремонт квартиры по смете, которая не растёт</h1>
+      <p>Своя бригада, фиксированная цена в договоре, фотоотчёт каждый день. Гарантия на работы — 3 года.</p>
+      <a class="btn" href="#calc">Рассчитать стоимость</a>
+    </div>
+    <div>
+      <div class="tape" aria-hidden="true"></div>
+      <div class="ba" id="ba">
+        <div class="before">До</div>
+        <div class="after">После</div>
+        <div class="handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Сравнить фото до и после ремонта">
+      </div>
+      <p class="ba-note">Двигайте ползунок, чтобы сравнить. Замените на свои фото объекта.</p>
+    </div>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <section id="calc">
+    <div class="wrap">
+      <h2>Сколько будет стоить</h2>
+      <form class="calc" id="calcForm" onsubmit="return false">
+        <div>
+          <label for="area">Площадь квартиры: <span class="val" id="areaVal">50</span> м²</label>
+          <input type="range" id="area" min="20" max="200" step="1" value="50">
+          <fieldset>
+            <legend>Тип ремонта</legend>
+            <div class="opts">
+              <label><input type="radio" name="type" value="6500"> Косметический — от 6 500 ₽/м²</label>
+              <label><input type="radio" name="type" value="12000" checked> Капитальный — от 12 000 ₽/м²</label>
+              <label><input type="radio" name="type" value="18000"> Дизайнерский — от 18 000 ₽/м²</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="total">
+          <div><small>Примерная стоимость работ</small><output id="sum" for="area" aria-live="polite">600 000 ₽</output><small>Без учёта черновых и чистовых материалов. Точную смету составим после бесплатного замера.</small></div>
+          <a class="btn" href="#contact">Записаться на замер</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <h2>Как идёт работа</h2>
+      <ol class="works">
+        <li><h3>Замер</h3><p>Бесплатно, в удобное время</p></li>
+        <li><h3>Смета</h3><p>Подробная, по каждой позиции</p></li>
+        <li><h3>Договор</h3><p>Цена и сроки фиксируются</p></li>
+        <li><h3>Ремонт</h3><p>Фотоотчёт каждый день</p></li>
+        <li><h3>Сдача</h3><p>Приёмка по чек-листу</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Почему нам доверяют</h2>
+      <div class="why">
+        <div><h3>Своя бригада</h3><p>Не нанимаем случайных субподрядчиков.</p></div>
+        <div><h3>Оплата этапами</h3><p>Платите за выполненную работу, а не вперёд.</p></div>
+        <div><h3>Чистота</h3><p>Вывозим мусор и убираем объект в конце каждого дня.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <details><summary>Сколько длится ремонт однушки?</summary><p>Косметический — 3–4 недели, капитальный — 2–3 месяца.</p></details>
+      <details><summary>Можно ли закупить материалы самим?</summary><p>Да. Или закупим мы — со своей скидкой в магазинах, с чеками.</p></details>
+      <details><summary>Что если найдутся скрытые работы?</summary><p>Согласуем их письменно до начала. Без вашего согласия смета не меняется.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Вызовите замерщика бесплатно</h2>
+      <p>Приедем в удобное время, замерим квартиру и через 2 дня пришлём смету.</p>
+      <div class="actions"><a class="btn" href="tel:+79990000000">Позвонить</a><a class="btn white" href="https://t.me/username">Написать в Telegram</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Работаем</dt><dd>Москва и область</dd>
+      <dt>Офис</dt><dd>ул. Пример, 12, пн–сб 9:00–20:00</dd>
+    </dl>
+  </div>
+</section>
+<footer><div class="wrap"><span>© ООО «Отвес»</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+  // Слайдер «до/после»
+  const ba = document.getElementById("ba");
+  ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--pos", e.target.value + "%"));
+
+  // Калькулятор: площадь × цена за м²
+  const area = document.getElementById("area"), sum = document.getElementById("sum"), areaVal = document.getElementById("areaVal");
+  const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+  function update() {
+    const price = +document.querySelector('input[name="type"]:checked').value;
+    areaVal.textContent = area.value;
+    sum.textContent = fmt(area.value * price);
+  }
+  document.getElementById("calcForm").addEventListener("input", update);
+  update();
+  console.assert(fmt(50 * 12000).replace(/\s/g, "") === "600000₽", "calc format");
+</script>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Бригада «Отвес»",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Вызвать замерщика",
+    formHint: "Адрес и площадь квартиры",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

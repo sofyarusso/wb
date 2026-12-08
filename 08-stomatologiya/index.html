@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стоматология «Мята» — лечение без боли</title>
+<meta name="description" content="Семейная стоматология: лечение, гигиена, имплантация. Цены на сайте, план лечения бесплатно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #FFFFFF; --kit-ink: #12302F; --kit-accent: #0F5257; --kit-on-accent: #FFFFFF;
+    --kit-font: "Nunito Sans", system-ui, sans-serif; --kit-display: "Comfortaa", Georgia, serif;
+    --mint: #DFF5EE; --white: #FFFFFF; --teal: #0F5257; --sky: #7FC8F8; --ink: #12302F; --muted: #4E6B69; --line: #BFE5D9;
+    --display: "Comfortaa", system-ui, sans-serif; --body: "Nunito Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; margin: 0; }
+  h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 36px; }
+  section { padding: 92px 0; }
+
+  .top { background: var(--teal); color: var(--mint); font-size: 14px; }
+  .top .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 8px 24px; flex-wrap: wrap; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .logo { font-family: var(--display); font-size: 24px; font-weight: 700; text-decoration: none; color: var(--teal); display: flex; align-items: center; gap: 10px; }
+  .links { display: flex; gap: 26px; font-size: 15px; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--teal); }
+  .btn { display: inline-block; padding: 15px 26px; border-radius: 14px; background: var(--teal); color: var(--white); text-decoration: none; font-weight: 700; transition: background .2s; }
+  .btn:hover { background: #0B3D41; }
+  .btn.soft { background: var(--mint); color: var(--teal); }
+
+  /* Главный экран: блик пробегает по зубу */
+  .hero { background: var(--mint); border-radius: 36px; padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(38px, 5vw, 60px); color: var(--teal); }
+  .hero p { color: var(--muted); max-width: 30em; margin: 20px 0 30px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .tooth { width: min(300px, 70vw); justify-self: center; }
+  .tooth .shine { animation: shine 3.2s 0.4s ease-in-out infinite; }
+  .tooth .spark { transform-origin: center; transform-box: fill-box; animation: spark 3.2s 0.4s ease-in-out infinite; }
+  @keyframes shine { 0% { transform: translateX(-220px); } 45%, 100% { transform: translateX(260px); } }
+  @keyframes spark { 0%, 35% { transform: scale(0) rotate(0); } 45% { transform: scale(1) rotate(45deg); } 60%, 100% { transform: scale(0) rotate(90deg); } }
+  .trust { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; font-size: 15px; color: var(--muted); }
+  .trust b { display: block; font-family: var(--display); color: var(--teal); font-size: 24px; }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service { border: 2px solid var(--line); border-radius: 24px; padding: 28px; }
+  .service h3 { font-size: 21px; margin-bottom: 8px; color: var(--teal); }
+  .service p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tabs button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--line); background: var(--white); color: var(--teal); cursor: pointer; transition: background .2s, color .2s; }
+  .tabs button[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+  .table { border-radius: 24px; background: var(--mint); padding: 8px 28px; }
+  .table [role="tabpanel"] { animation: fade .3s; }
+  .table [hidden] { display: none; }
+  .line { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .line:last-child { border-bottom: 0; }
+  .line b { white-space: nowrap; color: var(--teal); }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+
+  .doctors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .doc .ph { aspect-ratio: 1; border-radius: 50% 50% 24px 24px; background: linear-gradient(170deg, var(--mint), var(--sky)); display: grid; place-items: end center; padding: 14px; font-size: 14px; color: var(--teal); margin-bottom: 14px; }
+  .doc h3 { font-size: 20px; }
+  .doc p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 700; font-size: 19px; display: flex; justify-content: space-between; gap: 16px; color: var(--teal); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; transition: transform .3s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); max-width: 44em; margin: 10px 0 0; }
+
+  .contact { background: var(--teal); color: var(--mint); border-radius: 36px; padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+  .contact h2 { color: var(--white); }
+  .contact .btn { background: var(--white); color: var(--teal); }
+  .contact .btn.soft { background: transparent; color: var(--white); border: 2px solid var(--mint); }
+  .contact dt { font-size: 14px; opacity: .8; margin-top: 14px; }
+  .contact dd { margin: 2px 0 0; font-size: 19px; color: var(--white); }
+  footer { padding: 32px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .hero, .contact { grid-template-columns: 1fr; }
+    .services, .doctors { grid-template-columns: 1fr; }
+    .tooth { order: -1; width: 180px; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  /* Узкие телефоны: компактная шапка */
+  @media (max-width: 480px) {
+    nav { gap: 12px; }
+    nav .btn { padding: 10px 14px; font-size: 14px; box-shadow: none; white-space: nowrap; }
+    .logo { font-size: 18px; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Стоматология «Мята» — лечение без боли">
+<meta property="og:description" content="Семейная стоматология: лечение, гигиена, имплантация. Цены на сайте, план лечения бесплатно.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230F5257'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Москва, ул. Пример, 5 · ежедневно 9:00–21:00</span><a href="tel:+74950000000">+7 495 000-00-00</a></div></div>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#">Мята</a>
+    <div class="links"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#doctors">Врачи</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Записаться</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Лечим зубы спокойно и без боли</h1>
+        <p>Семейная стоматология для взрослых и детей. Сначала составляем план лечения с ценой — никаких сюрпризов в чеке.</p>
+        <div class="actions"><a class="btn" href="#contact">Записаться на осмотр</a><a class="btn soft" href="#prices">Цены</a></div>
+        <div class="trust"><span><b>15 лет</b>работаем</span><span><b>0 ₽</b>план лечения</span><span><b>Гарантия</b>на все работы</span></div>
+      </div>
+      <svg class="tooth" viewBox="0 0 200 220" aria-hidden="true">
+        <defs>
+          <clipPath id="t"><path d="M50 20c20-14 40-2 50 6 10-8 30-20 50-6 26 18 22 60 10 92-8 22-12 50-20 80-4 14-18 14-22 0-6-22-8-46-18-46s-12 24-18 46c-4 14-18 14-22 0-8-30-12-58-20-80C28 80 24 38 50 20z"/></clipPath>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M50 20c20-14 40-2 50 6 10-8 30-20 50-6 26 18 22 60 10 92-8 22-12 50-20 80-4 14-18 14-22 0-6-22-8-46-18-46s-12 24-18 46c-4 14-18 14-22 0-8-30-12-58-20-80C28 80 24 38 50 20z" fill="#F4FBF9" stroke="#0F5257" stroke-width="5"/>
+        <g clip-path="url(#t)"><g transform="rotate(20 100 110)"><rect class="shine" x="0" y="-60" width="60" height="340" fill="url(#g)"/></g></g>
+        <path class="spark" d="M160 28l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#7FC8F8"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Чем поможем</h2>
+      <div class="services">
+        <div class="service"><h3>Лечение кариеса</h3><p>Современная анестезия, пломба за один визит.</p></div>
+        <div class="service"><h3>Гигиена</h3><p>Чистка ультразвуком и Air Flow, полировка, фторирование.</p></div>
+        <div class="service"><h3>Имплантация</h3><p>Восстановим зуб под ключ, 3D-планирование операции.</p></div>
+        <div class="service"><h3>Детская стоматология</h3><p>Игровая адаптация, лечение молочных зубов.</p></div>
+        <div class="service"><h3>Отбеливание</h3><p>Кабинетное и домашнее, на 6–8 тонов светлее.</p></div>
+        <div class="service"><h3>Брекеты и элайнеры</h3><p>Консультация ортодонта и план лечения.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2>Цены</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="p1" id="b1">Терапия</button>
+        <button role="tab" aria-selected="false" aria-controls="p2" id="b2">Гигиена</button>
+        <button role="tab" aria-selected="false" aria-controls="p3" id="b3">Имплантация</button>
+      </div>
+      <div class="table">
+        <div role="tabpanel" id="p1" aria-labelledby="b1">
+          <div class="line"><span>Осмотр и план лечения</span><b>0 ₽</b></div>
+          <div class="line"><span>Лечение кариеса с пломбой</span><b>от 5 500 ₽</b></div>
+          <div class="line"><span>Лечение каналов, 1 канал</span><b>от 7 000 ₽</b></div>
+        </div>
+        <div role="tabpanel" id="p2" aria-labelledby="b2" hidden>
+          <div class="line"><span>Профессиональная гигиена</span><b>6 500 ₽</b></div>
+          <div class="line"><span>Отбеливание кабинетное</span><b>25 000 ₽</b></div>
+        </div>
+        <div role="tabpanel" id="p3" aria-labelledby="b3" hidden>
+          <div class="line"><span>Консультация хирурга с КТ</span><b>2 500 ₽</b></div>
+          <div class="line"><span>Имплант под ключ</span><b>от 55 000 ₽</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doctors">
+    <div class="wrap">
+      <h2>Наши врачи</h2>
+      <div class="doctors">
+        <div class="doc"><div class="ph" role="img" aria-label="Фото врача">Фото врача</div><h3>Елена Смирнова</h3><p>Терапевт, стаж 12 лет</p></div>
+        <div class="doc"><div class="ph" role="img" aria-label="Фото врача">Фото врача</div><h3>Андрей Волков</h3><p>Хирург-имплантолог, стаж 15 лет</p></div>
+        <div class="doc"><div class="ph" role="img" aria-label="Фото врача">Фото врача</div><h3>Ольга Морозова</h3><p>Детский стоматолог, стаж 9 лет</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <details><summary>Будет больно?</summary><p>Нет. Используем современную анестезию, а для тревожных пациентов — лечение в седации.</p></details>
+      <details><summary>Можно ли оплатить частями?</summary><p>Да, есть рассрочка без переплаты на 6 месяцев.</p></details>
+      <details><summary>Даёте документы для налогового вычета?</summary><p>Да, выдаём справку для возврата 13% от стоимости лечения.</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Запишитесь на осмотр</h2>
+          <p>Позвоните или напишите — администратор подберёт удобное время.</p>
+          <div class="actions"><a class="btn" href="tel:+74950000000">Позвонить</a><a class="btn soft" href="https://t.me/username">Написать в Telegram</a></div>
+        </div>
+        <dl>
+          <dt>Адрес</dt><dd>Москва, ул. Пример, 5</dd>
+          <dt>Часы работы</dt><dd>Ежедневно, 9:00–21:00</dd>
+          <dt>Лицензия</dt><dd>№ Л000-00000-00/00000000</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© ООО «Мята». Имеются противопоказания, необходима консультация специалиста.</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+  // Вкладки цен
+  const tabs = document.querySelectorAll('[role="tab"]');
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    tabs.forEach(t => { t.setAttribute("aria-selected", t === tab); document.getElementById(t.getAttribute("aria-controls")).hidden = t !== tab; });
+  }));
+</script>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Стоматология «Мята»",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Записаться на приём",
+    formHint: "Что беспокоит, удобное время",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

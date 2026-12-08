@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Риелтор Екатерина Смирнова — покупка и продажа квартир</title>
+<meta name="description" content="Помогаю купить и продать квартиру без риска: проверка юридической чистоты, ипотека, сопровождение сделки до ключей.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Commissioner:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Цвета и шрифты меняются здесь */
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #FFFFFF; --kit-ink: #0E3A5B; --kit-accent: #0E3A5B; --kit-on-accent: #FFFFFF;
+    --kit-font: "Commissioner", system-ui, sans-serif; --kit-display: "Tenor Sans", Georgia, serif;
+    --navy: #0E3A5B; --navy-2: #164E78; --blue: #3D7BB0; --paper: #FFFFFF; --mist: #EEF3F7; --line: #D3DEE7; --ink: #10202D; --muted: #5B6B78; --gold: #C79A3C;
+    --display: "Tenor Sans", Georgia, serif; --body: "Commissioner", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 14px; color: var(--navy); }
+  .lead { color: var(--muted); max-width: 36em; margin: 0 0 44px; }
+  section { padding: 96px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 20px; border-bottom: 1px solid var(--line); }
+  .logo { font-family: var(--display); font-size: 22px; text-decoration: none; color: var(--navy); }
+  .links { display: flex; gap: 28px; font-size: 15px; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--navy); }
+  .btn { display: inline-block; padding: 15px 28px; background: var(--navy); color: var(--paper); text-decoration: none; font-weight: 500; border-radius: 2px; transition: background .2s; }
+  .btn:hover { background: var(--navy-2); }
+  .btn.line { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .btn.line:hover { background: var(--mist); }
+
+  /* Главный экран: чертёж дома прорисовывается линиями */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 64px 24px 96px; }
+  .hero h1 { font-size: clamp(40px, 5.2vw, 70px); color: var(--navy); }
+  .hero p { color: var(--muted); max-width: 30em; margin: 24px 0 34px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .plan { background-color: var(--navy); background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px; aspect-ratio: 5 / 4; position: relative; padding: 6%; }
+  .plan svg { width: 100%; height: 100%; overflow: visible; }
+  .plan .d { fill: none; stroke: #E8F1F8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s cubic-bezier(.5,0,.2,1) forwards; }
+  .plan .d2 { animation-delay: .9s; } .plan .d3 { animation-delay: 1.5s; } .plan .d4 { animation-delay: 2s; }
+  .plan .dim { stroke: var(--gold); stroke-width: 1.2; }
+  .plan text { fill: var(--gold); font: 500 12px var(--body); opacity: 0; animation: fade .5s 2.6s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  .plan .stamp { position: absolute; right: 16px; bottom: 14px; color: #A9C3D8; font-size: 12px; opacity: 0; animation: fade .5s 2.8s forwards; }
+  .nums { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 44px; }
+  .nums b { display: block; font-family: var(--display); font-size: 34px; color: var(--navy); font-weight: 400; }
+  .nums span { font-size: 14px; color: var(--muted); }
+
+  /* Услуги */
+  .services { background: var(--mist); }
+  .svc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .svc div { background: var(--paper); padding: 30px 26px; }
+  .svc h3 { font-size: 22px; color: var(--navy); margin-bottom: 8px; }
+  .svc p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .svc b { font-weight: 500; font-size: 15px; color: var(--navy); }
+
+  /* Объекты */
+  .objects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .obj .ph { aspect-ratio: 4 / 3; background: linear-gradient(160deg, #D6E3EE, #9DB8CF); position: relative; display: grid; place-items: end start; padding: 14px; color: var(--paper); font-size: 14px; }
+  .obj .ph b { position: absolute; top: 14px; left: 14px; background: var(--paper); color: var(--navy); font-size: 13px; padding: 4px 10px; font-weight: 500; }
+  .obj h3 { font-size: 26px; color: var(--navy); margin: 16px 0 4px; }
+  .obj p { margin: 0; color: var(--muted); font-size: 15px; }
+  .obj ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; gap: 16px; font-size: 14px; color: var(--ink); }
+
+  /* Ипотечный калькулятор */
+  .mortgage { background: var(--navy); color: var(--paper); }
+  .mortgage h2 { color: var(--paper); }
+  .mortgage .lead { color: #A9C3D8; }
+  .calc { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: start; }
+  .field { margin-bottom: 26px; }
+  .field label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 15px; color: #CFE0EC; }
+  .field output { font-family: var(--display); font-size: 20px; color: var(--paper); }
+  .field input { width: 100%; accent-color: var(--gold); }
+  .res { background: var(--paper); color: var(--ink); padding: 32px; }
+  .res small { color: var(--muted); font-size: 14px; }
+  .res .pay { font-family: var(--display); font-size: clamp(38px, 4.6vw, 54px); color: var(--navy); line-height: 1.1; margin: 4px 0 20px; }
+  .res dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0 0 24px; font-size: 15px; }
+  .res dt { color: var(--muted); }
+  .res dd { margin: 0; font-weight: 500; text-align: right; }
+  .res .btn { width: 100%; text-align: center; }
+  .res p { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 80px 1fr 1.4fr; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--display); font-size: 28px; color: var(--gold); }
+  .steps h3 { font-size: 24px; color: var(--navy); }
+  .steps p { margin: 0; color: var(--muted); }
+
+  .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  blockquote { margin: 0; background: var(--mist); padding: 30px; font-size: 18px; line-height: 1.55; }
+  blockquote footer { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--display); font-size: 21px; color: var(--navy); display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 10px 0 0; max-width: 48em; }
+
+  .contact { background: var(--mist); }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .contact dl { background: var(--paper); padding: 26px 28px; margin: 0; }
+  .contact dt { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .contact dt:first-child { margin-top: 0; }
+  .contact dd { margin: 2px 0 0; font-size: 19px; color: var(--navy); }
+  .site-footer { background: var(--mist); color: var(--muted); padding: 0 0 36px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; }
+
+  @media (max-width: 900px) {
+    .hero, .calc, .contact .wrap { grid-template-columns: 1fr; }
+    .svc { grid-template-columns: 1fr 1fr; }
+    .objects, .quotes { grid-template-columns: 1fr; }
+    .steps li { grid-template-columns: 56px 1fr; }
+    .steps li p { grid-column: 2; }
+    section { padding: 64px 0; }
+    .hero { padding-top: 32px; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 14px; font-size: 14px; }
+    .svc { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Риелтор Екатерина Смирнова — покупка и продажа квартир">
+<meta property="og:description" content="Помогаю купить и продать квартиру без риска: проверка юридической чистоты, ипотека, сопровождение сделки до ключей.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230E3A5B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#">Екатерина Смирнова</a>
+    <div class="links"><a href="#services">Услуги</a><a href="#objects">Объекты</a><a href="#mortgage">Ипотека</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Консультация</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Квартира, в которой не будет неприятных сюрпризов</h1>
+      <p>Проверяю каждый объект до сделки: историю владения, долги, обременения, прописанных. Веду от первого просмотра до получения ключей.</p>
+      <div class="actions"><a class="btn" href="#contact">Получить консультацию</a><a class="btn line" href="#mortgage">Рассчитать ипотеку</a></div>
+      <div class="nums">
+        <div><b>11 лет</b><span>в недвижимости</span></div>
+        <div><b>340+</b><span>закрытых сделок</span></div>
+        <div><b>0</b><span>оспоренных сделок</span></div>
+      </div>
+    </div>
+    <div class="plan" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <path class="d" pathLength="1" d="M40 270 H360"/>
+        <path class="d" pathLength="1" d="M70 270 V140 L200 50 L330 140 V270"/>
+        <path class="d d2" pathLength="1" d="M50 150 L200 40 L350 150"/>
+        <path class="d d2" pathLength="1" d="M260 92 V60 H290 V112"/>
+        <path class="d d3" pathLength="1" d="M170 270 V200 H230 V270"/>
+        <path class="d d3" pathLength="1" d="M100 170 H150 V215 H100 Z M125 170 V215 M100 192 H150"/>
+        <path class="d d3" pathLength="1" d="M250 170 H300 V215 H250 Z M275 170 V215 M250 192 H300"/>
+        <path class="d d4 dim" pathLength="1" d="M70 288 H330 M70 282 V294 M330 282 V294"/>
+        <path class="d d4 dim" pathLength="1" d="M372 270 V50 M366 270 H378 M366 50 H378"/>
+        <text x="200" y="304" text-anchor="middle">12 400</text>
+        <text x="380" y="164" transform="rotate(90 380 164)" text-anchor="middle">9 800</text>
+      </svg>
+      <span class="stamp">План объекта</span>
+    </div>
+  </div>
+
+  <section id="services" class="services">
+    <div class="wrap">
+      <h2>Чем помогаю</h2>
+      <p class="lead">Работаю по договору с фиксированной комиссией. Плачу за проверку объекта сама — вы платите только за результат.</p>
+      <div class="svc">
+        <div><h3>Покупка</h3><p>Подберу варианты, проведу торг, проверю документы и сопровожу сделку.</p><b>2% от цены, мин. 120 000 ₽</b></div>
+        <div><h3>Продажа</h3><p>Оценка, фото, объявления на всех площадках, показы без вашего участия.</p><b>2,5% от цены</b></div>
+        <div><h3>Проверка квартиры</h3><p>Если вариант уже нашли сами — проверю юридическую чистоту за 3 дня.</p><b>25 000 ₽</b></div>
+        <div><h3>Ипотека</h3><p>Подам заявки в 7 банков, помогу получить лучшую ставку.</p><b>Бесплатно при покупке</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="objects">
+    <div class="wrap">
+      <h2>Сейчас в продаже</h2>
+      <p class="lead">Часть объектов не публикуется на сайтах — спросите, что есть под ваш запрос.</p>
+      <div class="objects">
+        <div class="obj"><div class="ph"><b>Новое</b>Фото объекта</div><h3>8 900 000 ₽</h3><p>2-комн., ул. Пример, 14</p><ul><li>54 м²</li><li>7/12 этаж</li><li>Ремонт</li></ul></div>
+        <div class="obj"><div class="ph">Фото объекта</div><h3>12 300 000 ₽</h3><p>3-комн., пр. Образцовый, 3</p><ul><li>78 м²</li><li>4/9 этаж</li><li>Свободная продажа</li></ul></div>
+        <div class="obj"><div class="ph"><b>Торг</b>Фото объекта</div><h3>6 200 000 ₽</h3><p>1-комн., ул. Тестовая, 27</p><ul><li>38 м²</li><li>15/17 этаж</li><li>Ипотека</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mortgage" class="mortgage">
+    <div class="wrap">
+      <h2>Сколько платить по ипотеке</h2>
+      <p class="lead">Ориентировочный расчёт. Точную ставку банк назовёт после одобрения — помогу подать заявки.</p>
+      <form class="calc" id="mcalc" onsubmit="return false">
+        <div>
+          <div class="field"><label for="price">Стоимость квартиры <output id="priceV"></output></label><input type="range" id="price" min="2000000" max="30000000" step="100000" value="9000000"></div>
+          <div class="field"><label for="down">Первоначальный взнос <output id="downV"></output></label><input type="range" id="down" min="10" max="90" step="1" value="20"></div>
+          <div class="field"><label for="rate">Ставка <output id="rateV"></output></label><input type="range" id="rate" min="3" max="30" step="0.1" value="18"></div>
+          <div class="field"><label for="term">Срок <output id="termV"></output></label><input type="range" id="term" min="1" max="30" step="1" value="20"></div>
+        </div>
+        <div class="res">
+          <small>Ежемесячный платёж</small>
+          <div class="pay" id="pay" aria-live="polite"></div>
+          <dl>
+            <dt>Сумма кредита</dt><dd id="loan"></dd>
+            <dt>Переплата</dt><dd id="over"></dd>
+            <dt>Рекомендуемый доход</dt><dd id="income"></dd>
+          </dl>
+          <a class="btn" href="#contact">Подобрать ипотеку</a>
+          <p>Расчёт по аннуитетной схеме. Не является публичной офертой.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Как проходит покупка</h2>
+      <p class="lead">В среднем от первой встречи до ключей — 4–6 недель.</p>
+      <ol class="steps">
+        <li><h3>Встреча</h3><p>Обсуждаем бюджет, район, требования. Фиксирую всё в техзадании.</p></li>
+        <li><h3>Подбор и показы</h3><p>Отбираю варианты, отсеиваю проблемные, вы смотрите только лучшие.</p></li>
+        <li><h3>Проверка</h3><p>Запрашиваю выписки, проверяю продавца, историю и долги.</p></li>
+        <li><h3>Сделка</h3><p>Готовлю договор, организую расчёты через банк или аккредитив.</p></li>
+        <li><h3>Ключи</h3><p>Принимаем квартиру по акту, переоформляем счета.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <h2>Отзывы</h2>
+      <div class="quotes" style="margin-top: 32px">
+        <blockquote>Екатерина нашла, что у продавца был несовершеннолетний ребёнок, выписанный в никуда. Мы бы купили квартиру с проблемой, которая всплыла бы через год.<footer>Ольга и Денис, купили 2-комнатную</footer></blockquote>
+        <blockquote>Продали квартиру за 3 недели на 400 тысяч дороже, чем нам предлагали другие агентства. Я ни разу не ездил на показы.<footer>Андрей, продал 1-комнатную</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <details><summary>Когда платится комиссия?</summary><p>Только после регистрации права собственности. Если сделка не состоялась — вы ничего не платите.</p></details>
+      <details><summary>Работаете с материнским капиталом и субсидиями?</summary><p>Да. Помогу оформить сделку с материнским капиталом, семейной ипотекой и сертификатами.</p></details>
+      <details><summary>Можно ли купить удалённо?</summary><p>Да. Проведу видеопоказы, а сделку можно подписать по доверенности или через электронную регистрацию.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Обсудим вашу задачу</h2>
+      <p>Первая консультация бесплатна. Расскажите, что хотите купить или продать, — отвечу в течение дня.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/79990000000">Написать в WhatsApp</a><a class="btn line" href="tel:+79990000000">Позвонить</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Почта</dt><dd><a href="mailto:mail@example.ru">mail@example.ru</a></dd>
+      <dt>Офис</dt><dd>Москва, ул. Пример, 1, офис 204</dd>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© ИП Смирнова Е. А., ИНН 000000000000</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+  // Ипотека: аннуитетный платёж = кредит × r / (1 − (1 + r)^−n), r — ставка в месяц, n — месяцев
+  const $ = id => document.getElementById(id);
+  const rub = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+  function annuity(loan, yearRate, years) {
+    const r = yearRate / 100 / 12, n = years * 12;
+    return r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+  }
+  const years = n => n + " " + (n % 10 === 1 && n % 100 !== 11 ? "год" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "года" : "лет");
+  function update() {
+    const price = +$("price").value, downPct = +$("down").value, rate = +$("rate").value, term = +$("term").value;
+    const loan = price * (1 - downPct / 100), pay = annuity(loan, rate, term);
+    $("priceV").textContent = rub(price);
+    $("downV").textContent = downPct + "%, " + rub(price * downPct / 100);
+    $("rateV").textContent = rate.toFixed(1).replace(".", ",") + "%";
+    $("termV").textContent = years(term);
+    $("pay").textContent = rub(pay);
+    $("loan").textContent = rub(loan);
+    $("over").textContent = rub(pay * term * 12 - loan);
+    $("income").textContent = "от " + rub(pay / 0.5);
+  }
+  $("mcalc").addEventListener("input", update);
+  update();
+  console.assert(Math.abs(annuity(5000000, 12, 20) - 55054) < 2, "annuity formula");
+  console.assert(years(1) === "1 год" && years(3) === "3 года" && years(11) === "11 лет" && years(21) === "21 год", "years plural");
+</script>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Екатерина Смирнова, риелтор",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Получить консультацию",
+    formHint: "Купить или продать, район и бюджет",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

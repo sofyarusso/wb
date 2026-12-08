@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Массаж в Москве — кабинет Ольги Лебедевой</title>
+<meta name="description" content="Классический, спортивный и лимфодренажный массаж. Медицинское образование, приём в уютном кабинете у метро.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Цвета и шрифты меняются здесь */
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #3A2E39; --kit-ink: #F5EDE3; --kit-accent: #E8C9A0; --kit-on-accent: #3A2E39; --kit-form-accent: #3A2E39;
+    --kit-font: "Mulish", system-ui, sans-serif; --kit-display: "Lora", Georgia, serif;
+    --plum: #3A2E39; --plum-2: #4B3C49; --sand: #E8C9A0; --linen: #F5EDE3; --stone: #8C7B6E; --ink: #2B2229; --white: #FFFDFA;
+    --display: "Lora", Georgia, serif; --body: "Mulish", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--linen); color: var(--ink); font: 17px/1.65 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sand); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.12; margin: 0; }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 18px; }
+  .lead { color: var(--stone); max-width: 34em; margin: 0 0 44px; }
+  section { padding: 100px 0; }
+
+  header { color: var(--linen); }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; gap: 20px; }
+  .logo { font-family: var(--display); font-size: 22px; text-decoration: none; font-style: italic; }
+  .links { display: flex; gap: 28px; font-size: 15px; }
+  .links a { text-decoration: none; opacity: .8; }
+  .links a:hover { opacity: 1; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--sand); color: var(--plum); text-decoration: none; font-weight: 800; transition: background .2s, transform .2s; }
+  .btn:hover { background: #F0D6B3; transform: translateY(-1px); }
+  .btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+  /* Главный экран: тёплый камень и круги, как от прикосновения к воде */
+  .top { background: var(--plum); color: var(--linen); }
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 40px 24px 110px; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 76px); }
+  .hero h1 em { color: var(--sand); }
+  .hero p { opacity: .82; max-width: 30em; margin: 24px 0 36px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pond { position: relative; aspect-ratio: 1; max-width: 480px; justify-self: end; width: 100%; display: grid; place-items: center; }
+  .pond .ring { position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--sand); opacity: 0; animation: ripple 6s cubic-bezier(.2,.6,.3,1) infinite; }
+  .pond .ring:nth-child(2) { animation-delay: 1.5s; } .pond .ring:nth-child(3) { animation-delay: 3s; } .pond .ring:nth-child(4) { animation-delay: 4.5s; }
+  .pond .stone { width: 34%; aspect-ratio: 1.15; border-radius: 48% 52% 46% 54% / 55% 50% 50% 45%; background: radial-gradient(circle at 35% 30%, #6A5867, #2C222B 75%); box-shadow: 0 30px 50px rgba(0,0,0,.35), inset 0 -10px 24px rgba(0,0,0,.35); position: relative; animation: settle 1.4s cubic-bezier(.3,1.4,.5,1) both; }
+  .pond .stone::after { content: ""; position: absolute; left: 22%; top: 18%; width: 30%; height: 16%; border-radius: 50%; background: rgba(255,255,255,.14); filter: blur(4px); }
+  @keyframes ripple { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.9); opacity: 0; } }
+  @keyframes settle { from { transform: translateY(-40px) scale(.9); opacity: 0; } }
+  .facts { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(245,237,227,.18); }
+  .facts b { display: block; font-family: var(--display); font-size: 30px; color: var(--sand); font-weight: 500; }
+  .facts span { font-size: 14px; opacity: .7; }
+
+  /* Виды массажа */
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  .item { padding: 26px 0; border-bottom: 1px solid #DCCFBF; display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; }
+  .item h3 { font-size: 24px; }
+  .item .price { font-family: var(--display); font-size: 22px; white-space: nowrap; }
+  .item p { margin: 0; color: var(--stone); font-size: 15px; grid-column: 1 / -1; }
+  .item small { color: var(--stone); font-size: 14px; }
+
+  /* Как проходит сеанс */
+  .session { background: var(--white); }
+  .flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
+  .flow li { counter-increment: s; position: relative; padding-top: 58px; }
+  .flow li::before { content: counter(s); position: absolute; top: 0; left: 0; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--plum); display: grid; place-items: center; font-family: var(--display); font-size: 18px; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 54px; right: -16px; height: 1px; background: #DCCFBF; }
+  .flow h3 { font-size: 21px; margin-bottom: 6px; }
+  .flow p { margin: 0; color: var(--stone); font-size: 15px; }
+  .warn { margin-top: 48px; padding: 20px 24px; border-radius: 16px; background: var(--linen); font-size: 15px; color: var(--stone); max-width: 760px; }
+  .warn b { color: var(--ink); }
+
+  /* Абонементы */
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  .pack { background: var(--white); border-radius: 24px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .pack.main { background: var(--plum); color: var(--linen); }
+  .pack h3 { font-size: 26px; }
+  .pack .sum { font-family: var(--display); font-size: 40px; }
+  .pack .old { text-decoration: line-through; opacity: .55; font-size: 15px; }
+  .pack ul { margin: 6px 0 18px; padding-left: 18px; font-size: 15px; flex: 1; }
+  .pack .btn { text-align: center; }
+  .pack:not(.main) .btn { background: var(--plum); color: var(--linen); }
+
+  /* О мастере и отзывы */
+  .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+  .photo { aspect-ratio: 4 / 5; border-radius: 200px 200px 24px 24px; background: linear-gradient(170deg, #CBB7A4, #8C7B6E); display: grid; place-items: end center; padding: 20px; color: var(--white); font-size: 14px; }
+  .about ul { padding-left: 20px; color: var(--stone); }
+  .about li { margin-bottom: 6px; }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 64px; }
+  blockquote { margin: 0; background: var(--white); border-radius: 20px; padding: 26px; font-family: var(--display); font-style: italic; font-size: 18px; line-height: 1.5; }
+  blockquote footer { font-family: var(--body); font-style: normal; font-size: 14px; color: var(--stone); margin-top: 12px; }
+
+  details { border-bottom: 1px solid #DCCFBF; padding: 20px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--display); font-size: 21px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--stone); transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--stone); margin: 10px 0 0; max-width: 46em; }
+
+  .contact { background: var(--plum); color: var(--linen); }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
+  .contact p { opacity: .8; }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .contact dl { margin: 0; }
+  .contact dt { font-size: 14px; opacity: .6; margin-top: 16px; }
+  .contact dd { margin: 2px 0 0; font-size: 19px; }
+  .site-footer { background: var(--plum); color: rgba(245,237,227,.6); padding: 0 0 40px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(245,237,227,.15); padding-top: 24px; }
+
+  @media (max-width: 900px) {
+    .hero, .about, .contact .wrap, .menu { grid-template-columns: 1fr; }
+    .pond { justify-self: center; max-width: 340px; }
+    .flow, .packs, .quotes { grid-template-columns: 1fr; }
+    .flow li:not(:last-child)::after { display: none; }
+    section { padding: 68px 0; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 16px; font-size: 14px; }
+    .facts { gap: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition: none !important; }
+    .pond .ring { opacity: .35; }
+    .pond .ring:nth-child(2) { transform: scale(1.6); } .pond .ring:nth-child(3) { transform: scale(2.2); } .pond .ring:nth-child(4) { transform: scale(2.8); opacity: .15; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Массаж в Москве — кабинет Ольги Лебедевой">
+<meta property="og:description" content="Классический, спортивный и лимфодренажный массаж. Медицинское образование, приём в уютном кабинете у метро.">
+<meta name="theme-color" content="#3A2E39">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23E8C9A0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+    <nav>
+      <a class="logo" href="#">Ольга Лебедева</a>
+      <div class="links"><a href="#menu">Виды массажа</a><a href="#session">Как проходит</a><a href="#packs">Абонементы</a><a href="#contact">Контакты</a></div>
+      <a class="btn" href="#contact">Записаться</a>
+    </nav>
+  </header>
+<div class="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Час, после которого <em>спина</em> снова ваша</h1>
+      <p>Массаж от специалиста с медицинским образованием. Сначала разбираемся, что болит и почему, потом работаем — без боли через силу.</p>
+      <div class="actions"><a class="btn" href="#contact">Записаться на сеанс</a><a class="btn line" href="#menu">Цены</a></div>
+      <div class="facts">
+        <div><b>12 лет</b><span>практики</span></div>
+        <div><b>60–90 мин</b><span>длится сеанс</span></div>
+        <div><b>5 мин</b><span>от метро</span></div>
+      </div>
+    </div>
+    <div class="pond" aria-hidden="true">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <span class="stone"></span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="menu">
+    <div class="wrap">
+      <h2>Виды массажа</h2>
+      <p class="lead">Не знаете, что выбрать? Напишите, что беспокоит, — подскажу и не стану продавать лишнее.</p>
+      <div class="menu">
+        <div class="item"><h3>Классический</h3><span class="price">3 000 ₽</span><small>60 минут</small><p>Снимает напряжение в шее, спине и плечах. Подходит для первого визита.</p></div>
+        <div class="item"><h3>Шейно-воротниковая зона</h3><span class="price">1 800 ₽</span><small>30 минут</small><p>Для тех, кто много сидит за компьютером и мучается головной болью.</p></div>
+        <div class="item"><h3>Спортивный</h3><span class="price">3 500 ₽</span><small>60 минут</small><p>Восстановление после нагрузок, работа с забитыми мышцами.</p></div>
+        <div class="item"><h3>Лимфодренажный</h3><span class="price">3 200 ₽</span><small>60 минут</small><p>Мягкая техника против отёков и тяжести в ногах.</p></div>
+        <div class="item"><h3>Антицеллюлитный</h3><span class="price">2 800 ₽</span><small>45 минут</small><p>Курсом от 10 сеансов, с домашними рекомендациями.</p></div>
+        <div class="item"><h3>Расслабляющий с маслами</h3><span class="price">4 000 ₽</span><small>90 минут</small><p>Медленный ритм, тёплые масла, тишина. Чтобы выдохнуть.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="session" class="session">
+    <div class="wrap">
+      <h2>Как проходит сеанс</h2>
+      <p class="lead">Первый визит на 15 минут длиннее: нужно время, чтобы познакомиться и понять, с чем работаем.</p>
+      <ol class="flow">
+        <li><h3>Разговор</h3><p>Спрошу о самочувствии, травмах и противопоказаниях.</p></li>
+        <li><h3>Осмотр</h3><p>Посмотрю осанку и подвижность, найду зоны напряжения.</p></li>
+        <li><h3>Массаж</h3><p>Сила нажима — по вашим ощущениям. Можно остановить в любой момент.</p></li>
+        <li><h3>Рекомендации</h3><p>Покажу пару упражнений, чтобы эффект держался дольше.</p></li>
+      </ol>
+      <p class="warn"><b>Есть противопоказания.</b> Острые воспаления, температура, тромбоз, онкология, некоторые болезни кожи. Если сомневаетесь — сначала проконсультируйтесь с врачом.</p>
+    </div>
+  </section>
+
+  <section id="packs">
+    <div class="wrap">
+      <h2>Абонементы</h2>
+      <p class="lead">Курс работает лучше разовых визитов. Абонемент действует 3 месяца, переносить сеансы можно без доплаты.</p>
+      <div class="packs">
+        <div class="pack"><h3>Разовый</h3><div class="sum">3 000 ₽</div><ul><li>Любой массаж 60 минут</li><li>Консультация в подарок</li></ul><a class="btn" href="#contact">Записаться</a></div>
+        <div class="pack main"><h3>5 сеансов</h3><div class="sum">13 500 ₽</div><div class="old">15 000 ₽</div><ul><li>Экономия 1 500 ₽</li><li>Можно чередовать виды массажа</li><li>Упражнения для дома</li></ul><a class="btn" href="#contact">Купить абонемент</a></div>
+        <div class="pack"><h3>10 сеансов</h3><div class="sum">25 500 ₽</div><div class="old">30 000 ₽</div><ul><li>Экономия 4 500 ₽</li><li>Можно подарить или разделить с близким</li></ul><a class="btn" href="#contact">Купить абонемент</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <div class="photo">Ваше фото</div>
+        <div>
+          <h2>Ольга Лебедева</h2>
+          <p class="lead">Медсестра по образованию, массажист с 2014 года. Работала в реабилитационном центре, теперь принимаю в своём кабинете.</p>
+          <ul>
+            <li>Медицинский колледж, сертификат «Медицинский массаж»</li>
+            <li>Повышение квалификации по спортивному и лимфодренажному массажу</li>
+            <li>Одноразовые простыни, гипоаллергенные масла</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quotes">
+        <blockquote>Три года болела шея от работы за ноутбуком. После пяти сеансов забыла, что такое таблетки от головы.<footer>Марина, дизайнер</footer></blockquote>
+        <blockquote>Хожу раз в месяц после полумарафонов. Ноги восстанавливаются в два раза быстрее.<footer>Алексей, бегун</footer></blockquote>
+        <blockquote>Очень бережно и спокойно. Ольга всё объясняет и спрашивает, комфортно ли.<footer>Ирина</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="session">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <details><summary>Будет больно?</summary><p>Нет. Лёгкий дискомфорт в забитых мышцах возможен, но силу нажима вы регулируете сами.</p></details>
+      <details><summary>Что взять с собой?</summary><p>Ничего. Простыни, полотенца и одноразовое бельё есть в кабинете.</p></details>
+      <details><summary>Можно ли во время беременности?</summary><p>Только после второго триместра и с разрешения врача. Для беременных есть отдельная мягкая программа.</p></details>
+      <details><summary>Как перенести запись?</summary><p>Напишите за 6 часов до начала — перенесём без штрафа.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Запишитесь на первый сеанс</h2>
+      <p>Отвечаю в течение часа с 9 до 21. Подберём время и вид массажа.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/79990000000">Написать в WhatsApp</a><a class="btn line" href="https://t.me/username">Telegram</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Адрес</dt><dd>Москва, ул. Пример, 8, кабинет 12</dd>
+      <dt>Часы приёма</dt><dd>Пн–сб, 9:00–21:00</dd>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© Ольга Лебедева, самозанятая. Имеются противопоказания, необходима консультация специалиста.</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Ольга Лебедева, массажист",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Записаться на массаж",
+    formHint: "Что беспокоит, удобное время",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

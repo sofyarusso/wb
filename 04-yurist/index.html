@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юрист Михаил Орлов — споры, договоры, защита прав</title>
+<meta name="description" content="Юрист по гражданским делам: споры с застройщиками, банками и продавцами, проверка договоров. Консультация в день обращения.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #1E2B26; --kit-ink: #EDEBE6; --kit-accent: #B08D57; --kit-on-accent: #141A17;
+    --kit-font: "PT Sans", system-ui, sans-serif; --kit-display: "PT Serif", Georgia, serif;
+    --bg: #1E2B26; --panel: #263630; --paper: #EDEBE6; --ink: #141A17; --brass: #B08D57; --muted: #A7B3AD; --stamp: #9E2B25;
+    --serif: "PT Serif", Georgia, serif; --sans: "PT Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--paper); font: 18px/1.6 var(--sans); overflow-x: clip; /* штамп в начале анимации шире экрана */ }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; margin: 0; }
+  h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 36px; }
+  section { padding: 96px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid rgba(176,141,87,.35); }
+  .logo { font-family: var(--serif); font-size: 22px; text-decoration: none; }
+  .logo small { display: block; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+  .links { display: flex; gap: 28px; font-size: 16px; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--paper); }
+  .btn { display: inline-block; padding: 15px 26px; background: var(--brass); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 2px; transition: background .2s; }
+  .btn:hover { background: var(--paper); }
+  .btn.line { background: transparent; color: var(--paper); border: 1px solid var(--brass); }
+
+  /* Главный экран: документ печатается, потом штамп */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding: 72px 0 96px; }
+  .hero h1 { font-size: clamp(38px, 5.2vw, 62px); }
+  .hero p { color: var(--muted); max-width: 30em; margin: 24px 0 32px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .doc { position: relative; background: var(--paper); color: var(--ink); padding: 40px 36px 56px; font-family: var(--serif); box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(1.5deg); }
+  .doc h3 { font-size: 18px; text-align: center; margin-bottom: 20px; }
+  .doc p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; opacity: 0; animation: show .5s forwards; }
+  .doc p:nth-of-type(1) { animation-delay: .3s; } .doc p:nth-of-type(2) { animation-delay: .7s; } .doc p:nth-of-type(3) { animation-delay: 1.1s; }
+  .doc .sign { margin-top: 28px; display: flex; justify-content: space-between; font-size: 14px; opacity: 0; animation: show .5s 1.5s forwards; }
+  .stamp { position: absolute; right: 28px; bottom: 34px; padding: 10px 18px; border: 4px double var(--stamp); color: var(--stamp); font-family: var(--sans); font-weight: 700; font-size: 22px; letter-spacing: .08em; border-radius: 6px; transform: rotate(-12deg) scale(2.4); opacity: 0; animation: stamp .35s 2.1s cubic-bezier(.3,1.4,.6,1) forwards; mix-blend-mode: multiply; }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes stamp { to { opacity: .9; transform: rotate(-12deg) scale(1); } }
+
+  .cases { width: 100%; border-collapse: collapse; }
+  .cases th { text-align: left; font-weight: 400; color: var(--muted); font-size: 15px; padding: 0 16px 12px 0; border-bottom: 1px solid var(--brass); }
+  .cases td { padding: 22px 16px 22px 0; border-bottom: 1px solid rgba(176,141,87,.25); vertical-align: top; }
+  .cases td:first-child { font-family: var(--serif); font-size: 21px; width: 34%; }
+  .cases td:last-child { white-space: nowrap; color: var(--brass); font-weight: 700; }
+
+  .results { background: var(--paper); color: var(--ink); }
+  .results .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .results b { display: block; font-family: var(--serif); font-size: 46px; color: var(--bg); }
+  .results p { margin: 6px 0 0; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .steps li { counter-increment: s; border-top: 2px solid var(--brass); padding-top: 18px; }
+  .steps li::before { content: "Шаг " counter(s); display: block; color: var(--brass); font-size: 15px; margin-bottom: 8px; }
+  .steps h3 { font-size: 21px; margin-bottom: 6px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .about { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: start; }
+  .ph { aspect-ratio: 4 / 5; background: linear-gradient(170deg, var(--panel), #3B4F46); border: 1px solid var(--brass); display: grid; place-items: end start; padding: 16px; font-size: 14px; color: var(--muted); }
+  .about ul { padding-left: 20px; color: var(--muted); }
+
+  details { border-bottom: 1px solid rgba(176,141,87,.3); padding: 20px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 21px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "§"; color: var(--brass); transition: transform .3s; }
+  details[open] summary::after { transform: rotate(180deg); }
+  details p { color: var(--muted); margin: 10px 0 0; max-width: 44em; }
+
+  .contact { background: var(--panel); }
+  .contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .contact p { color: var(--muted); }
+  .contact dl { margin: 0; }
+  .contact dt { color: var(--muted); font-size: 15px; margin-top: 16px; }
+  .contact dd { margin: 2px 0 0; font-size: 20px; }
+  footer { background: var(--panel); border-top: 1px solid rgba(176,141,87,.25); padding: 24px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .hero, .about, .contact .wrap { grid-template-columns: 1fr; }
+    .results .grid, .steps { grid-template-columns: 1fr; gap: 24px; }
+    .cases thead { display: none; }
+    .cases tr { display: grid; padding: 18px 0; border-bottom: 1px solid rgba(176,141,87,.25); }
+    .cases td { border: 0; padding: 2px 0; width: auto !important; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  /* Узкие телефоны: компактная шапка */
+  @media (max-width: 480px) {
+    nav { gap: 12px; }
+    nav .btn { padding: 10px 14px; font-size: 14px; box-shadow: none; white-space: nowrap; }
+    .logo { font-size: 18px; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Юрист Михаил Орлов — споры, договоры, защита прав">
+<meta property="og:description" content="Юрист по гражданским делам: споры с застройщиками, банками и продавцами, проверка договоров. Консультация в день обращения.">
+<meta name="theme-color" content="#1E2B26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23B08D57'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#">Михаил Орлов<small>юрист по гражданским делам</small></a>
+    <div class="links"><a href="#services">Услуги</a><a href="#steps">Как работаю</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Консультация</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Верну деньги и защищу ваши права в суде</h1>
+      <p>Споры с застройщиками, банками, страховыми и продавцами. Сначала оцениваю шансы честно — если дело не выиграть, скажу сразу.</p>
+      <div class="actions"><a class="btn" href="#contact">Получить консультацию</a><a class="btn line" href="#services">Услуги и цены</a></div>
+    </div>
+    <div class="doc" aria-hidden="true">
+      <h3>Претензия</h3>
+      <p>Прошу в течение 10 дней вернуть денежные средства, уплаченные по договору.</p>
+      <p>В случае отказа буду вынужден обратиться в суд с требованием о взыскании неустойки и штрафа.</p>
+      <p>Приложение: копия договора, копия чека.</p>
+      <div class="sign"><span>Дата</span><span>Подпись</span></div>
+      <div class="stamp">ПРИНЯТО</div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>С чем помогаю</h2>
+      <table class="cases">
+        <thead><tr><th>Ситуация</th><th>Что сделаю</th><th>Стоимость</th></tr></thead>
+        <tbody>
+          <tr><td>Застройщик задержал сдачу квартиры</td><td>Посчитаю неустойку, направлю претензию, подам иск</td><td>от 25 000 ₽</td></tr>
+          <tr><td>Навязали страховку или услугу при кредите</td><td>Подготовлю заявление на возврат и жалобу в Банк России</td><td>от 5 000 ₽</td></tr>
+          <tr><td>Продавец не возвращает деньги за товар</td><td>Претензия, иск, представительство в суде</td><td>от 15 000 ₽</td></tr>
+          <tr><td>Нужно проверить договор перед подписанием</td><td>Найду риски и предложу правки за 2 дня</td><td>от 4 000 ₽</td></tr>
+          <tr><td>Не знаете, с чего начать</td><td>Консультация: разберём документы и план действий</td><td>2 500 ₽ / 60 мин</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="results">
+    <div class="wrap grid">
+      <div><b>14 лет</b><p>в гражданских делах</p></div>
+      <div><b>300+</b><p>дел в судах общей юрисдикции</p></div>
+      <div><b>Фикс</b><p>стоимость фиксируется в договоре и не меняется</p></div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <h2>Как я работаю</h2>
+      <ol class="steps">
+        <li><h3>Изучаю документы</h3><p>Присылаете договор и переписку, я оцениваю перспективы дела.</p></li>
+        <li><h3>Договор</h3><p>Фиксируем объём работы, сроки и цену.</p></li>
+        <li><h3>Досудебно</h3><p>Претензия часто решает вопрос без суда.</p></li>
+        <li><h3>Суд</h3><p>Готовлю иск и представляю ваши интересы до решения.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="ph" role="img" aria-label="Фото юриста">Ваше фото</div>
+      <div>
+        <h2>Обо мне</h2>
+        <p>Я частнопрактикующий юрист. Веду дела сам, от первой консультации до решения суда — вас не передадут помощнику.</p>
+        <ul>
+          <li>Юридический факультет СПбГУ</li>
+          <li>14 лет практики в защите прав потребителей</li>
+          <li>Работаю по договору, выдаю закрывающие документы</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <details><summary>Можно ли работать дистанционно?</summary><p>Да. Документы присылаете в мессенджер, договор подписываем электронно, в суде представляю по доверенности.</p></details>
+      <details><summary>Кто оплачивает расходы на юриста?</summary><p>Если суд выигран, расходы на представителя можно взыскать с проигравшей стороны.</p></details>
+      <details><summary>Сколько длится дело?</summary><p>Претензия — 10–30 дней. Суд первой инстанции — обычно 2–4 месяца.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Расскажите о ситуации</h2>
+      <p>Опишите проблему в паре предложений и приложите документы. Отвечу в день обращения.</p>
+      <div class="actions"><a class="btn" href="https://t.me/username">Написать в Telegram</a><a class="btn line" href="mailto:mail@example.ru">Написать на почту</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Офис</dt><dd>Санкт-Петербург, Невский пр., 1, офис 10</dd>
+      <dt>Приём</dt><dd>Пн–Пт, 10:00–19:00</dd>
+    </dl>
+  </div>
+</section>
+<footer><div class="wrap"><span>© ИП Орлов М. А., ИНН 000000000000</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Юрист Михаил Орлов",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Получить консультацию",
+    formHint: "Кратко опишите ситуацию",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

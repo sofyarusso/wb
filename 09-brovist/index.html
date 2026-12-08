@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Брови и ресницы — мастер Виктория</title>
+<meta name="description" content="Архитектура бровей, окрашивание, ламинирование бровей и ресниц. Подбираю форму под черты лица.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Golos+Text:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #F2EEF0; --kit-ink: #1F1513; --kit-accent: #5A3E36; --kit-on-accent: #FBF9FA;
+    --kit-font: "Golos Text", system-ui, sans-serif; --kit-display: "Playfair Display", Georgia, serif;
+    --bg: #F2EEF0; --paper: #FBF9FA; --cocoa: #5A3E36; --rose: #C08A7A; --ink: #1F1513; --muted: #7A6560; --line: #E1D6D8;
+    --display: "Playfair Display", Georgia, serif; --body: "Golos Text", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--cocoa); outline-offset: 3px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.12; margin: 0; }
+  h2 { font-size: clamp(32px, 4.6vw, 52px); margin-bottom: 36px; }
+  section { padding: 96px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+  .logo { font-family: var(--display); font-style: italic; font-size: 26px; text-decoration: none; color: var(--cocoa); }
+  .links { display: flex; gap: 28px; font-size: 15px; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--cocoa); }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--cocoa); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px; transition: background .2s; }
+  .btn:hover { background: var(--ink); }
+  .btn.out { background: transparent; color: var(--cocoa); border: 1px solid var(--cocoa); }
+
+  /* Главный экран: брови прорисовываются, как карандашом */
+  .hero { text-align: center; padding: 40px 0 96px; }
+  .brows { width: min(520px, 90vw); margin: 0 auto 36px; display: block; overflow: visible; }
+  .brows path { fill: none; stroke: var(--cocoa); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s cubic-bezier(.6,.1,.3,1) forwards; }
+  .brows path.r { animation-delay: .5s; }
+  .brows .guide { stroke: var(--rose); stroke-width: 1; stroke-dasharray: 4 6; opacity: 0; animation: fadein .6s 2.1s forwards; }
+  .brows circle { fill: var(--rose); opacity: 0; animation: fadein .4s 2.1s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 80px); max-width: 14ch; margin: 0 auto; }
+  .hero p { color: var(--muted); max-width: 32em; margin: 22px auto 32px; }
+  .hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .services { background: var(--paper); }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  .item { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .item h3 { font-size: 22px; }
+  .item b { font-family: var(--display); font-size: 22px; font-weight: 500; color: var(--cocoa); }
+  .item p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 15px; }
+  .item span { color: var(--rose); font-size: 14px; }
+
+  .ba { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ba figure { margin: 0; }
+  .ba .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; }
+  .ba .pair div { background: linear-gradient(160deg, #E7D9D6, #B79C95); display: grid; place-items: end start; padding: 10px; font-size: 13px; color: var(--paper); }
+  .ba .pair div + div { background: linear-gradient(160deg, #D8C1BA, #8E6A60); }
+  .ba figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-family: var(--display); font-style: italic; font-size: 48px; color: var(--rose); line-height: 1; margin-bottom: 10px; }
+  .steps h3 { font-size: 21px; margin-bottom: 6px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; border-radius: 240px 240px 0 0; background: linear-gradient(170deg, #E7D9D6, var(--rose)); display: grid; place-items: end center; padding: 18px; font-size: 14px; color: var(--paper); }
+  .about p { color: var(--muted); }
+
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--display); font-size: 22px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--rose); transition: transform .3s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); max-width: 44em; margin: 10px 0 0; }
+
+  .contact { background: var(--cocoa); color: var(--paper); text-align: center; }
+  .contact p { opacity: .85; max-width: 30em; margin: -12px auto 32px; }
+  .contact .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact .btn { background: var(--paper); color: var(--cocoa); }
+  .contact .btn.out { background: transparent; color: var(--paper); border-color: var(--paper); }
+  .contact address { font-style: normal; margin-top: 32px; opacity: .85; }
+  footer { background: var(--cocoa); color: var(--paper); padding: 0 0 40px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; opacity: .75; }
+
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .list, .about, .ba { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  /* Узкие телефоны: компактная шапка */
+  @media (max-width: 480px) {
+    nav { gap: 12px; }
+    nav .btn { padding: 10px 14px; font-size: 14px; box-shadow: none; white-space: nowrap; }
+    .logo { font-size: 18px; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Брови и ресницы — мастер Виктория">
+<meta property="og:description" content="Архитектура бровей, окрашивание, ламинирование бровей и ресниц. Подбираю форму под черты лица.">
+<meta name="theme-color" content="#F2EEF0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235A3E36'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#">Виктория</a>
+    <div class="links"><a href="#services">Услуги</a><a href="#works">До и после</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Записаться</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <svg class="brows" viewBox="0 0 520 120" aria-hidden="true">
+      <line class="guide" x1="260" y1="0" x2="260" y2="120"/>
+      <path pathLength="1" d="M228 86 C190 70 150 44 112 40 C84 37 58 52 40 70"/>
+      <path class="r" pathLength="1" d="M292 86 C330 70 370 44 408 40 C436 37 462 52 480 70"/>
+      <circle cx="112" cy="40" r="4"/><circle cx="408" cy="40" r="4"/>
+    </svg>
+    <h1>Брови, которые подходят именно вам</h1>
+    <p>Подбираю форму по пропорциям лица, а не по моде. Окрашивание, долговременная укладка и ламинирование ресниц в уютной студии.</p>
+    <div class="actions"><a class="btn" href="#contact">Записаться</a><a class="btn out" href="#services">Услуги и цены</a></div>
+  </div>
+
+  <section id="services" class="services">
+    <div class="wrap">
+      <h2>Услуги и цены</h2>
+      <div class="list">
+        <div class="item"><h3>Архитектура бровей</h3><b>1 500 ₽</b><span>45 минут</span><p>Подбор формы, коррекция воском и пинцетом</p></div>
+        <div class="item"><h3>Архитектура с окрашиванием</h3><b>2 200 ₽</b><span>1 час</span><p>Краска или хна, оттенок под цвет волос</p></div>
+        <div class="item"><h3>Долговременная укладка</h3><b>2 800 ₽</b><span>1 час 15 минут</span><p>Брови держат форму 4–6 недель</p></div>
+        <div class="item"><h3>Ламинирование ресниц</h3><b>2 500 ₽</b><span>1 час</span><p>Изгиб и окрашивание, эффект на 6–8 недель</p></div>
+        <div class="item"><h3>Брови + ресницы</h3><b>4 600 ₽</b><span>2 часа</span><p>Укладка бровей и ламинирование ресниц за один визит</p></div>
+        <div class="item"><h3>Коррекция</h3><b>900 ₽</b><span>30 минут</span><p>Поддержание формы через 3–4 недели</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <h2>До и после</h2>
+      <div class="ba">
+        <figure><div class="pair" role="img" aria-label="Фото до и после"><div>До</div><div>После</div></div><figcaption>Архитектура и окрашивание хной</figcaption></figure>
+        <figure><div class="pair" role="img" aria-label="Фото до и после"><div>До</div><div>После</div></div><figcaption>Долговременная укладка</figcaption></figure>
+        <figure><div class="pair" role="img" aria-label="Фото до и после"><div>До</div><div>После</div></div><figcaption>Ламинирование ресниц</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Как проходит процедура</h2>
+      <ol class="steps">
+        <li><h3>Разговор</h3><p>Обсуждаем, что нравится и чего хочется избежать.</p></li>
+        <li><h3>Разметка</h3><p>Размечаю форму по пропорциям лица и показываю в зеркале.</p></li>
+        <li><h3>Работа</h3><p>Коррекция, окрашивание или укладка — без спешки.</p></li>
+        <li><h3>Уход</h3><p>Рассказываю, как сохранить результат дольше.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="ph" role="img" aria-label="Фото мастера">Ваше фото</div>
+      <div>
+        <h2>Обо мне</h2>
+        <p>Меня зовут Виктория, я бровист с 7-летним опытом. Люблю естественный результат: чтобы брови выглядели вашими, только лучше.</p>
+        <p>Работаю на гипоаллергенных составах, перед окрашиванием делаю тест на чувствительность.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <details><summary>Как подготовиться к процедуре?</summary><p>Не выщипывайте брови 3–4 недели до визита — так я смогу выбрать лучшую форму.</p></details>
+      <details><summary>Сколько держится окрашивание?</summary><p>На коже — 7–10 дней, на волосках — до 4 недель.</p></details>
+      <details><summary>Можно ли беременным?</summary><p>Архитектура и окрашивание — да. Ламинирование лучше отложить.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Запишитесь на удобное время</h2>
+    <p>Напишите, какая услуга интересует, — пришлю свободные окошки.</p>
+    <div class="actions"><a class="btn" href="https://t.me/username">Записаться в Telegram</a><a class="btn out" href="https://wa.me/79990000000">WhatsApp</a></div>
+    <address>Москва, ул. Пример, 7 · <a href="tel:+79990000000">+7 999 000-00-00</a></address>
+  </div>
+</section>
+<footer><div class="wrap"><span>© Студия бровей «Виктория»</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Студия бровей «Виктория»",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Записаться на процедуру",
+    formHint: "Какая услуга интересует",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

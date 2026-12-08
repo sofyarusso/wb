@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Логопед для детей — Наталья Кузнецова</title>
+<meta name="description" content="Логопед-дефектолог для детей от 3 до 10 лет. Постановка звуков, запуск речи, подготовка к школе. Онлайн и очно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Neucha&family=Nunito:wght@400;600;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Цвета и шрифты меняются здесь */
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #6EC1E4; --kit-ink: #1E3A4C; --kit-accent: #2F7A3A; --kit-on-accent: #FFFFFF;
+    --kit-font: "Nunito", system-ui, sans-serif; --kit-display: "Neucha", Georgia, serif;
+    --sky: #6EC1E4; --sky-soft: #E3F4FB; --grass: #7BC67E; --grass-dark: #2F7A3A; --sun: #FFD25E; --ink: #1E3A4C; --muted: #557083; --white: #FFFFFF; --berry: #E8607A;
+    --display: "Neucha", "Comic Sans MS", cursive; --body: "Nunito", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 17px/1.65 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+  h2 { font-size: clamp(36px, 4.8vw, 56px); margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 34em; margin: 0 0 40px; }
+  section { padding: 96px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 20px; }
+  .logo { font-family: var(--display); font-size: 26px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo b { width: 34px; height: 34px; border-radius: 50%; background: var(--sun); display: grid; place-items: center; font-weight: 400; }
+  .links { display: flex; gap: 28px; font-size: 15px; font-weight: 600; }
+  .links a { text-decoration: none; }
+  .links a:hover { color: var(--grass-dark); }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 18px; background: var(--grass-dark); color: var(--white); text-decoration: none; font-weight: 800; box-shadow: 0 5px 0 #1E5527; transition: transform .1s, box-shadow .1s; }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 #1E5527; }
+  .btn.white { background: var(--white); color: var(--ink); box-shadow: 0 5px 0 #B9DDEC; }
+
+  /* Главный экран: буквы «Р-р-р» прыгают, как мячик */
+  .top { background: var(--sky); position: relative; overflow: hidden; }
+  .top::after { content: ""; position: absolute; left: -5%; right: -5%; bottom: -60px; height: 120px; background: var(--white); border-radius: 50% 50% 0 0; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 36px 24px 130px; position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 74px); }
+  .hero p { max-width: 30em; margin: 20px 0 32px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .bubble { background: var(--white); border-radius: 40px; padding: 40px 28px 34px; position: relative; justify-self: center; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 20px 0 rgba(30,58,76,.12); }
+  .bubble::after { content: ""; position: absolute; left: 22%; bottom: -26px; border: 18px solid transparent; border-top: 26px solid var(--white); border-left-width: 6px; }
+  .say { font-family: var(--display); font-size: clamp(64px, 9vw, 118px); line-height: 1; display: flex; justify-content: center; gap: 4px; height: 1.3em; align-items: flex-end; }
+  .say span { display: inline-block; animation: hop .9s cubic-bezier(.3,0,.5,1) both; animation-iteration-count: 3; transform-origin: 50% 100%; }
+  .say span:nth-child(1) { color: var(--berry); }
+  .say span:nth-child(2), .say span:nth-child(4) { color: var(--muted); font-size: .6em; }
+  .say span:nth-child(3) { color: var(--grass-dark); animation-delay: .25s; }
+  .say span:nth-child(5) { color: var(--sky); animation-delay: .5s; }
+  .say span:nth-child(6) { color: var(--sun); animation-delay: .6s; }
+  @keyframes hop { 0%, 100% { transform: translateY(0) scale(1.08, .9); } 40% { transform: translateY(-36%) scale(.95, 1.06); } 70% { transform: translateY(0) scale(1.1, .88); } 85% { transform: translateY(-6%) scale(1); } }
+  .bubble p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+
+  /* С чем работаю */
+  .issues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .issues div { background: var(--sky-soft); border-radius: 26px; padding: 26px; }
+  .issues div:nth-child(3n+2) { background: #EAF6EA; }
+  .issues div:nth-child(3n) { background: #FFF6DC; }
+  .issues h3 { font-size: 26px; margin-bottom: 6px; }
+  .issues p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Проверка речи по возрасту */
+  .check { background: var(--sky-soft); border-radius: 40px; margin: 0 16px; }
+  .ages { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .ages button { font: 800 16px var(--body); border: 0; background: var(--white); color: var(--ink); padding: 12px 20px; border-radius: 14px; cursor: pointer; }
+  .ages button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+  .cgrid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 24px; align-items: start; }
+  .sounds { background: var(--white); border-radius: 28px; padding: 26px; }
+  .sounds h3 { font-size: 24px; margin-bottom: 4px; }
+  .sounds > p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .slist { display: flex; flex-wrap: wrap; gap: 10px; }
+  .slist label { cursor: pointer; }
+  .slist input { position: absolute; opacity: 0; pointer-events: none; }
+  .slist span { display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 10px; border-radius: 16px; border: 2px solid #CFE6F1; font-family: var(--display); font-size: 26px; }
+  .slist input:checked + span { background: var(--berry); border-color: var(--berry); color: var(--white); }
+  .slist input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .verdict { background: var(--grass-dark); color: var(--white); border-radius: 28px; padding: 28px; }
+  .verdict.warn { background: var(--berry); }
+  .verdict h3 { font-size: 28px; margin-bottom: 8px; }
+  .verdict p { margin: 0 0 18px; opacity: .92; font-size: 15px; }
+  .verdict .btn { background: var(--white); color: var(--ink); box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+  .disclaimer { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+  .plan { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .plan li { counter-increment: s; text-align: center; }
+  .plan li::before { content: counter(s); display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--sun); font-family: var(--display); font-size: 30px; }
+  .plan h3 { font-size: 24px; margin-bottom: 4px; }
+  .plan p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .price { border: 3px solid var(--sky-soft); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .price.main { border-color: var(--grass); }
+  .price h3 { font-size: 28px; }
+  .price b { font-size: 32px; font-weight: 800; }
+  .price p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .price .btn { text-align: center; margin-top: 12px; }
+
+  .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+  .photo { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #BFE5F5, var(--sky) 70%); display: grid; place-items: center; color: var(--white); font-weight: 800; border: 10px solid var(--sun); }
+  .about ul { padding-left: 20px; color: var(--muted); }
+  .about li { margin-bottom: 6px; }
+
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  blockquote { margin: 0; background: #FFF6DC; border-radius: 26px; padding: 26px; font-size: 16px; }
+  blockquote footer { font-weight: 800; font-size: 14px; margin-top: 10px; }
+
+  details { background: var(--sky-soft); border-radius: 20px; padding: 18px 22px; margin-bottom: 10px; }
+  summary { cursor: pointer; list-style: none; font-weight: 800; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--display); font-size: 26px; line-height: 1; transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .contact { background: var(--grass); }
+  .contact .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .contact .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+  .contact dl { background: var(--white); border-radius: 28px; padding: 24px 26px; margin: 0; }
+  .contact dt { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .contact dt:first-child { margin-top: 0; }
+  .contact dd { margin: 2px 0 0; font-weight: 800; font-size: 18px; }
+  .site-footer { background: var(--grass); padding: 0 0 36px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 2px solid rgba(30,58,76,.15); padding-top: 22px; }
+
+  @media (max-width: 900px) {
+    .hero, .cgrid, .about, .contact .wrap { grid-template-columns: 1fr; }
+    .issues, .plan, .prices, .quotes { grid-template-columns: 1fr; }
+    .photo { max-width: 260px; }
+    .check { margin: 0 8px; border-radius: 28px; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 14px; font-size: 14px; box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Логопед для детей — Наталья Кузнецова">
+<meta property="og:description" content="Логопед-дефектолог для детей от 3 до 10 лет. Постановка звуков, запуск речи, подготовка к школе. Онлайн и очно.">
+<meta name="theme-color" content="#6EC1E4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232F7A3A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#"><b>Р</b>Наталья Кузнецова</a>
+    <div class="links"><a href="#check">Проверить речь</a><a href="#lessons">Занятия</a><a href="#prices">Цены</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Записаться</a>
+  </nav>
+</header>
+<div class="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Поможем ребёнку заговорить чисто и уверенно</h1>
+      <p>Логопед-дефектолог для детей от 3 до 10 лет. Занятия в игре, без слёз и зубрёжки. Первые результаты родители слышат через месяц.</p>
+      <div class="actions"><a class="btn" href="#contact">Записаться на диагностику</a><a class="btn white" href="#check">Проверить речь за минуту</a></div>
+    </div>
+    <div class="bubble" aria-hidden="true">
+      <div class="say"><span>Р</span><span>-</span><span>р</span><span>-</span><span>р</span><span>!</span></div>
+      <p>Тигрёнок рычит, а у Миши пока не получается. Это поправимо.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="issues">
+    <div class="wrap">
+      <h2>С чем приходят родители</h2>
+      <p class="lead">Если узнали своего ребёнка хотя бы в одном пункте — приходите на диагностику. Чем раньше начать, тем быстрее результат.</p>
+      <div class="issues">
+        <div><h3>Не выговаривает звуки</h3><p>Р, Л, шипящие или свистящие звучат неправильно или пропускаются.</p></div>
+        <div><h3>Мало говорит</h3><p>В 2,5–3 года в словаре меньше 50 слов, нет простых фраз.</p></div>
+        <div><h3>Путает слоги</h3><p>Переставляет слоги, «съедает» окончания, говорит невнятно.</p></div>
+        <div><h3>Скоро в школу</h3><p>Нужно подготовиться к чтению и письму, развить фонематический слух.</p></div>
+        <div><h3>Заикание</h3><p>Запинки, повторы первого слога, напряжение при разговоре.</p></div>
+        <div><h3>Ошибки в письме</h3><p>Школьник пропускает или путает буквы — это дисграфия, её можно исправить.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="check" class="check">
+    <div class="wrap">
+      <h2>Проверьте речь ребёнка за минуту</h2>
+      <p class="lead">Выберите возраст и отметьте звуки, которые ребёнок пока произносит неправильно.</p>
+      <div class="ages" role="group" aria-label="Возраст ребёнка">
+        <button type="button" data-age="3" aria-pressed="false">3 года</button>
+        <button type="button" data-age="4" aria-pressed="true">4 года</button>
+        <button type="button" data-age="5" aria-pressed="false">5 лет</button>
+        <button type="button" data-age="6" aria-pressed="false">6 лет и старше</button>
+      </div>
+      <div class="cgrid">
+        <div class="sounds">
+          <h3>К этому возрасту обычно звучат чисто</h3>
+          <p>Нажмите на звук, если с ним есть трудности.</p>
+          <div class="slist" id="slist"></div>
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite"><h3></h3><p></p><a class="btn" href="#contact">Записаться на диагностику</a></div>
+      </div>
+      <p class="disclaimer">Это ориентир по возрастным нормам, а не диагноз. Точную картину покажет очная диагностика.</p>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <div class="wrap">
+      <h2>Как проходят занятия</h2>
+      <p class="lead">Занятие длится 30–45 минут в зависимости от возраста. Родители могут присутствовать.</p>
+      <ol class="plan">
+        <li><h3>Диагностика</h3><p>Проверяю звуки, слух, словарь, моторику. 40 минут в игре.</p></li>
+        <li><h3>План</h3><p>Объясняю, что происходит, и сколько занятий понадобится.</p></li>
+        <li><h3>Занятия</h3><p>1–2 раза в неделю: артикуляция, игры, карточки, логоритмика.</p></li>
+        <li><h3>Дома</h3><p>Даю короткие задания на 10 минут в день с видеоинструкцией.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="prices" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Цены</h2>
+      <p class="lead">Онлайн-занятия так же эффективны для детей старше 5 лет. Малышам лучше очно.</p>
+      <div class="prices">
+        <div class="price"><h3>Диагностика</h3><b>2 000 ₽</b><p>40 минут, письменное заключение и план занятий.</p><a class="btn white" href="#contact">Записаться</a></div>
+        <div class="price main"><h3>Разовое занятие</h3><b>1 800 ₽</b><p>Очно или онлайн, 30–45 минут, домашнее задание.</p><a class="btn" href="#contact">Записаться</a></div>
+        <div class="price"><h3>Абонемент на 8</h3><b>12 800 ₽</b><p>1 600 ₽ за занятие. Действует 6 недель, пропуск по болезни переносится.</p><a class="btn white" href="#contact">Купить</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top: 0">
+    <div class="wrap">
+      <div class="about">
+        <div class="photo">Ваше фото</div>
+        <div>
+          <h2>Наталья Кузнецова</h2>
+          <p class="lead">Логопед-дефектолог, 14 лет работы с детьми. Раньше — логопед в детском саду, теперь веду частную практику.</p>
+          <ul>
+            <li>Высшее дефектологическое образование</li>
+            <li>Курсы по логопедическому массажу и нейропсихологии</li>
+            <li>Более 600 детей, которые теперь говорят чисто</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quotes">
+        <blockquote>Сын не выговаривал Р и Ш. За 3 месяца поставили оба звука, а ещё он полюбил занятия и ждёт их.<footer>Мама Тимура, 5 лет</footer></blockquote>
+        <blockquote>Занимаемся онлайн из другого города. Удобно, и дочка не отвлекается — у Натальи всё в игре.<footer>Мама Евы, 6 лет</footer></blockquote>
+        <blockquote>Наталья объяснила, что делать дома, и не пугала. Через полгода в саду заметили разницу.<footer>Папа Лёвы, 4 года</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <details><summary>С какого возраста идти к логопеду?</summary><p>Первую консультацию стоит пройти в 3 года, даже если кажется, что всё в порядке. Если ребёнок в 2,5 года почти не говорит — раньше.</p></details>
+      <details><summary>Сколько нужно занятий?</summary><p>Постановка одного звука — в среднем 10–20 занятий. Точнее скажу после диагностики.</p></details>
+      <details><summary>Нужен ли логопедический массаж?</summary><p>Только при дизартрии или слабых мышцах артикуляции. Если не нужен — не предложу.</p></details>
+      <details><summary>Можно ли заниматься онлайн?</summary><p>Да, для детей старше 5 лет. Понадобится компьютер или планшет и немного помощи родителя.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Запишитесь на диагностику</h2>
+      <p>Напишите возраст ребёнка и что беспокоит — предложу удобное время.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/79990000000">Написать в WhatsApp</a><a class="btn white" href="https://t.me/username">Telegram</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Кабинет</dt><dd>Москва, ул. Пример, 6</dd>
+      <dt>Приём</dt><dd>Пн–сб, 9:00–19:00</dd>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© Наталья Кузнецова, логопед-дефектолог</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+  // Возрастные нормы звукопроизношения (ориентир): к 3 годам — ранние согласные, к 4 — свистящие, к 5 — шипящие и Л, к 6 — Р
+  const NORMS = { 3: ["П", "Б", "М", "Т", "Д", "Н", "К", "Г", "Х", "Ф", "В"], 4: ["С", "З", "Ц"], 5: ["Ш", "Ж", "Ч", "Щ", "Л"], 6: ["Р", "Рь"] };
+  const soundsFor = age => Object.keys(NORMS).filter(a => +a <= age).flatMap(a => NORMS[a]);
+  const slist = document.getElementById("slist"), verdict = document.getElementById("verdict");
+  let age = 4;
+  function render() {
+    slist.innerHTML = soundsFor(age).map(s => `<label><input type="checkbox" value="${s}"><span>${s}</span></label>`).join("");
+    judge();
+  }
+  function judge() {
+    const bad = [...slist.querySelectorAll("input:checked")].map(i => i.value);
+    verdict.classList.toggle("warn", bad.length > 0);
+    verdict.querySelector("h3").textContent = bad.length ? "Стоит показаться логопеду" : "Похоже, всё по возрасту";
+    verdict.querySelector("p").textContent = bad.length
+      ? "К этому возрасту " + (bad.length === 1 ? "звук " + bad[0] + " обычно уже звучит" : "звуки " + bad.join(", ") + " обычно уже звучат") + " чисто. Сами такие трудности редко проходят — лучше проверить."
+      : "Если трудностей нет, отлично. Но если вас что-то смущает в речи ребёнка — приходите, разберёмся вместе.";
+  }
+  slist.addEventListener("change", judge);
+  document.querySelectorAll(".ages button").forEach(b => b.addEventListener("click", () => {
+    age = +b.dataset.age;
+    document.querySelectorAll(".ages button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  render();
+  console.assert(soundsFor(3).length === 11 && soundsFor(6).includes("Р") && !soundsFor(4).includes("Ш"), "speech norms");
+</script>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Наталья Кузнецова, логопед",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Записаться на диагностику",
+    formHint: "Возраст ребёнка и что беспокоит",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

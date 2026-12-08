@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Груминг-салон «Хвост» — стрижка собак и кошек</title>
+<meta name="description" content="Комплексный груминг, гигиеническая стрижка и мытьё собак и кошек. Без седации, с перерывами, видео из салона для хозяина.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Onest:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Цвета и шрифты меняются здесь */
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #B8A9FF; --kit-ink: #2B1B5A; --kit-accent: #2B1B5A; --kit-on-accent: #FFFFFF;
+    --kit-font: "Onest", system-ui, sans-serif; --kit-display: "Balsamiq Sans", Georgia, serif;
+    --lav: #B8A9FF; --lav-soft: #EEEAFF; --ink: #2B1B5A; --amber: #FFB200; --white: #FFFFFF; --muted: #5C5480; --cream: #FFF8EC;
+    --display: "Balsamiq Sans", "Comic Sans MS", system-ui, sans-serif; --body: "Onest", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.1; margin: 0; }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 34em; margin: 0 0 40px; }
+  section { padding: 96px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 20px; }
+  .logo { font-family: var(--display); font-weight: 700; font-size: 26px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo svg { width: 28px; height: 28px; fill: var(--ink); }
+  .links { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline wavy; text-underline-offset: 6px; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--ink); color: var(--white); text-decoration: none; font-weight: 700; border: 0; transition: transform .2s; }
+  .btn:hover { transform: rotate(-2deg) scale(1.03); }
+  .btn.amber { background: var(--amber); color: var(--ink); }
+  .btn.white { background: var(--white); color: var(--ink); }
+
+  /* Главный экран: следы лап идут к карточке питомца */
+  .top { background: var(--lav); position: relative; overflow: hidden; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 40px 24px 110px; position: relative; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 76px); }
+  .hero p { max-width: 30em; margin: 22px 0 32px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .trail { position: absolute; inset: 0; pointer-events: none; }
+  .trail svg { position: absolute; width: 34px; height: 34px; fill: var(--ink); opacity: 0; animation: step .35s cubic-bezier(.3,1.6,.5,1) forwards; }
+  @keyframes step { from { opacity: 0; transform: var(--r) scale(.3); } to { opacity: .16; transform: var(--r) scale(1); } }
+  .pet { background: var(--white); border-radius: 32px; padding: 26px; box-shadow: 0 24px 50px rgba(43,27,90,.2); transform: rotate(2deg); max-width: 380px; justify-self: center; width: 100%; animation: arrive .6s 2.4s cubic-bezier(.3,1.5,.5,1) both; }
+  @keyframes arrive { from { opacity: 0; transform: rotate(8deg) translateY(30px); } }
+  .pet .ph { aspect-ratio: 1; border-radius: 22px; background: radial-gradient(circle at 50% 40%, #FFD98A, #F2A93B 70%); display: grid; place-items: center; position: relative; }
+  .pet .ph svg { width: 62%; }
+  .pet h3 { font-size: 24px; margin: 16px 0 4px; }
+  .pet p { margin: 0; color: var(--muted); font-size: 15px; }
+  .pet .tag { display: inline-block; background: var(--lav-soft); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 500; margin: 10px 6px 0 0; }
+
+  /* Прайс по размеру питомца */
+  .sizes { display: inline-flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+  .sizes button { font: 500 15px var(--body); border: 2px solid var(--ink); background: transparent; color: var(--ink); padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  .sizes button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+  .plist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .plist div { background: var(--white); border-radius: 22px; padding: 24px; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: baseline; }
+  .plist h3 { font-size: 22px; }
+  .plist b { font-family: var(--display); font-size: 26px; white-space: nowrap; }
+  .plist p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 15px; }
+  .hint { font-size: 14px; color: var(--muted); margin-top: 16px; }
+
+  /* Как бережём */
+  .care { background: var(--ink); color: var(--white); border-radius: 40px; margin: 0 16px; }
+  .care .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .care h2 { color: var(--amber); }
+  .care .lead { color: #C9C2EA; }
+  .care h3 { font-size: 21px; margin-bottom: 6px; }
+  .care p { margin: 0; color: #C9C2EA; font-size: 15px; }
+  .care .ico { width: 54px; height: 54px; border-radius: 18px; background: var(--lav); display: grid; place-items: center; margin-bottom: 16px; font-size: 26px; }
+
+  .visit { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .visit li { counter-increment: s; background: var(--white); border-radius: 22px; padding: 24px; }
+  .visit li::before { content: counter(s); font-family: var(--display); font-weight: 700; font-size: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--amber); display: grid; place-items: center; margin-bottom: 12px; }
+  .visit h3 { font-size: 20px; margin-bottom: 4px; }
+  .visit p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .gallery div { aspect-ratio: 3 / 4; border-radius: 24px; display: grid; place-items: end start; padding: 14px; color: var(--white); font-size: 14px; font-weight: 500; }
+  .gallery div:nth-child(1) { background: linear-gradient(160deg, #D9CCFF, #8E7BE0); }
+  .gallery div:nth-child(2) { background: linear-gradient(160deg, #FFE1A8, #E59A2B); transform: translateY(24px); }
+  .gallery div:nth-child(3) { background: linear-gradient(160deg, #C8E8DA, #5BA889); }
+  .gallery div:nth-child(4) { background: linear-gradient(160deg, #FFD0D0, #D9706F); transform: translateY(24px); }
+
+  details { background: var(--white); border-radius: 18px; padding: 18px 22px; margin-bottom: 10px; }
+  summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--display); font-size: 24px; line-height: 1; transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .contact { background: var(--amber); }
+  .contact .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .contact dl { background: var(--white); border-radius: 26px; padding: 24px 26px; margin: 0; }
+  .contact dt { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .contact dt:first-child { margin-top: 0; }
+  .contact dd { margin: 2px 0 0; font-weight: 700; font-size: 18px; }
+  .site-footer { background: var(--amber); padding: 0 0 36px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 2px dashed rgba(43,27,90,.25); padding-top: 22px; }
+
+  @media (max-width: 900px) {
+    .hero, .contact .wrap { grid-template-columns: 1fr; }
+    .plist, .care .grid, .visit { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .care { margin: 0 8px; border-radius: 28px; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 14px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Груминг-салон «Хвост» — стрижка собак и кошек">
+<meta property="og:description" content="Комплексный груминг, гигиеническая стрижка и мытьё собак и кошек. Без седации, с перерывами, видео из салона для хозяина.">
+<meta name="theme-color" content="#B8A9FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232B1B5A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="7.5" ry="6.5"/><ellipse cx="7" cy="12.5" rx="3" ry="3.8"/><ellipse cx="12.5" cy="7" rx="3" ry="3.8"/><ellipse cx="19.5" cy="7" rx="3" ry="3.8"/><ellipse cx="25" cy="12.5" rx="3" ry="3.8"/></symbol>
+</svg>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#paw"/></svg>Хвост</a>
+    <div class="links"><a href="#prices">Цены</a><a href="#care">Как бережём</a><a href="#works">Работы</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Записаться</a>
+  </nav>
+</header>
+<div class="top">
+  <div class="trail" id="trail" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div>
+      <h1>Стрижка, после которой питомец не боится ехать снова</h1>
+      <p>Груминг собак и кошек без седации и спешки. Делаем перерывы, если малыш устал, и присылаем вам видео из салона.</p>
+      <div class="actions"><a class="btn" href="#contact">Записать питомца</a><a class="btn white" href="#prices">Цены</a></div>
+    </div>
+    <div class="pet">
+      <div class="ph">
+        <svg viewBox="0 0 120 110" aria-hidden="true"><path d="M20 30c-6-18 6-26 18-18l8 8h28l8-8c12-8 24 0 18 18-4 12-6 14-4 26 2 22-14 42-38 42S18 78 20 56c1-12-2-14 0-26Z" fill="#FFF1D6"/><circle cx="46" cy="52" r="5" fill="#2B1B5A"/><circle cx="74" cy="52" r="5" fill="#2B1B5A"/><ellipse cx="60" cy="68" rx="8" ry="6" fill="#2B1B5A"/><path d="M52 78q8 7 16 0" stroke="#2B1B5A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <h3>Буся, мальтипу</h3>
+      <p>Комплекс за 2,5 часа. Пришла испуганной, ушла с бантиком.</p>
+      <span class="tag">Без седации</span><span class="tag">Видео хозяйке</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="prices">
+    <div class="wrap">
+      <h2>Цены</h2>
+      <p class="lead">Цена зависит от размера и шерсти. Выберите вес питомца — покажем стоимость.</p>
+      <div class="sizes" role="group" aria-label="Вес питомца">
+        <button type="button" data-s="0" aria-pressed="true">Кошка</button>
+        <button type="button" data-s="1" aria-pressed="false">Собака до 5 кг</button>
+        <button type="button" data-s="2" aria-pressed="false">5–15 кг</button>
+        <button type="button" data-s="3" aria-pressed="false">15–30 кг</button>
+        <button type="button" data-s="4" aria-pressed="false">Больше 30 кг</button>
+      </div>
+      <div class="plist">
+        <div><h3>Комплексный груминг</h3><b data-p="3200,2800,3500,4800,6500"></b><p>Мытьё, сушка, стрижка по породе, когти, уши, гигиена.</p></div>
+        <div><h3>Гигиеническая стрижка</h3><b data-p="1800,1500,1900,2400,3000"></b><p>Лапы, морда, интимная зона и когти. Между полными стрижками.</p></div>
+        <div><h3>Мытьё и сушка</h3><b data-p="1500,1200,1600,2200,2900"></b><p>Профессиональная косметика под тип шерсти.</p></div>
+        <div><h3>Экспресс-линька</h3><b data-p="2200,1800,2400,3200,4300"></b><p>Вычесываем подшёрсток — дома почти не будет шерсти.</p></div>
+        <div><h3>Стрижка когтей</h3><b data-p="500,500,500,600,700"></b><p>Аккуратно, с подпиливанием. Можно без записи.</p></div>
+        <div><h3>Чистка зубов ультразвуком</h3><b data-p="2500,2500,2800,3200,3500"></b><p>Без наркоза, если питомец спокойный.</p></div>
+      </div>
+      <p class="hint">Колтуны, агрессия и сложная шерсть — +20–30%. Точную цену назовём после знакомства.</p>
+    </div>
+  </section>
+
+  <section id="care" class="care">
+    <div class="wrap">
+      <h2>Как бережём питомца</h2>
+      <p class="lead">Груминг — стресс для животного. Мы делаем всё, чтобы его стало меньше с каждым визитом.</p>
+      <div class="grid">
+        <div><div class="ico" aria-hidden="true">🕊</div><h3>Без седации</h3><p>Никаких успокоительных уколов. Только терпение и лакомства.</p></div>
+        <div><div class="ico" aria-hidden="true">⏸</div><h3>Перерывы</h3><p>Устал — отдыхаем. Стрижку можно разбить на два визита.</p></div>
+        <div><div class="ico" aria-hidden="true">📹</div><h3>Видео хозяину</h3><p>Присылаем ролик с процесса, чтобы вы не волновались.</p></div>
+        <div><div class="ico" aria-hidden="true">🧼</div><h3>Стерильно</h3><p>Инструменты обрабатываем после каждого питомца.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Первый визит</h2>
+      <p class="lead">Если питомец у нас впервые, сначала знакомимся без стрижки — это бесплатно.</p>
+      <ol class="visit">
+        <li><h3>Знакомство</h3><p>15 минут обнюхать салон, получить лакомство и привыкнуть к мастеру.</p></li>
+        <li><h3>Обсуждение</h3><p>Рассказываете о характере, здоровье и желаемой стрижке.</p></li>
+        <li><h3>Груминг</h3><p>Работаем спокойно, с перерывами. Вы получаете видео.</p></li>
+        <li><h3>Встреча</h3><p>Забираете чистого питомца и советы по уходу дома.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="works" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Наши хвостики</h2>
+      <p class="lead">Замените на фотографии своих работ — лучше в формате «до и после».</p>
+      <div class="gallery">
+        <div>Шпиц, стрижка «мишка»</div><div>Йорк, модельная</div><div>Британец, экспресс-линька</div><div>Пудель, континентальная</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <details><summary>Можно присутствовать на стрижке?</summary><p>Обычно питомец спокойнее без хозяина. Но если очень волнуетесь — можно на первом визите.</p></details>
+      <details><summary>С какого возраста можно стричь?</summary><p>После всех прививок и карантина, обычно с 4 месяцев. Первый визит — короткий, для знакомства.</p></details>
+      <details><summary>Работаете с агрессивными собаками?</summary><p>Да, у нас есть мастер с опытом работы со сложными собаками. Предупредите заранее.</p></details>
+      <details><summary>Есть ли выезд на дом?</summary><p>Да, для кошек и маленьких собак. Стоимость — +1 000 ₽ к прайсу.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Запишите питомца на груминг</h2>
+      <p>Напишите породу, вес и что хотите сделать — подберём время и мастера.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/79990000000">Написать в WhatsApp</a><a class="btn white" href="https://t.me/username">Telegram</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Адрес</dt><dd>Москва, ул. Пример, 3</dd>
+      <dt>Работаем</dt><dd>Ежедневно 10:00–20:00</dd>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© Груминг-салон «Хвост»</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+  // Следы лап: две цепочки, левая и правая лапа по очереди
+  const trail = document.getElementById("trail");
+  for (let i = 0; i < 9; i++) {
+    const side = i % 2 ? 1 : -1;
+    const x = 4 + i * 6.2, y = 88 - i * 8 + side * 3;
+    trail.insertAdjacentHTML("beforeend",
+      `<svg viewBox="0 0 32 32" style="left:${x}%;top:${y}%;--r:rotate(${58 + side * 8}deg);animation-delay:${0.2 + i * 0.22}s"><use href="#paw"/></svg>`);
+  }
+
+  // Прайс: цены для выбранного размера
+  const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+  const priceFor = (list, s) => +list.split(",")[s];
+  function setSize(s) {
+    document.querySelectorAll("[data-p]").forEach(b => b.textContent = fmt(priceFor(b.dataset.p, s)));
+    document.querySelectorAll(".sizes button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.s === s)));
+  }
+  document.querySelectorAll(".sizes button").forEach(b => b.addEventListener("click", () => setSize(+b.dataset.s)));
+  setSize(0);
+  console.assert(priceFor("3200,2800,3500,4800,6500", 3) === 4800, "price by size");
+</script>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Груминг-салон «Хвост»",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Записать питомца",
+    formHint: "Порода, вес и какая услуга нужна",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

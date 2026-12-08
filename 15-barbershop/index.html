@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Барбершоп «Бритва» — мужские стрижки и борода</title>
+<meta name="description" content="Мужские стрижки, оформление бороды, королевское бритьё. Запись онлайн, кофе и спокойная атмосфера.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Fira+Sans:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Цвета и шрифты меняются здесь */
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #1B2A41; --kit-ink: #F3EEE4; --kit-accent: #C8102E; --kit-on-accent: #FFFFFF;
+    --kit-font: "Fira Sans", system-ui, sans-serif; --kit-display: "Old Standard TT", Georgia, serif;
+    --navy: #1B2A41; --navy-2: #24364F; --red: #C8102E; --bone: #F3EEE4; --white: #FFFFFF; --muted: #6B7280; --line: #D9D1C2; --brass: #C9A86A;
+    --display: "Old Standard TT", Georgia, serif; --body: "Fira Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bone); color: var(--navy); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.08; margin: 0; }
+  h2 { font-size: clamp(34px, 4.6vw, 56px); margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 34em; margin: 0 0 44px; }
+  section { padding: 96px 0; }
+
+  header { color: var(--bone); }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 20px; }
+  .logo { font-family: var(--display); font-weight: 700; font-size: 26px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo i { width: 10px; height: 28px; border-radius: 5px; background: repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--white) 5px 10px, #2D5DA8 10px 15px, var(--white) 15px 20px); }
+  .links { display: flex; gap: 28px; font-size: 15px; }
+  .links a { text-decoration: none; opacity: .75; }
+  .links a:hover { opacity: 1; }
+  .btn { display: inline-block; padding: 15px 28px; background: var(--red); color: var(--white); text-decoration: none; font-weight: 500; border-radius: 4px; letter-spacing: .01em; transition: background .2s; }
+  .btn:hover { background: #A60D26; }
+  .btn.line { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn.line:hover { background: rgba(255,255,255,.08); }
+
+  /* Главный экран: столб барбера */
+  .top { background: var(--navy); color: var(--bone); }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center; padding: 48px 24px 110px; }
+  .hero h1 { font-size: clamp(46px, 6.4vw, 92px); font-weight: 400; }
+  .hero h1 i { font-style: italic; color: var(--brass); }
+  .hero p { opacity: .75; max-width: 30em; margin: 24px 0 36px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pole { display: grid; justify-items: center; }
+  .pole .cap { width: 86px; height: 34px; border-radius: 43px 43px 6px 6px; background: linear-gradient(90deg, #8D7444, var(--brass) 40%, #E9D3A3 55%, #8D7444); }
+  .pole .glass { width: 64px; height: 340px; border-radius: 6px; position: relative; overflow: hidden; background: repeating-linear-gradient(-35deg, var(--red) 0 22px, var(--white) 22px 44px, #2D5DA8 44px 66px, var(--white) 66px 88px); background-size: 100% 214.8px; animation: spin 3s linear infinite; box-shadow: inset 0 0 0 3px rgba(255,255,255,.25); }
+  .pole .glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.35) 35%, rgba(255,255,255,0) 55%, rgba(0,0,0,.4)); }
+  .pole .base { width: 86px; height: 26px; border-radius: 6px 6px 30px 30px; background: linear-gradient(90deg, #8D7444, var(--brass) 40%, #E9D3A3 55%, #8D7444); }
+  @keyframes spin { from { background-position: 0 0; } to { background-position: 0 214.8px; } }
+  .hours { display: flex; gap: 36px; margin-top: 52px; padding-top: 26px; border-top: 1px solid rgba(243,238,228,.15); flex-wrap: wrap; font-size: 15px; }
+  .hours b { display: block; font-family: var(--display); font-size: 24px; color: var(--white); font-weight: 400; }
+  .hours span { opacity: .65; }
+
+  /* Прайс в стиле меню с отточиями */
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+  .menu h3 { font-size: 26px; margin: 0 0 18px; font-style: italic; font-weight: 400; color: var(--red); }
+  .row { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; }
+  .row span { font-size: 18px; font-weight: 500; }
+  .row i { flex: 1; border-bottom: 1.5px dotted #A9A08E; transform: translateY(-5px); }
+  .row b { font-family: var(--display); font-size: 22px; white-space: nowrap; }
+  .row + small { display: block; color: var(--muted); font-size: 14px; margin: -8px 0 6px; }
+  .menu .col + .col h3 { margin-top: 0; }
+  .levels { margin-top: 36px; font-size: 15px; color: var(--muted); }
+
+  /* Барберы */
+  .team { background: var(--white); }
+  .barbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .barber .ph { aspect-ratio: 3 / 4; background: linear-gradient(170deg, #3A4D69, var(--navy)); border-radius: 4px; display: grid; place-items: end start; padding: 16px; color: rgba(255,255,255,.7); font-size: 14px; position: relative; }
+  .barber .ph b { position: absolute; top: 14px; right: 14px; background: var(--brass); color: var(--navy); font-size: 13px; padding: 4px 10px; border-radius: 3px; }
+  .barber h3 { font-size: 26px; margin: 16px 0 2px; }
+  .barber p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .place { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .place ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+  .place li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .place li svg { width: 32px; height: 32px; stroke: var(--red); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .place li b { display: block; font-size: 18px; }
+  .place li span { color: var(--muted); font-size: 15px; }
+  .chair { aspect-ratio: 1; border-radius: 4px; background: radial-gradient(circle at 60% 30%, #3A4D69, var(--navy) 70%); display: grid; place-items: end start; padding: 16px; color: rgba(255,255,255,.7); font-size: 14px; }
+
+  .gift { background: var(--red); color: var(--white); }
+  .gift .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
+  .gift p { opacity: .85; margin: 0; }
+  .gift .btn { background: var(--white); color: var(--red); justify-self: start; }
+  .ticket { border: 2px dashed rgba(255,255,255,.6); border-radius: 6px; padding: 28px; text-align: center; font-family: var(--display); }
+  .ticket b { display: block; font-size: 52px; line-height: 1; }
+
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  blockquote { margin: 0; border-top: 2px solid var(--navy); padding-top: 18px; font-family: var(--display); font-size: 20px; line-height: 1.45; }
+  blockquote footer { font-family: var(--body); font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+  .contact { background: var(--navy); color: var(--bone); }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
+  .contact p { opacity: .75; }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .contact dl { margin: 0; }
+  .contact dt { font-size: 14px; opacity: .55; margin-top: 16px; }
+  .contact dd { margin: 2px 0 0; font-size: 19px; }
+  .site-footer { background: var(--navy); color: rgba(243,238,228,.55); padding: 0 0 36px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(243,238,228,.12); padding-top: 22px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .pole { display: none; }
+    .menu, .place, .gift .wrap, .contact .wrap { grid-template-columns: 1fr; }
+    .barbers, .quotes { grid-template-columns: 1fr; }
+    .barber .ph { aspect-ratio: 4 / 3; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 14px; font-size: 14px; }
+    .hours { gap: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Барбершоп «Бритва» — мужские стрижки и борода">
+<meta property="og:description" content="Мужские стрижки, оформление бороды, королевское бритьё. Запись онлайн, кофе и спокойная атмосфера.">
+<meta name="theme-color" content="#1B2A41">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23C8102E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#"><i></i>Бритва</a>
+    <div class="links"><a href="#prices">Услуги</a><a href="#team">Барберы</a><a href="#gift">Сертификат</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Записаться</a>
+  </nav>
+</header>
+<div class="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Стрижка, которую <i>не нужно</i> укладывать</h1>
+      <p>Барбершоп для тех, кто ценит своё время. Час в кресле, чашка кофе — и форма держится до следующего визита.</p>
+      <div class="actions"><a class="btn" href="#contact">Записаться к барберу</a><a class="btn line" href="#prices">Услуги и цены</a></div>
+      <div class="hours">
+        <div><b>10:00–22:00</b><span>ежедневно</span></div>
+        <div><b>3 барбера</b><span>без ожидания</span></div>
+        <div><b>от 1 800 ₽</b><span>мужская стрижка</span></div>
+      </div>
+    </div>
+    <div class="pole" aria-hidden="true"><span class="cap"></span><span class="glass"></span><span class="base"></span></div>
+  </div>
+</div>
+
+<main>
+  <section id="prices">
+    <div class="wrap">
+      <h2>Услуги</h2>
+      <p class="lead">В каждую стрижку входят консультация, мытьё головы и укладка с профессиональной косметикой.</p>
+      <div class="menu">
+        <div class="col">
+          <h3>Волосы</h3>
+          <div class="row"><span>Мужская стрижка</span><i></i><b>1 800 ₽</b></div>
+          <div class="row"><span>Стрижка машинкой</span><i></i><b>1 000 ₽</b></div>
+          <div class="row"><span>Удлинённая стрижка</span><i></i><b>2 300 ₽</b></div>
+          <div class="row"><span>Детская стрижка</span><i></i><b>1 300 ₽</b></div>
+          <small>Для мальчиков до 12 лет</small>
+          <div class="row"><span>Камуфляж седины</span><i></i><b>1 500 ₽</b></div>
+        </div>
+        <div class="col">
+          <h3>Борода и бритьё</h3>
+          <div class="row"><span>Оформление бороды</span><i></i><b>1 200 ₽</b></div>
+          <div class="row"><span>Королевское бритьё</span><i></i><b>1 600 ₽</b></div>
+          <small>Опасной бритвой, с горячим полотенцем</small>
+          <div class="row"><span>Стрижка и борода</span><i></i><b>2 700 ₽</b></div>
+          <div class="row"><span>Отец и сын</span><i></i><b>2 800 ₽</b></div>
+          <div class="row"><span>Тонирование бороды</span><i></i><b>900 ₽</b></div>
+        </div>
+      </div>
+      <p class="levels">Цены указаны для барбера. У топ-барбера — на 400 ₽ выше.</p>
+    </div>
+  </section>
+
+  <section id="team" class="team">
+    <div class="wrap">
+      <h2>Барберы</h2>
+      <p class="lead">Можно выбрать конкретного мастера или записаться к любому свободному.</p>
+      <div class="barbers">
+        <div class="barber"><div class="ph"><b>Топ-барбер</b>Фото мастера</div><h3>Артём</h3><p>9 лет в профессии. Классика, кроп, работа с густыми волосами.</p></div>
+        <div class="barber"><div class="ph">Фото мастера</div><h3>Руслан</h3><p>5 лет. Борода и королевское бритьё — его конёк.</p></div>
+        <div class="barber"><div class="ph">Фото мастера</div><h3>Максим</h3><p>4 года. Фейды, андеркаты, детские стрижки.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap place">
+      <div class="chair">Фото интерьера</div>
+      <div>
+        <h2>Здесь можно выдохнуть</h2>
+        <p class="lead">Не салон, где ждёшь в очереди, а место, куда хочется вернуться.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6v-4ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg><div><b>Кофе, чай или виски</b><span>Пока ждёте или прямо в кресле</span></div></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Без опозданий</b><span>Если барбер задержал вас на 10 минут — следующая стрижка со скидкой</span></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><div><b>Парковка у входа</b><span>Бесплатно на время визита</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="gift" class="gift">
+    <div class="wrap">
+      <div>
+        <h2>Подарочный сертификат</h2>
+        <p>Лучший подарок мужчине, у которого всё есть. Любой номинал, действует 6 месяцев, красивая открытка в комплекте.</p>
+        <p style="margin-top: 28px"><a class="btn" href="#contact">Заказать сертификат</a></p>
+      </div>
+      <div class="ticket"><b>3 000 ₽</b>на стрижку и бритьё</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Отзывы</h2>
+      <div class="quotes" style="margin-top: 36px">
+        <blockquote>Наконец нашёл место, где не надо объяснять одно и то же каждый раз. Артём помнит, как я стригусь.<footer>Игорь, клиент с 2022 года</footer></blockquote>
+        <blockquote>Королевское бритьё — это отдельное удовольствие. Подарил отцу сертификат, теперь ходим вместе.<footer>Никита</footer></blockquote>
+        <blockquote>Записался онлайн, пришёл ровно ко времени, через час вышел другим человеком.<footer>Сергей</footer></blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Запишитесь на удобное время</h2>
+      <p>Напишите, к какому барберу и на какую услугу, — подтвердим запись за 10 минут.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/79990000000">Записаться в WhatsApp</a><a class="btn line" href="https://t.me/username">Telegram</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Адрес</dt><dd>Москва, ул. Пример, 17</dd>
+      <dt>Часы работы</dt><dd>Ежедневно 10:00–22:00</dd>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© Барбершоп «Бритва»</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Барбершоп «Бритва»",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Записаться к барберу",
+    formHint: "Услуга, мастер и удобное время",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 шаблонов сайтов для специалистов</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #ECECEC; color: #1A1A1A; }
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 32px; margin: 0 0 6px; }
+  p.sub { color: #555; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  a.card { display: block; background: #fff; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; border: 1px solid #DDD; }
+  a.card:hover { border-color: #1A1A1A; }
+  a.card:focus-visible { outline: 3px solid #1F6FEB; outline-offset: 2px; }
+  .thumb { height: 220px; overflow: hidden; position: relative; pointer-events: none; }
+  .thumb iframe { width: 1280px; height: 1000px; border: 0; transform: scale(.25); transform-origin: 0 0; position: absolute; }
+  .info { padding: 14px 16px; }
+  .info b { display: block; }
+  .info span { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>20 шаблонов сайтов для специалистов</h1>
+  <p class="sub">Нажмите на шаблон, чтобы открыть его целиком.</p>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+  const T = [
+    ["01-psiholog", "Психолог", "Круг дыхания на главном экране"],
+    ["02-manikur", "Мастер маникюра", "Ногти прокрашиваются по очереди"],
+    ["03-repetitor", "Репетитор", "Решение пишется от руки"],
+    ["04-yurist", "Юрист", "Документ и штамп «Принято»"],
+    ["05-konditer", "Кондитер", "Торт собирается по ярусам"],
+    ["06-fotograf", "Свадебный фотограф", "Затвор камеры открывает кадр"],
+    ["07-trener", "Фитнес-тренер", "Бегущая кардиограмма"],
+    ["08-stomatologiya", "Стоматология", "Блик на зубе, вкладки цен"],
+    ["09-brovist", "Бровист", "Брови прорисовываются карандашом"],
+    ["10-remont", "Ремонт квартир", "Слайдер «до/после» и калькулятор"],
+    ["11-massazh", "Массажист", "Круги расходятся от тёплого камня"],
+    ["12-avtoservis", "Автосервис", "Тахометр и прайс по классу авто"],
+    ["13-klining", "Клининг", "Скребок моет окно, калькулятор уборки"],
+    ["14-grumer", "Грумер", "Следы лап, цены по весу питомца"],
+    ["15-barbershop", "Барбершоп", "Вращается столб барбера"],
+    ["16-rieltor", "Риелтор", "Чертёж дома и ипотечный калькулятор"],
+    ["17-florist", "Флорист", "Раскрывается пион, букеты S/M/L"],
+    ["18-logoped", "Логопед", "Прыгают буквы, тест речи по возрасту"],
+    ["19-vedushchiy", "Ведущий мероприятий", "Прожекторы и календарь свободных дат"],
+    ["20-buhgalter", "Бухгалтер", "Печатается чек, калькулятор цены"],
+  ];
+  document.getElementById("grid").innerHTML = T.map(([dir, name, anim]) =>
+    `<a class="card" href="${dir}/index.html"><div class="thumb"><iframe src="${dir}/index.html" loading="lazy" tabindex="-1" title="${name}"></iframe></div><div class="info"><b>${name}</b><span>${anim}</span></div></a>`).join("");
+</script>
+</body>
+</html>

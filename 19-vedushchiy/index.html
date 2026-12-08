@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ведущий Александр Волков — свадьбы, юбилеи, корпоративы</title>
+<meta name="description" content="Ведущий мероприятий без пошлых конкурсов. Свадьбы, юбилеи, корпоративы. Проверьте свободную дату онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prosto+One&family=Inter:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Цвета и шрифты меняются здесь */
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #2A0E4A; --kit-ink: #FFFFFF; --kit-accent: #F5C04A; --kit-on-accent: #1A0830; --kit-form-accent: #3A1763;
+    --kit-font: "Inter", system-ui, sans-serif; --kit-display: "Prosto One", Georgia, serif;
+    --night: #2A0E4A; --night-2: #3A1763; --deep: #1A0830; --gold: #F5C04A; --gold-soft: #FBE3A6; --white: #FFFFFF; --lilac: #C9B6E8; --muted: #9F8CC0; --rose: #FF6F91;
+    --display: "Prosto One", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--white); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 14px; }
+  .lead { color: var(--lilac); max-width: 34em; margin: 0 0 44px; }
+  section { padding: 96px 0; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 20px; }
+  .logo { font-family: var(--display); font-size: 22px; text-decoration: none; }
+  .logo span { color: var(--gold); }
+  .links { display: flex; gap: 28px; font-size: 15px; }
+  .links a { text-decoration: none; color: var(--lilac); }
+  .links a:hover { color: var(--white); }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--gold); color: var(--deep); text-decoration: none; font-weight: 700; transition: box-shadow .25s, transform .2s; }
+  .btn:hover { box-shadow: 0 0 30px rgba(245,192,74,.55); transform: translateY(-1px); }
+  .btn.line { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
+  .btn.line:hover { box-shadow: inset 0 0 0 1.5px var(--white); }
+
+  /* Главный экран: два прожектора сходятся на сцене */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 24px 100px; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 76px); }
+  .hero p { color: var(--lilac); max-width: 30em; margin: 22px 0 34px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stage { position: relative; aspect-ratio: 1; max-width: 500px; width: 100%; justify-self: center; overflow: hidden; border-radius: 28px; background: radial-gradient(ellipse at 50% 120%, var(--night-2), var(--deep) 70%); }
+  .beam { position: absolute; top: -6%; width: 70%; height: 125%; background: linear-gradient(180deg, rgba(251,227,166,.55), rgba(251,227,166,0) 92%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); mix-blend-mode: screen; opacity: 0; }
+  .beam.l { left: -20%; transform-origin: 50% 0; transform: rotate(-38deg); animation: beamL 2.6s .3s cubic-bezier(.5,0,.2,1) forwards; }
+  .beam.r { right: -20%; transform-origin: 50% 0; transform: rotate(38deg); animation: beamR 2.6s .5s cubic-bezier(.5,0,.2,1) forwards; }
+  @keyframes beamL { 0% { opacity: 0; transform: rotate(-60deg); } 20% { opacity: 1; } 60% { transform: rotate(-8deg); } 100% { opacity: 1; transform: rotate(-17deg); } }
+  @keyframes beamR { 0% { opacity: 0; transform: rotate(60deg); } 20% { opacity: 1; } 60% { transform: rotate(8deg); } 100% { opacity: 1; transform: rotate(17deg); } }
+  .floor { position: absolute; left: 20%; right: 20%; bottom: 9%; height: 13%; border-radius: 50%; background: radial-gradient(ellipse, rgba(251,227,166,.7), rgba(251,227,166,0) 70%); opacity: 0; animation: glow .8s 2.4s forwards; }
+  .mic { position: absolute; left: 50%; bottom: 14%; width: 22%; transform: translateX(-50%); opacity: .25; animation: lit .8s 2.3s forwards; }
+  @keyframes glow { to { opacity: 1; } }
+  @keyframes lit { to { opacity: 1; } }
+  .sparks { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--gold) 1px, transparent 1.5px), radial-gradient(circle, var(--white) 1px, transparent 1.5px); background-size: 90px 70px, 130px 110px; background-position: 10px 20px, 50px 40px; opacity: .25; }
+
+  /* Форматы */
+  .formats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .formats div { background: var(--night-2); border-radius: 22px; padding: 26px 22px; border: 1px solid rgba(201,182,232,.15); }
+  .formats h3 { font-size: 22px; margin-bottom: 8px; color: var(--gold); }
+  .formats p { margin: 0; color: var(--lilac); font-size: 15px; }
+
+  .reel { background: var(--deep); }
+  .reel .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 48px; align-items: center; }
+  .video { aspect-ratio: 16 / 9; border-radius: 22px; background: linear-gradient(135deg, #4A2380, #1A0830); position: relative; display: grid; place-items: center; }
+  .video b { width: 76px; height: 76px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
+  .video b::after { content: ""; border-left: 22px solid var(--deep); border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .video span { position: absolute; left: 18px; bottom: 14px; color: var(--muted); font-size: 14px; }
+  .reel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .reel li b { display: block; font-family: var(--display); font-size: 32px; color: var(--gold); font-weight: 400; }
+  .reel li span { color: var(--lilac); font-size: 15px; }
+
+  /* Пакеты */
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  .pack { background: var(--night-2); border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .pack.main { background: var(--gold); color: var(--deep); }
+  .pack h3 { font-size: 26px; }
+  .pack .sum { font-size: 34px; font-weight: 700; }
+  .pack ul { margin: 6px 0 18px; padding-left: 18px; font-size: 15px; flex: 1; color: var(--lilac); }
+  .pack.main ul { color: #4A3A12; }
+  .pack .btn { text-align: center; }
+  .pack.main .btn { background: var(--deep); color: var(--gold); }
+
+  /* Календарь свободных дат */
+  .dates { background: var(--deep); }
+  .cal { background: var(--night); border-radius: 28px; padding: 26px; max-width: 560px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .cal-head b { font-family: var(--display); font-size: 24px; font-weight: 400; }
+  .cal-head button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(201,182,232,.3); background: transparent; color: var(--white); font-size: 18px; cursor: pointer; }
+  .cal-head button:disabled { opacity: .3; cursor: default; }
+  .grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+  .grid7 .wd { font-size: 13px; color: var(--muted); padding-bottom: 6px; }
+  .grid7 button { aspect-ratio: 1; border-radius: 12px; border: 0; font: 500 15px var(--body); cursor: pointer; background: rgba(245,192,74,.14); color: var(--gold-soft); }
+  .grid7 button:hover { background: var(--gold); color: var(--deep); }
+  .grid7 button.busy { background: transparent; color: rgba(201,182,232,.35); text-decoration: line-through; cursor: not-allowed; }
+  .grid7 button.past { background: transparent; color: rgba(201,182,232,.25); cursor: default; }
+  .legend { display: flex; gap: 20px; margin-top: 16px; font-size: 14px; color: var(--lilac); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: rgba(245,192,74,.4); margin-right: 6px; vertical-align: -1px; }
+  .legend i.b { background: transparent; border: 1px solid rgba(201,182,232,.35); }
+  .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 2px solid var(--gold); padding-top: 18px; }
+  .steps li::before { content: counter(s); font-family: var(--display); font-size: 40px; color: var(--gold); line-height: 1; display: block; margin-bottom: 10px; }
+  .steps h3 { font-size: 21px; margin-bottom: 6px; }
+  .steps p { margin: 0; color: var(--lilac); font-size: 15px; }
+
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  blockquote { margin: 0; background: var(--night-2); border-radius: 24px; padding: 26px; font-size: 16px; }
+  blockquote footer { color: var(--gold); font-size: 14px; margin-top: 12px; }
+
+  details { border-bottom: 1px solid rgba(201,182,232,.2); padding: 20px 0; }
+  summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); font-size: 24px; line-height: 1; transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--lilac); margin: 10px 0 0; max-width: 46em; }
+
+  .contact { background: linear-gradient(160deg, var(--night-2), var(--deep)); }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .contact p { color: var(--lilac); }
+  .contact dl { margin: 0; }
+  .contact dt { font-size: 14px; color: var(--muted); margin-top: 16px; }
+  .contact dd { margin: 2px 0 0; font-size: 19px; }
+  .site-footer { background: var(--deep); color: var(--muted); padding: 24px 0 36px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .hero, .reel .wrap, .dgrid, .contact .wrap { grid-template-columns: 1fr; }
+    .stage { max-width: 360px; }
+    .formats { grid-template-columns: 1fr 1fr; }
+    .packs, .steps, .quotes { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 14px; font-size: 14px; }
+    .formats { grid-template-columns: 1fr; }
+    .cal { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ведущий Александр Волков — свадьбы, юбилеи, корпоративы">
+<meta property="og:description" content="Ведущий мероприятий без пошлых конкурсов. Свадьбы, юбилеи, корпоративы. Проверьте свободную дату онлайн.">
+<meta name="theme-color" content="#2A0E4A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F5C04A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#">Александр <span>Волков</span></a>
+    <div class="links"><a href="#formats">Форматы</a><a href="#packs">Стоимость</a><a href="#dates">Свободные даты</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Узнать дату</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Праздник, который гости вспоминают годами</h1>
+      <p>Ведущий без пошлых конкурсов и шаблонных сценариев. Знакомлюсь с вами заранее и строю вечер вокруг ваших историй.</p>
+      <div class="actions"><a class="btn" href="#dates">Проверить свободную дату</a><a class="btn line" href="#reel">Смотреть видео</a></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <span class="sparks"></span>
+      <span class="beam l"></span><span class="beam r"></span>
+      <span class="floor"></span>
+      <svg class="mic" viewBox="0 0 60 120"><rect x="18" y="4" width="24" height="40" rx="12" fill="#F5C04A"/><path d="M10 32a20 20 0 0 0 40 0" stroke="#F5C04A" stroke-width="4" fill="none"/><path d="M30 52v50M14 104h32" stroke="#F5C04A" stroke-width="4" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <section id="formats" style="padding-top: 24px">
+    <div class="wrap">
+      <h2>Какие праздники веду</h2>
+      <p class="lead">Каждый вечер — под конкретных людей. Никаких «надуй шарик быстрее всех».</p>
+      <div class="formats">
+        <div><h3>Свадьба</h3><p>От церемонии до торта. Лёгкий юмор, трогательные моменты, ни одной неловкой паузы.</p></div>
+        <div><h3>Юбилей</h3><p>Истории из жизни героя, поздравления от гостей, которые не хочется промотать.</p></div>
+        <div><h3>Корпоратив</h3><p>Командные активности, награждение, вечер, где смешиваются отделы.</p></div>
+        <div><h3>Выпускной</h3><p>Для школ и вузов: торжественная часть и дискотека до утра.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reel" class="reel">
+    <div class="wrap">
+      <div class="video"><b aria-hidden="true"></b><span>Здесь ваше видео с мероприятий</span></div>
+      <ul>
+        <li><b>600+</b><span>праздников с 2013 года</span></li>
+        <li><b>4,9</b><span>средняя оценка на площадках отзывов</span></li>
+        <li><b>2 языка</b><span>веду на русском и английском</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="packs">
+    <div class="wrap">
+      <h2>Стоимость</h2>
+      <p class="lead">Цена фиксируется в договоре при бронировании даты. Предоплата — 30%.</p>
+      <div class="packs">
+        <div class="pack"><h3>Ведущий</h3><div class="sum">от 45 000 ₽</div><ul><li>До 5 часов работы</li><li>Встреча и сценарий под вас</li><li>Свой реквизит</li></ul><a class="btn line" href="#contact">Узнать дату</a></div>
+        <div class="pack main"><h3>Ведущий + DJ</h3><div class="sum">от 70 000 ₽</div><ul><li>Всё из пакета «Ведущий»</li><li>DJ и звуковое оборудование</li><li>Световое шоу</li><li>Плейлист по вашим пожеланиям</li></ul><a class="btn" href="#contact">Узнать дату</a></div>
+        <div class="pack"><h3>Под ключ</h3><div class="sum">от 120 000 ₽</div><ul><li>Ведущий, DJ, свет</li><li>Шоу-программа на выбор</li><li>Координатор в день праздника</li></ul><a class="btn line" href="#contact">Узнать дату</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dates" class="dates">
+    <div class="wrap dgrid">
+      <div>
+        <h2>Свободные даты</h2>
+        <p class="lead">Выберите день — откроется заявка с этой датой. Летние субботы бронируют за 6–9 месяцев.</p>
+      </div>
+      <div class="cal">
+        <div class="cal-head"><button type="button" id="prev" aria-label="Предыдущий месяц">‹</button><b id="month"></b><button type="button" id="next" aria-label="Следующий месяц">›</button></div>
+        <div class="grid7" id="days"></div>
+        <div class="legend"><span><i></i>свободно</span><span><i class="b"></i>занято</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Как готовимся</h2>
+      <p class="lead">До праздника мы встретимся минимум дважды — лично или по видеосвязи.</p>
+      <ol class="steps">
+        <li><h3>Бронь даты</h3><p>Договор и предоплата — дата закреплена за вами.</p></li>
+        <li><h3>Знакомство</h3><p>Расспрашиваю о вас, гостях, традициях и том, чего точно не надо.</p></li>
+        <li><h3>Сценарий</h3><p>Присылаю тайминг и программу, согласуем каждую деталь.</p></li>
+        <li><h3>Праздник</h3><p>Приезжаю за час, проверяю звук и веду вечер. Вы просто отдыхаете.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <h2>Отзывы</h2>
+      <div class="quotes" style="margin-top: 32px">
+        <blockquote>Боялись, что будет «как у всех». Александр сделал вечер о нас: с нашими историями, без единого пошлого конкурса.<footer>Анна и Илья, свадьба</footer></blockquote>
+        <blockquote>Корпоратив на 120 человек, три отдела, которые друг друга не знали. К концу вечера танцевали все.<footer>HR-директор IT-компании</footer></blockquote>
+        <blockquote>Папин юбилей. Александр собрал воспоминания у родственников и вплёл их в программу. Папа был тронут.<footer>Ольга, юбилей 60 лет</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <details><summary>Выезжаете в другие города?</summary><p>Да. Дорога и проживание оплачиваются отдельно, по Московской области — бесплатно.</p></details>
+      <details><summary>Что если вы заболеете?</summary><p>В договоре прописана замена: ведущий того же уровня, которого вы заранее увидите на видео. За 11 лет такое было дважды.</p></details>
+      <details><summary>Можно убрать конкурсы совсем?</summary><p>Конечно. Есть программы без конкурсов — с интерактивом, который не заставляет гостей выходить из зоны комфорта.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Давайте обсудим ваш праздник</h2>
+      <p>Напишите дату, город и формат — отвечу, свободен ли я, и пришлю видео с похожих мероприятий.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/79990000000">Написать в WhatsApp</a><a class="btn line" href="https://t.me/username">Telegram</a></div>
+    </div>
+    <dl>
+      <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      <dt>Почта</dt><dd><a href="mailto:mail@example.ru">mail@example.ru</a></dd>
+      <dt>Работаю</dt><dd>Москва, область и выезд по России</dd>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© Александр Волков, ведущий мероприятий</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+  // Занятые даты: впишите свои в формате "ГГГГ-ММ-ДД". Если список пуст, для примера занято каждое третье число и часть суббот.
+  const BUSY = [];
+  const MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+  const pad = n => String(n).padStart(2, "0");
+  const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const isBusy = (y, m, d) => BUSY.length ? BUSY.includes(iso(y, m, d)) : (d % 3 === 0 || (new Date(y, m, d).getDay() === 6 && d % 2 === 0));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  const days = document.getElementById("days");
+  let picked = "";
+
+  function render() {
+    const y = view.getFullYear(), m = view.getMonth();
+    document.getElementById("month").textContent = MONTHS[m] + " " + y;
+    document.getElementById("prev").disabled = y === today.getFullYear() && m === today.getMonth();
+    let html = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map(d => `<span class="wd">${d}</span>`).join("");
+    const offset = (new Date(y, m, 1).getDay() + 6) % 7, total = new Date(y, m + 1, 0).getDate();
+    html += "<span></span>".repeat(offset);
+    for (let d = 1; d <= total; d++) {
+      const past = new Date(y, m, d) < today, busy = !past && isBusy(y, m, d);
+      const label = `${d} ${MONTHS[m].toLowerCase()}`;
+      html += past ? `<button type="button" class="past" disabled aria-label="${label}, прошло">${d}</button>`
+        : busy ? `<button type="button" class="busy" aria-disabled="true" aria-label="${label}, занято">${d}</button>`
+        : `<button type="button" data-date="${pad(d)}.${pad(m + 1)}.${y}" aria-label="${label}, свободно">${d}</button>`;
+    }
+    days.innerHTML = html;
+  }
+  // Клик по свободной дате: форма заявки открывается с уже вписанной датой
+  days.addEventListener("click", e => {
+    const b = e.target.closest("button[data-date]");
+    if (!b) return;
+    picked = b.dataset.date;
+    openWithDate();
+  });
+  function openWithDate() {
+    const dlg = document.querySelector(".kit-dialog");
+    if (!dlg) return;
+    if (!dlg.open) document.querySelector('nav .btn[href="#contact"]').click();
+    const t = dlg.querySelector("textarea");
+    if (t) t.value = "Хочу забронировать дату " + picked + ". Формат: ";
+  }
+  document.getElementById("prev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); render(); });
+  document.getElementById("next").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); render(); });
+  render();
+  console.assert(iso(2026, 0, 5) === "2026-01-05", "iso date");
+</script>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Александр Волков, ведущий",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Узнать свободную дату",
+    formHint: "Дата, город и формат праздника",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

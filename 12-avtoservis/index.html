@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автосервис «Оборот» — ремонт и ТО с видеоотчётом</title>
+<meta name="description" content="Техобслуживание, диагностика и ремонт автомобилей. Цены на сайте, видеоотчёт о работе, гарантия 12 месяцев.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800&family=Roboto:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Цвета и шрифты меняются здесь */
+  :root {
+    /* цвета шапки, меню и формы заявки */
+    --kit-bg: #23262B; --kit-ink: #FFFFFF; --kit-accent: #E10600; --kit-on-accent: #FFFFFF;
+    --kit-font: "Roboto", system-ui, sans-serif; --kit-display: "Exo 2", Georgia, serif;
+    --graphite: #23262B; --graphite-2: #2E3238; --red: #E10600; --steel: #A7ADB5; --paper: #F2F3F5; --white: #FFFFFF; --ink: #16181B; --muted: #5E646C;
+    --display: "Exo 2", system-ui, sans-serif; --body: "Roboto", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.05; margin: 0; }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 16px; }
+  .lead { color: var(--muted); max-width: 36em; margin: 0 0 40px; }
+  section { padding: 96px 0; }
+
+  header { color: var(--white); }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 20px; }
+  .logo { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 26px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--red); border-right-color: transparent; transform: rotate(-45deg); }
+  .links { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .links a { text-decoration: none; color: var(--steel); }
+  .links a:hover { color: var(--white); }
+  .btn { display: inline-block; padding: 15px 26px; background: var(--red); color: var(--white); text-decoration: none; font-weight: 700; border-radius: 6px; transition: background .2s; }
+  .btn:hover { background: #C00500; }
+  .btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--steel); }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--white); }
+
+  /* Главный экран: тахометр — стрелка набирает обороты и встаёт на рабочие */
+  .top { background: var(--graphite); color: var(--white); overflow: hidden; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 40px 24px 100px; }
+  .hero h1 { font-size: clamp(42px, 5.8vw, 78px); font-style: italic; }
+  .hero p { color: var(--steel); max-width: 30em; margin: 22px 0 34px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .tach { width: 100%; max-width: 440px; justify-self: center; }
+  .tach .needle { transform-origin: 150px 150px; transform: rotate(-120deg); animation: rev 2.4s .3s cubic-bezier(.3,.1,.2,1) forwards; }
+  @keyframes rev { 0% { transform: rotate(-120deg); } 45% { transform: rotate(78deg); } 60% { transform: rotate(66deg); } 100% { transform: rotate(-45deg); } }
+  .tach text { font-family: var(--display); font-weight: 800; fill: var(--white); font-size: 17px; }
+  .tach .tick { stroke: var(--steel); }
+  .tach .read { font-size: 13px; fill: var(--steel); font-weight: 600; }
+  .badges { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 44px; }
+  .badges div { border-left: 3px solid var(--red); padding-left: 14px; }
+  .badges b { display: block; font-family: var(--display); font-size: 26px; }
+  .badges span { font-size: 14px; color: var(--steel); }
+
+  /* Услуги */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #D7DADF; border: 2px solid #D7DADF; border-radius: 12px; overflow: hidden; }
+  .services div { background: var(--white); padding: 28px 26px; }
+  .services svg { width: 34px; height: 34px; stroke: var(--red); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .services h3 { font-size: 21px; margin: 14px 0 6px; }
+  .services p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Прайс с переключателем класса авто */
+  .prices { background: var(--white); }
+  .seg { display: inline-flex; background: var(--paper); border-radius: 10px; padding: 4px; margin-bottom: 28px; flex-wrap: wrap; }
+  .seg button { font: 500 15px var(--body); border: 0; background: transparent; padding: 11px 18px; border-radius: 8px; cursor: pointer; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--graphite); color: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; padding: 16px 12px; border-bottom: 1px solid #E3E5E8; }
+  th { font-size: 14px; color: var(--muted); font-weight: 500; }
+  td:last-child, th:last-child { text-align: right; white-space: nowrap; }
+  td:last-child { font-family: var(--display); font-weight: 800; font-size: 18px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+
+  /* Как мы работаем */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .steps li { counter-increment: s; background: var(--white); border-radius: 12px; padding: 26px 22px; }
+  .steps li::before { content: counter(s); font-family: var(--display); font-style: italic; font-weight: 800; font-size: 44px; color: var(--red); line-height: 1; display: block; margin-bottom: 12px; }
+  .steps h3 { font-size: 20px; margin-bottom: 6px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .video { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .screen { aspect-ratio: 16 / 10; border-radius: 14px; background: linear-gradient(135deg, #3A3F46, #1B1D21); position: relative; display: grid; place-items: center; color: var(--steel); font-size: 14px; }
+  .screen::before { content: ""; width: 64px; height: 64px; border-radius: 50%; background: var(--red); clip-path: none; position: absolute; }
+  .screen::after { content: ""; position: absolute; border-left: 20px solid var(--white); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 6px; }
+  .screen span { position: absolute; bottom: 14px; left: 16px; }
+  .video ul { padding-left: 20px; color: var(--muted); }
+  .video li { margin-bottom: 8px; }
+
+  details { background: var(--white); border-radius: 10px; padding: 18px 22px; margin-bottom: 10px; }
+  summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--red); font-family: var(--display); font-size: 22px; line-height: 1; transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .contact { background: var(--graphite); color: var(--white); }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .contact p { color: var(--steel); }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .map { aspect-ratio: 4 / 3; border-radius: 14px; background: #2E3238; background-image: linear-gradient(#3A3F46 2px, transparent 2px), linear-gradient(90deg, #3A3F46 2px, transparent 2px); background-size: 46px 46px; position: relative; display: grid; place-items: center; }
+  .map b { background: var(--red); color: var(--white); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+  .map small { position: absolute; bottom: 12px; left: 14px; color: var(--steel); }
+  .contact dl { margin: 24px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; }
+  .contact dt { color: var(--steel); }
+  .contact dd { margin: 0; }
+  .site-footer { background: var(--graphite); color: var(--steel); padding: 0 0 36px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid #3A3F46; padding-top: 22px; }
+
+  @media (max-width: 900px) {
+    .hero, .video, .contact .wrap { grid-template-columns: 1fr; }
+    .tach { max-width: 320px; }
+    .services, .steps { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    th:nth-child(2), td:nth-child(2) { display: none; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 14px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Автосервис «Оборот» — ремонт и ТО с видеоотчётом">
+<meta property="og:description" content="Техобслуживание, диагностика и ремонт автомобилей. Цены на сайте, видеоотчёт о работе, гарантия 12 месяцев.">
+<meta name="theme-color" content="#23262B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23E10600'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#"><i></i>Оборот</a>
+    <div class="links"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#video">Видеоотчёт</a><a href="#contact">Контакты</a></div>
+    <a class="btn" href="#contact">Записаться</a>
+  </nav>
+</header>
+<div class="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Ремонт без сюрпризов в счёте</h1>
+      <p>Называем цену до начала работ и не меняем её без вашего согласия. Каждую замену снимаем на видео — вы видите, что и зачем сделали.</p>
+      <div class="actions"><a class="btn" href="#contact">Записаться на ТО</a><a class="btn ghost" href="#prices">Цены на работы</a></div>
+      <div class="badges">
+        <div><b>12 мес.</b><span>гарантия на работы</span></div>
+        <div><b>1 день</b><span>на большинство ремонтов</span></div>
+        <div><b>6 постов</b><span>без долгих очередей</span></div>
+      </div>
+    </div>
+    <svg class="tach" viewBox="0 0 300 260" role="img" aria-label="Тахометр">
+      <path d="M 46.1 210 A 120 120 0 1 1 253.9 210" fill="none" stroke="#3A3F46" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 270 150 A 120 120 0 0 1 253.9 210" fill="none" stroke="#E10600" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 253.9 90 A 120 120 0 0 1 270 150" fill="none" stroke="#E10600" stroke-width="14" opacity=".35"/>
+      <g id="ticks"></g>
+      <text class="read" x="150" y="200" text-anchor="middle">×1000 об/мин</text>
+      <g class="needle">
+        <line x1="150" y1="168" x2="150" y2="52" stroke="#E10600" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <circle cx="150" cy="150" r="13" fill="#16181B" stroke="#A7ADB5" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+
+<main>
+  <section id="services">
+    <div class="wrap">
+      <h2>Что делаем</h2>
+      <p class="lead">Обслуживаем легковые автомобили и кроссоверы всех марок. Работаем с запчастями клиента или подберём оригинал и аналоги на выбор.</p>
+      <div class="services">
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><h3>Техобслуживание</h3><p>Масло, фильтры, свечи по регламенту производителя. Сохраняем гарантию дилера.</p></div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Компьютерная диагностика</h3><p>Считываем ошибки, расшифровываем и объясняем простыми словами.</p></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><h3>Тормоза и подвеска</h3><p>Колодки, диски, амортизаторы, рычаги. Проверка на стенде после ремонта.</p></div>
+        <div><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5Z"/></svg><h3>Ремонт двигателя</h3><p>От замены ремня ГРМ до капитального ремонта.</p></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/></svg><h3>Шиномонтаж</h3><p>Сезонная замена, балансировка, хранение шин.</p></div>
+        <div><svg viewBox="0 0 24 24"><path d="M2 12a10 10 0 0 1 20 0M6 12a6 6 0 0 1 12 0M12 12v8"/></svg><h3>Кондиционер</h3><p>Заправка, поиск утечек, антибактериальная обработка.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" class="prices">
+    <div class="wrap">
+      <h2>Цены на работы</h2>
+      <p class="lead">Стоимость зависит от размера машины. Выберите свой класс — цены пересчитаются.</p>
+      <div class="seg" role="group" aria-label="Класс автомобиля">
+        <button type="button" data-k="1" aria-pressed="true">Седан, хэтчбек</button>
+        <button type="button" data-k="1.2" aria-pressed="false">Кроссовер</button>
+        <button type="button" data-k="1.45" aria-pressed="false">Внедорожник, минивэн</button>
+      </div>
+      <table>
+        <thead><tr><th>Работа</th><th>Время</th><th>Цена</th></tr></thead>
+        <tbody>
+          <tr><td>Замена масла и масляного фильтра</td><td>30 мин</td><td data-p="900"></td></tr>
+          <tr><td>Компьютерная диагностика</td><td>40 мин</td><td data-p="1200"></td></tr>
+          <tr><td>Замена передних тормозных колодок</td><td>1 ч</td><td data-p="1500"></td></tr>
+          <tr><td>Замена ремня ГРМ с роликами</td><td>3–4 ч</td><td data-p="7500"></td></tr>
+          <tr><td>Замена амортизаторов (пара)</td><td>2 ч</td><td data-p="3600"></td></tr>
+          <tr><td>Заправка кондиционера</td><td>1 ч</td><td data-p="2500"></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Цены указаны за работу, без запчастей. Точную стоимость назовём после осмотра — бесплатно, если ремонт делаем у нас.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Как проходит ремонт</h2>
+      <p class="lead">От записи до выдачи машины — без звонков с вопросом «ну что там?».</p>
+      <ol class="steps">
+        <li><h3>Запись</h3><p>Выбираете удобное время, приезжаете без очереди.</p></li>
+        <li><h3>Осмотр и смета</h3><p>Присылаем список работ и цену в мессенджер.</p></li>
+        <li><h3>Ремонт</h3><p>Начинаем только после вашего «да» на каждую позицию.</p></li>
+        <li><h3>Видео и выдача</h3><p>Отдаём машину, старые запчасти и видеоотчёт.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="video" class="prices">
+    <div class="wrap video">
+      <div class="screen"><span>Здесь — ваше видео из сервиса</span></div>
+      <div>
+        <h2>Вы видите каждую замену</h2>
+        <p class="lead">Мастер снимает короткое видео: что было, что поставили, в каком состоянии остальные узлы.</p>
+        <ul>
+          <li>Видео приходит в WhatsApp или Telegram в день ремонта</li>
+          <li>Старые запчасти отдаём вам в пакете</li>
+          <li>Все работы — в заказ-наряде с гарантией</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <details><summary>Не потеряю ли я гарантию дилера?</summary><p>Нет. По закону ТО можно проходить в любом сервисе, если работы выполнены по регламенту и подтверждены документами. Ставим отметку в сервисную книжку.</p></details>
+      <details><summary>Можно привезти свои запчасти?</summary><p>Да. Гарантия на работу сохраняется, на сами запчасти — у продавца.</p></details>
+      <details><summary>Сколько ждать?</summary><p>ТО и мелкий ремонт — при вас, есть зона ожидания с кофе и Wi-Fi. Крупный ремонт — от одного дня.</p></details>
+      <details><summary>Как оплатить?</summary><p>Наличными, картой, переводом по QR-коду или по счёту для юрлиц.</p></details>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Запишитесь на удобное время</h2>
+      <p>Ответим в течение 15 минут в рабочее время и подтвердим запись.</p>
+      <div class="actions"><a class="btn" href="tel:+79990000000">Позвонить</a><a class="btn ghost" href="https://wa.me/79990000000">WhatsApp</a></div>
+      <dl>
+        <dt>Адрес</dt><dd>Москва, ул. Пример, 21, стр. 3</dd>
+        <dt>Режим</dt><dd>Ежедневно 9:00–21:00</dd>
+        <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
+      </dl>
+    </div>
+    <div class="map"><b>Оборот</b><small>Здесь можно вставить карту из Яндекс Карт</small></div>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© ООО «Оборот», ИНН 0000000000</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+  // Деления тахометра: 0–8 тысяч оборотов на дуге 240°
+  const ticks = document.getElementById("ticks");
+  const pt = (r, deg) => { const a = deg * Math.PI / 180; return [150 + r * Math.sin(a), 150 - r * Math.cos(a)]; };
+  let svg = "";
+  for (let v = 0; v <= 8; v += .5) {
+    const deg = -120 + v * 30, big = v % 1 === 0;
+    const [x1, y1] = pt(big ? 98 : 104, deg), [x2, y2] = pt(110, deg);
+    svg += `<line class="tick" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${big ? 3 : 1.5}"/>`;
+    if (big) { const [tx, ty] = pt(80, deg); svg += `<text x="${tx.toFixed(1)}" y="${(ty + 6).toFixed(1)}" text-anchor="middle">${v}</text>`; }
+  }
+  ticks.innerHTML = svg;
+
+  // Прайс: цена работы × коэффициент класса автомобиля, округление до 50 ₽
+  const price = (base, k) => Math.round(base * k / 50) * 50;
+  const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+  function setClass(k) {
+    document.querySelectorAll("[data-p]").forEach(td => td.textContent = fmt(price(+td.dataset.p, k)));
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.k === k)));
+  }
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => setClass(+b.dataset.k)));
+  setClass(1);
+  console.assert(price(900, 1.2) === 1100 && price(1500, 1.45) === 2200, "price rounding");
+</script>
+<!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
+<script>
+  window.SITE = {
+    name: "Автосервис «Оборот»",
+    phone: "+7 999 000-00-00",        // как показывать на сайте
+    whatsapp: "79990000000",          // номер для WhatsApp, только цифры; пусто — кнопки WhatsApp в форме не будет
+    telegram: "username",             // ник в Telegram без @; пусто — кнопки Telegram в форме не будет
+    email: "mail@example.ru",
+    address: "",                      // город и адрес, если принимаете очно
+    formTitle: "Записаться в сервис",
+    formHint: "Марка, модель и что случилось",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

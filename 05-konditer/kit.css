@@ -1,0 +1,73 @@
+/* Общие компоненты шаблона: липкая шапка, мобильное меню, форма заявки, кнопка «Написать».
+   Цвета берутся из переменных --kit-* в начале index.html. */
+
+body { overflow-x: clip; }
+
+/* Липкая шапка на всю ширину экрана */
+.kit-header { position: sticky; top: 0; z-index: 50; isolation: isolate; }
+.kit-header::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--kit-bg); z-index: -1; transition: box-shadow .25s; }
+.kit-header.kit-scrolled::before { box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+
+/* Кнопка меню и выпадающее меню на телефоне */
+.kit-burger { display: none; width: 46px; height: 46px; border: 0; border-radius: 12px; background: transparent; color: var(--kit-ink); cursor: pointer; align-items: center; justify-content: center; flex-shrink: 0; }
+.kit-burger i, .kit-burger i::before, .kit-burger i::after { display: block; width: 24px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s; position: relative; }
+.kit-burger i::before, .kit-burger i::after { content: ""; position: absolute; left: 0; }
+.kit-burger i::before { top: -7px; } .kit-burger i::after { top: 7px; }
+.kit-burger[aria-expanded="true"] i { background: transparent; }
+.kit-burger[aria-expanded="true"] i::before { transform: translateY(7px) rotate(45deg); }
+.kit-burger[aria-expanded="true"] i::after { transform: translateY(-7px) rotate(-45deg); }
+.kit-burger:focus-visible { outline: 3px solid var(--kit-accent); outline-offset: 2px; }
+
+.kit-menu { position: fixed; left: 0; right: 0; top: var(--kit-top, 72px); z-index: 49; background: var(--kit-bg); color: var(--kit-ink); padding: 8px 24px 28px; display: grid; gap: 0; box-shadow: 0 20px 40px rgba(0, 0, 0, .18); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .22s, transform .22s, visibility .22s; font-family: var(--kit-font); }
+.kit-menu.open { opacity: 1; visibility: visible; transform: none; }
+.kit-menu a { color: inherit; text-decoration: none; font-size: 20px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--kit-ink) 14%, transparent); }
+.kit-menu .kit-menu-cta { margin-top: 18px; border: 0; text-align: center; border-radius: 14px; background: var(--kit-accent); color: var(--kit-on-accent); font-weight: 700; padding: 16px; font-size: 17px; cursor: pointer; font-family: inherit; }
+
+@media (max-width: 900px) {
+  .kit-header nav .links { display: none !important; }
+  .kit-burger { display: inline-flex; margin-left: 8px; }
+  .kit-header nav > .btn { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .kit-header nav > .btn { display: none !important; }
+}
+
+/* Плавающая кнопка «Написать» на телефоне */
+.kit-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: none; align-items: center; gap: 8px; padding: 14px 20px; border: 0; border-radius: 999px; background: var(--kit-accent); color: var(--kit-on-accent); font: 700 16px/1 var(--kit-font); box-shadow: 0 12px 30px rgba(0, 0, 0, .28); cursor: pointer; transform: translateY(140%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.kit-fab.show { transform: none; }
+.kit-fab svg { width: 20px; height: 20px; }
+.kit-fab:focus-visible { outline: 3px solid var(--kit-ink); outline-offset: 3px; }
+@media (max-width: 900px) { .kit-fab { display: inline-flex; } }
+
+/* Окно заявки */
+.kit-dialog { border: 0; padding: 0; border-radius: 22px; width: min(460px, calc(100% - 24px)); max-height: calc(100% - 24px); background: #FFFFFF; color: #1F2328; font-family: var(--kit-font); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.kit-dialog[open] { animation: kit-pop .28s cubic-bezier(.2, .8, .2, 1); }
+.kit-dialog::backdrop { background: rgba(10, 12, 16, .55); backdrop-filter: blur(3px); }
+@keyframes kit-pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.kit-dialog [hidden] { display: none !important; }
+.kit-dialog form { padding: 28px 26px 24px; display: grid; gap: 14px; }
+.kit-dialog h2 { font-family: var(--kit-display, var(--kit-font)); font-size: 28px; line-height: 1.15; margin: 0 40px 0 0; color: #1F2328; text-transform: none; letter-spacing: 0; }
+.kit-dialog p { margin: 0; color: #5B6470; font-size: 15px; line-height: 1.45; }
+.kit-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F1F2F4; color: #1F2328; font-size: 22px; line-height: 1; cursor: pointer; }
+.kit-field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #3A414A; }
+.kit-field input, .kit-field textarea { font: 400 16px/1.4 var(--kit-font); color: #1F2328; padding: 13px 14px; border: 1.5px solid #D5D9DF; border-radius: 12px; background: #FFFFFF; width: 100%; box-sizing: border-box; }
+.kit-field textarea { min-height: 84px; resize: vertical; }
+.kit-field input:focus, .kit-field textarea:focus { outline: none; border-color: var(--kit-form-accent, var(--kit-accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--kit-form-accent, var(--kit-accent)) 25%, transparent); }
+.kit-field input:user-invalid { border-color: #D93025; }
+.kit-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #5B6470; line-height: 1.4; }
+.kit-consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--kit-form-accent, var(--kit-accent)); flex-shrink: 0; }
+.kit-consent a { color: inherit; }
+.kit-send { display: grid; gap: 8px; margin-top: 4px; }
+.kit-send button { font: 700 16px/1 var(--kit-font); padding: 16px; border-radius: 14px; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: filter .2s; }
+.kit-send button:hover { filter: brightness(1.06); }
+.kit-send button:focus-visible { outline: 3px solid #1F2328; outline-offset: 2px; }
+.kit-wa { background: #25D366; color: #0B2E18; }
+.kit-tg { background: #2AABEE; color: #FFFFFF; }
+.kit-send svg { width: 20px; height: 20px; }
+.kit-done { text-align: center; padding: 36px 26px 30px; display: grid; gap: 12px; justify-items: center; }
+.kit-done h2 { margin: 0; }
+.kit-done b { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #E6F6EC; color: #1A7F37; font-size: 32px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-dialog[open], .kit-menu, .kit-fab, .kit-burger i, .kit-burger i::before, .kit-burger i::after { animation: none !important; transition: none !important; }
+}
