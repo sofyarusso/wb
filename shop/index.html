@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Готовые сайты для мастеров и специалистов — за один вечер</title>
+<meta name="description" content="20 готовых одностраничных сайтов: психолог, маникюр, репетитор, юрист и другие. Заявки в WhatsApp и Telegram, версия для Тильды, инструкция. От 990 ₽.">
+<style>
+  :root { --ink: #14213D; --muted: #56607A; --paper: #F3F5F8; --line: #D9DEE7; --go: #0E7C66; --go-dark: #0A5F4E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow-x: clip; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); }
+  a { color: var(--go-dark); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  header.top { padding: 18px 0; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .logo { font-weight: 800; font-size: 19px; text-decoration: none; color: var(--ink); }
+  .top nav a { margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  .hero { padding: 40px 0 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 18px; }
+  .hero p { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
+  .stack { position: relative; height: 380px; }
+  .stack .scr { position: absolute; width: 62%; aspect-ratio: 9/14; border-radius: 22px; overflow: hidden; background: #fff; border: 6px solid var(--ink); box-shadow: 0 24px 50px -20px rgba(20,33,61,.45); }
+  .stack .scr iframe { width: 390px; height: 607px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .stack .s1 { left: 0; top: 30px; transform: rotate(-5deg); }
+  .stack .s2 { right: 0; top: 0; transform: rotate(4deg); }
+  .btn { display: inline-block; background: var(--go); color: #fff; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 12px; border: 0; font-size: 17px; cursor: pointer; }
+  .btn:hover { background: var(--go-dark); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid #F2A900; outline-offset: 2px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: 12px 22px; }
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); margin: 0 0 30px; max-width: 40em; }
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; }
+  .feats h3 { font-size: 18px; margin: 0 0 4px; }
+  .feats p { margin: 0; color: var(--muted); font-size: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { height: 200px; overflow: hidden; position: relative; display: block; }
+  .thumb iframe { width: 1280px; height: 900px; border: 0; transform: scale(.23); transform-origin: 0 0; position: absolute; pointer-events: none; }
+  .card .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .card b { font-size: 17px; }
+  .card span { color: var(--muted); font-size: 14px; flex: 1; }
+  .card .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  .card .row .btn { padding: 10px 16px; font-size: 15px; flex: 1; text-align: center; }
+  .card .row a.demo { font-size: 15px; }
+  .sets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .set { background: var(--ink); color: #fff; border-radius: 18px; padding: 28px; }
+  .set h3 { margin: 0 0 6px; font-size: 24px; }
+  .set p { margin: 0 0 18px; color: #C9D1E3; }
+  .set .price { font-size: 34px; font-weight: 800; margin-bottom: 16px; }
+  .set .price s { font-size: 18px; color: #8F9AB5; font-weight: 400; margin-left: 8px; }
+  .set .btn { background: #fff; color: var(--ink); }
+  .set .btn:hover { background: #E4E9F2; }
+  .calc { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
+  .calc img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  .calc ul { padding-left: 20px; color: var(--muted); margin: 0 0 22px; }
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 0; margin: 0; list-style: none; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 40px; font-weight: 800; color: var(--go); line-height: 1; margin-bottom: 8px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 16px; }
+  details { border-top: 1px solid var(--line); padding: 16px 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer a { color: var(--muted); margin-right: 16px; }
+  @media (max-width: 860px) {
+    .hero, .calc { grid-template-columns: 1fr; }
+    .stack { height: 330px; max-width: 420px; }
+    .feats, .steps { grid-template-columns: 1fr 1fr; }
+    .sets { grid-template-columns: 1fr; }
+    .top nav { display: none; }
+  }
+  @media (max-width: 520px) { .feats, .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Сайт за вечер</a>
+  <nav><a href="#templates">Шаблоны</a><a href="#sets">Комплекты</a><a href="#calc">Калькулятор WB</a><a href="#faq">Вопросы</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Сайт для вашего дела — за один вечер</h1>
+    <p>Готовые одностраничные сайты для психологов, мастеров маникюра, репетиторов и ещё 17 профессий. Меняете текст и фото, загружаете — клиенты пишут вам в WhatsApp или Telegram.</p>
+    <a class="btn" href="#templates">Выбрать шаблон — 990 ₽</a>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="scr s1"><iframe data-src="01-psiholog" tabindex="-1" title=""></iframe></div>
+    <div class="scr s2"><iframe data-src="17-florist" tabindex="-1" title=""></iframe></div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>Что внутри каждого шаблона</h2>
+  <p class="lead">Один архив — и сайт готов. Программировать не нужно.</p>
+  <div class="feats">
+    <div><h3>Заявки в мессенджер</h3><p>Форма записи открывает WhatsApp или Telegram с уже заполненным сообщением.</p></div>
+    <div><h3>Удобно с телефона</h3><p>Вёрстка проверена на экранах от 360 пикселей.</p></div>
+    <div><h3>Живой первый экран</h3><p>У каждой профессии своя анимация — её видно в демо.</p></div>
+    <div><h3>Версия для Тильды</h3><p>Файл tilda.html вставляется в блок T123 — если сайт у вас уже на Тильде.</p></div>
+    <div><h3>Политика конфиденциальности</h3><p>Готовая страница с местами для ваших данных.</p></div>
+    <div><h3>Инструкция по шагам</h3><p>Как поменять тексты, цены, фото и бесплатно разместить сайт в интернете.</p></div>
+  </div>
+</div></section>
+
+<section id="templates"><div class="wrap">
+  <h2>20 шаблонов</h2>
+  <p class="lead">Нажмите на картинку, чтобы открыть демо целиком. В демо кнопки связи ничего не отправляют.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="sets"><div class="wrap">
+  <h2>Комплекты</h2>
+  <p class="lead">Для тех, кто делает сайты клиентам: один раз купили — используете для разных заказчиков.</p>
+  <div class="sets" id="sets-list"></div>
+</div></section>
+
+<section id="calc"><div class="wrap calc">
+  <div>
+    <h2>Калькулятор прибыли для WB и Ozon</h2>
+    <p class="lead">Показывает, сколько вы реально зарабатываете с одной продажи после комиссии, логистики, невыкупов, рекламы и налога.</p>
+    <ul>
+      <li>Работает в браузере, без регистрации</li>
+      <li>Маржа, ROI и прибыль в месяц</li>
+      <li>Подсказывает цену под нужную маржу</li>
+    </ul>
+    <button class="btn" data-buy="calc"></button>
+  </div>
+  <img src="calc.jpg" width="2140" height="780" alt="Калькулятор: цена 2000 ₽, скидка 25%, чистая прибыль 241 ₽ с одной штуки, маржа 16%">
+</div></section>
+
+<section><div class="wrap">
+  <h2>Как проходит покупка</h2>
+  <ol class="steps">
+    <li><p>Нажимаете «Купить» и оплачиваете картой или через СБП.</p></li>
+    <li><p>Сразу после оплаты открывается ссылка на архив. Если не открылась — пришлём на почту в течение суток.</p></li>
+    <li><p>Чек приходит на почту, которую вы указали при оплате.</p></li>
+    <li><p>Меняете тексты по инструкции и размещаете сайт.</p></li>
+  </ol>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Вопросы</h2>
+  <details><summary>Где разместить сайт и сколько это стоит?</summary><p>Бесплатно — на GitHub Pages или Netlify, в инструкции есть шаги. Можно и на любом платном хостинге: это обычные файлы HTML.</p></details>
+  <details><summary>У меня сайт на Тильде. Подойдёт?</summary><p>Да. В архиве есть tilda.html — его вставляют в блок T123 «HTML-код». Нужен платный тариф Тильды, на бесплатном этот блок недоступен.</p></details>
+  <details><summary>Можно сделать сайт клиенту на продажу?</summary><p>С одного шаблона — один сайт для себя или одного клиента. Для работы с разными клиентами берите комплект. Продавать сами шаблоны нельзя — подробности в оферте.</p></details>
+  <details><summary>Что, если что-то не получается?</summary><p>Напишите на почту <a class="mail" href="#"></a> — ответим и подскажем.</p></details>
+  <details><summary>Можно вернуть деньги?</summary><p>Если архив не открывается или в нём ошибка, которую мы не исправили, — вернём деньги полностью.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p id="seller"></p>
+  <a href="oferta.html">Оферта</a><a href="privacy.html">Политика конфиденциальности</a>
+</div></footer>
+
+<script>
+  // === Настройки магазина: меняйте только этот блок ===
+  const SHOP = { email: "[ваша почта]", seller: "[ФИО]", inn: "[ИНН]" };
+  const PRICE = { template: 990, k10: 2990, k20: 4490, calc: 490 };
+  // Ссылки на оплату из ЮKassa (Платёжные ссылки). Пустая строка — кнопка пишет письмо на почту.
+  const PAY = {
+    calc: "", k10: "", k20: "",
+    "01-psiholog": "", "02-manikur": "", "03-repetitor": "", "04-yurist": "", "05-konditer": "",
+    "06-fotograf": "", "07-trener": "", "08-stomatologiya": "", "09-brovist": "", "10-remont": "",
+    "11-massazh": "", "12-avtoservis": "", "13-klining": "", "14-grumer": "", "15-barbershop": "",
+    "16-rieltor": "", "17-florist": "", "18-logoped": "", "19-vedushchiy": "", "20-buhgalter": "",
+  };
+  const DEMO = "../"; // где лежат демо шаблонов относительно этой страницы
+  // === конец настроек ===
+
+  const T = [
+    ["01-psiholog", "Психолог", "Круг дыхания на главном экране"],
+    ["02-manikur", "Мастер маникюра", "Ногти прокрашиваются по очереди"],
+    ["03-repetitor", "Репетитор", "Решение пишется от руки"],
+    ["04-yurist", "Юрист", "Документ и штамп «Принято»"],
+    ["05-konditer", "Кондитер", "Торт собирается по ярусам"],
+    ["06-fotograf", "Свадебный фотограф", "Затвор камеры открывает кадр"],
+    ["07-trener", "Фитнес-тренер", "Бегущая кардиограмма"],
+    ["08-stomatologiya", "Стоматология", "Блик на зубе, вкладки цен"],
+    ["09-brovist", "Бровист", "Брови прорисовываются карандашом"],
+    ["10-remont", "Ремонт квартир", "Слайдер «до/после» и калькулятор"],
+    ["11-massazh", "Массажист", "Круги расходятся от тёплого камня"],
+    ["12-avtoservis", "Автосервис", "Тахометр и прайс по классу авто"],
+    ["13-klining", "Клининг", "Скребок моет окно, калькулятор уборки"],
+    ["14-grumer", "Грумер", "Следы лап, цены по весу питомца"],
+    ["15-barbershop", "Барбершоп", "Вращается столб барбера"],
+    ["16-rieltor", "Риелтор", "Чертёж дома и ипотечный калькулятор"],
+    ["17-florist", "Флорист", "Раскрывается пион, букеты S/M/L"],
+    ["18-logoped", "Логопед", "Прыгают буквы, тест речи по возрасту"],
+    ["19-vedushchiy", "Ведущий мероприятий", "Прожекторы и календарь свободных дат"],
+    ["20-buhgalter", "Бухгалтер", "Печатается чек, калькулятор цены"],
+  ];
+  const SETS = [
+    ["k10", "10 шаблонов", "Психолог, маникюр, репетитор, юрист, кондитер, фотограф, тренер, стоматология, бровист, ремонт.", 10],
+    ["k20", "Все 20 шаблонов", "Все профессии из каталога. Можно делать сайты разным клиентам.", 20],
+  ];
+  const NAMES = Object.fromEntries([...T.map(t => [t[0], "Шаблон сайта «" + t[1] + "»"]),
+    ...SETS.map(s => [s[0], "Комплект: " + s[1]]), ["calc", "Калькулятор прибыли WB и Ozon"]]);
+  const price = id => id in PRICE ? PRICE[id] : PRICE.template;
+  const rub = n => n.toLocaleString("ru-RU") + " ₽";
+
+  document.getElementById("grid").innerHTML = T.map(([id, name, anim]) => `
+    <div class="card">
+      <a class="thumb" href="${DEMO}${id}/index.html" target="_blank" aria-label="Демо: ${name}"><iframe src="${DEMO}${id}/index.html" loading="lazy" tabindex="-1" title="${name}"></iframe></a>
+      <div class="info"><b>${name}</b><span>${anim}</span>
+        <div class="row"><button class="btn" data-buy="${id}"></button><a class="demo" href="${DEMO}${id}/index.html" target="_blank">Демо</a></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("sets-list").innerHTML = SETS.map(([id, name, text, n]) => `
+    <div class="set"><h3>${name}</h3><p>${text}</p>
+      <div class="price">${rub(price(id))}<s>${rub(n * PRICE.template)}</s></div>
+      <button class="btn" data-buy="${id}"></button></div>`).join("");
+
+  // Кнопки «Купить»: ссылка ЮKassa, если задана, иначе письмо продавцу
+  document.querySelectorAll("[data-buy]").forEach(b => {
+    const id = b.dataset.buy;
+    b.textContent = "Купить — " + rub(price(id));
+    b.addEventListener("click", () => {
+      if (PAY[id]) { window.open(PAY[id], "_blank", "noopener"); return; }
+      location.href = "mailto:" + SHOP.email + "?subject=" + encodeURIComponent("Покупка: " + NAMES[id])
+        + "&body=" + encodeURIComponent("Здравствуйте! Хочу купить: " + NAMES[id] + " за " + rub(price(id)) + ". Пришлите, пожалуйста, ссылку на оплату.");
+    });
+  });
+  document.querySelectorAll("a.mail").forEach(a => { a.href = "mailto:" + SHOP.email; a.textContent = SHOP.email; });
+  document.getElementById("seller").textContent = "Продавец: самозанятый " + SHOP.seller + ", ИНН " + SHOP.inn + ". Почта: " + SHOP.email;
+
+  // Телефоны на первом экране: подгоняем масштаб под ширину рамки
+  document.querySelectorAll(".stack iframe").forEach(f => {
+    f.src = DEMO + f.dataset.src + "/index.html";
+    const fit = () => { f.style.transform = "scale(" + f.parentElement.clientWidth / 390 + ")"; };
+    fit(); addEventListener("resize", fit);
+  });
+</script>
+</body>
+</html>

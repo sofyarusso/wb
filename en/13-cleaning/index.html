@@ -201,7 +201,7 @@
               <label><input type="checkbox" name="extra" value="15">Inside the fridge<small>+£15</small></label>
               <label><input type="checkbox" name="extra" value="25">Inside the oven<small>+£25</small></label>
               <label><input type="checkbox" name="extra" value="15">Inside cupboards<small>+£15</small></label>
-              <label><input type="checkbox" name="extra" value="18">Ironing, 1 hour<small>+£18</small></label>
+              <label><input type="checkbox" name="extra" value="20">Ironing, 1 hour<small>+£20</small></label>
               <label><input type="checkbox" name="extra" value="10">Take out the rubbish<small>+£10</small></label>
             </div>
           </div>
@@ -297,7 +297,7 @@
   // Price calculator: (base + bedrooms + bathrooms) × type of clean + extras, rounded to £5.
   // Change the currency sign and the numbers below to your own prices.
   const CURRENCY = "£";
-  const BASE = 35, PER_BEDROOM = 18, PER_BATHROOM = 12, ROUND_TO = 5;
+  const BASE = 35, PER_BEDROOM = 18, PER_BATHROOM = 11, ROUND_TO = 5;
   const form = document.getElementById("calcForm");
   const fmt = n => CURRENCY + n.toLocaleString("en-GB");
   function cost(type, rooms, baths, extras) {
