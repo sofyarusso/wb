@@ -130,6 +130,8 @@
     .pond .ring:nth-child(2) { transform: scale(1.6); } .pond .ring:nth-child(3) { transform: scale(2.2); } .pond .ring:nth-child(4) { transform: scale(2.8); opacity: .15; }
     html { scroll-behavior: auto; }
   }
+  .item { grid-template-columns: minmax(0, 1fr) auto; }
+  @media (max-width: 480px) { .item h3 { font-size: 20px; overflow-wrap: break-word; } }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Массаж в Москве — кабинет Ольги Лебедевой">
