@@ -78,6 +78,7 @@ body { overflow-x: clip; }
 .kit-send button:focus-visible { outline: 3px solid #1F2328; outline-offset: 2px; }
 .kit-wa { background: #25D366; color: #0B2E18; }
 .kit-tg { background: #2AABEE; color: #FFFFFF; }
+.kit-mail { background: #1D1D1F; color: #FFFFFF; }
 .kit-send svg { width: 20px; height: 20px; }
 .kit-done:not([hidden]) b { animation: kit-check .7s cubic-bezier(.34, 1.56, .64, 1); }
 @keyframes kit-check { from { scale: .4; opacity: 0; } }

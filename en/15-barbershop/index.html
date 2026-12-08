@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Razor Barbershop — men's haircuts and beard care</title>
+<meta name="description" content="Men's haircuts, beard trims and hot towel shaves. Book online, coffee on the house.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Change colours and fonts here */
+  :root {
+    /* header, menu and enquiry form colours */
+    --kit-bg: #1B2A41; --kit-ink: #F3EEE4; --kit-accent: #C8102E; --kit-on-accent: #FFFFFF;
+    --kit-font: "Fira Sans", system-ui, sans-serif; --kit-display: "Old Standard TT", Georgia, serif;
+    --navy: #1B2A41; --navy-2: #24364F; --red: #C8102E; --bone: #F3EEE4; --white: #FFFFFF; --muted: #6B7280; --line: #D9D1C2; --brass: #C9A86A;
+    --display: "Old Standard TT", Georgia, serif; --body: "Fira Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bone); color: var(--navy); font: 17px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.08; margin: 0; }
+  h2 { font-size: clamp(34px, 4.6vw, 56px); margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 34em; margin: 0 0 44px; }
+  section { padding: 96px 0; }
+
+  header { color: var(--bone); }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 20px; }
+  .logo { font-family: var(--display); font-weight: 700; font-size: 26px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo i { width: 10px; height: 28px; border-radius: 5px; background: repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--white) 5px 10px, #2D5DA8 10px 15px, var(--white) 15px 20px); }
+  .links { display: flex; gap: 28px; font-size: 15px; }
+  .links a { text-decoration: none; opacity: .75; }
+  .links a:hover { opacity: 1; }
+  .btn { display: inline-block; padding: 15px 28px; background: var(--red); color: var(--white); text-decoration: none; font-weight: 500; border-radius: 4px; letter-spacing: .01em; transition: background .2s; }
+  .btn:hover { background: #A60D26; }
+  .btn.line { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn.line:hover { background: rgba(255,255,255,.08); }
+
+  /* Hero: a spinning barber pole */
+  .top { background: var(--navy); color: var(--bone); }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center; padding: 48px 24px 110px; }
+  .hero h1 { font-size: clamp(46px, 6.4vw, 92px); font-weight: 400; }
+  .hero h1 i { font-style: italic; color: var(--brass); }
+  .hero p { opacity: .75; max-width: 30em; margin: 24px 0 36px; font-size: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pole { display: grid; justify-items: center; }
+  .pole .cap { width: 86px; height: 34px; border-radius: 43px 43px 6px 6px; background: linear-gradient(90deg, #8D7444, var(--brass) 40%, #E9D3A3 55%, #8D7444); }
+  .pole .glass { width: 64px; height: 340px; border-radius: 6px; position: relative; overflow: hidden; background: repeating-linear-gradient(-35deg, var(--red) 0 22px, var(--white) 22px 44px, #2D5DA8 44px 66px, var(--white) 66px 88px); background-size: 100% 214.8px; animation: spin 3s linear infinite; box-shadow: inset 0 0 0 3px rgba(255,255,255,.25); }
+  .pole .glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.35) 35%, rgba(255,255,255,0) 55%, rgba(0,0,0,.4)); }
+  .pole .base { width: 86px; height: 26px; border-radius: 6px 6px 30px 30px; background: linear-gradient(90deg, #8D7444, var(--brass) 40%, #E9D3A3 55%, #8D7444); }
+  @keyframes spin { from { background-position: 0 0; } to { background-position: 0 214.8px; } }
+  .hours { display: flex; gap: 36px; margin-top: 52px; padding-top: 26px; border-top: 1px solid rgba(243,238,228,.15); flex-wrap: wrap; font-size: 15px; }
+  .hours b { display: block; font-family: var(--display); font-size: 24px; color: var(--white); font-weight: 400; }
+  .hours span { opacity: .65; }
+
+  /* Price list with dotted leaders */
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+  .menu h3 { font-size: 26px; margin: 0 0 18px; font-style: italic; font-weight: 400; color: var(--red); }
+  .row { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; }
+  .row span { font-size: 18px; font-weight: 500; }
+  .row i { flex: 1; border-bottom: 1.5px dotted #A9A08E; transform: translateY(-5px); }
+  .row b { font-family: var(--display); font-size: 22px; white-space: nowrap; }
+  .row + small { display: block; color: var(--muted); font-size: 14px; margin: -8px 0 6px; }
+  .menu .col + .col h3 { margin-top: 0; }
+  .levels { margin-top: 36px; font-size: 15px; color: var(--muted); }
+
+  /* Barbers */
+  .team { background: var(--white); }
+  .barbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .barber .ph { aspect-ratio: 3 / 4; background: linear-gradient(170deg, #3A4D69, var(--navy)); border-radius: 4px; display: grid; place-items: end start; padding: 16px; color: rgba(255,255,255,.7); font-size: 14px; position: relative; }
+  .barber .ph b { position: absolute; top: 14px; right: 14px; background: var(--brass); color: var(--navy); font-size: 13px; padding: 4px 10px; border-radius: 3px; }
+  .barber h3 { font-size: 26px; margin: 16px 0 2px; }
+  .barber p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .place { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .place ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+  .place li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .place li svg { width: 32px; height: 32px; stroke: var(--red); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .place li b { display: block; font-size: 18px; }
+  .place li span { color: var(--muted); font-size: 15px; }
+  .chair { aspect-ratio: 1; border-radius: 4px; background: radial-gradient(circle at 60% 30%, #3A4D69, var(--navy) 70%); display: grid; place-items: end start; padding: 16px; color: rgba(255,255,255,.7); font-size: 14px; }
+
+  .gift { background: var(--red); color: var(--white); }
+  .gift .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
+  .gift p { opacity: .85; margin: 0; }
+  .gift .btn { background: var(--white); color: var(--red); justify-self: start; }
+  .ticket { border: 2px dashed rgba(255,255,255,.6); border-radius: 6px; padding: 28px; text-align: center; font-family: var(--display); }
+  .ticket b { display: block; font-size: 52px; line-height: 1; }
+
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  blockquote { margin: 0; border-top: 2px solid var(--navy); padding-top: 18px; font-family: var(--display); font-size: 20px; line-height: 1.45; }
+  blockquote footer { font-family: var(--body); font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+  .contact { background: var(--navy); color: var(--bone); }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
+  .contact p { opacity: .75; }
+  .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .contact dl { margin: 0; }
+  .contact dt { font-size: 14px; opacity: .55; margin-top: 16px; }
+  .contact dd { margin: 2px 0 0; font-size: 19px; }
+  .site-footer { background: var(--navy); color: rgba(243,238,228,.55); padding: 0 0 36px; font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(243,238,228,.12); padding-top: 22px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .pole { display: none; }
+    .menu, .place, .gift .wrap, .contact .wrap { grid-template-columns: 1fr; }
+    .barbers, .quotes { grid-template-columns: 1fr; }
+    .barber .ph { aspect-ratio: 4 / 3; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    nav .btn { padding: 10px 14px; font-size: 14px; }
+    .hours { gap: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Razor Barbershop — men's haircuts and beard care">
+<meta property="og:description" content="Men's haircuts, beard trims and hot towel shaves. Book online, coffee on the house.">
+<meta name="theme-color" content="#1B2A41">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23C8102E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#"><i></i>Razor</a>
+    <div class="links"><a href="#prices">Services</a><a href="#team">Barbers</a><a href="#gift">Gift cards</a><a href="#contact">Contact</a></div>
+    <a class="btn" href="#contact">Book</a>
+  </nav>
+</header>
+<div class="top">
+  <div class="wrap hero">
+    <div>
+      <h1>A haircut you <i>don't need</i> to style</h1>
+      <p>A barbershop for men who value their time. An hour in the chair, a cup of coffee — and the shape holds until your next visit.</p>
+      <div class="actions"><a class="btn" href="#contact">Book a barber</a><a class="btn line" href="#prices">Services and prices</a></div>
+      <div class="hours">
+        <div><b>10am–10pm</b><span>every day</span></div>
+        <div><b>3 barbers</b><span>no waiting</span></div>
+        <div><b>from £28</b><span>men's haircut</span></div>
+      </div>
+    </div>
+    <div class="pole" aria-hidden="true"><span class="cap"></span><span class="glass"></span><span class="base"></span></div>
+  </div>
+</div>
+
+<main>
+  <section id="prices">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="lead">Every haircut includes a consultation, a wash and styling with professional products.</p>
+      <div class="menu">
+        <div class="col">
+          <h3>Hair</h3>
+          <div class="row"><span>Men's haircut</span><i></i><b>£28</b></div>
+          <div class="row"><span>Clipper cut</span><i></i><b>£18</b></div>
+          <div class="row"><span>Long hair cut</span><i></i><b>£35</b></div>
+          <div class="row"><span>Kids' haircut</span><i></i><b>£20</b></div>
+          <small>For boys under 12</small>
+          <div class="row"><span>Grey blending</span><i></i><b>£25</b></div>
+        </div>
+        <div class="col">
+          <h3>Beard and shave</h3>
+          <div class="row"><span>Beard trim</span><i></i><b>£18</b></div>
+          <div class="row"><span>Hot towel shave</span><i></i><b>£30</b></div>
+          <small>Straight razor and hot towels</small>
+          <div class="row"><span>Haircut and beard</span><i></i><b>£42</b></div>
+          <div class="row"><span>Father and son</span><i></i><b>£45</b></div>
+          <div class="row"><span>Beard colour</span><i></i><b>£15</b></div>
+        </div>
+      </div>
+      <p class="levels">Prices are for our barbers. With a senior barber, add £6.</p>
+    </div>
+  </section>
+
+  <section id="team" class="team">
+    <div class="wrap">
+      <h2>Barbers</h2>
+      <p class="lead">Book a specific barber or whoever is free first.</p>
+      <div class="barbers">
+        <div class="barber"><div class="ph"><b>Senior barber</b>Barber photo</div><h3>Jack</h3><p>9 years in the trade. Classic cuts, crops and thick hair.</p></div>
+        <div class="barber"><div class="ph">Barber photo</div><h3>Ryan</h3><p>5 years. Beards and hot towel shaves are his speciality.</p></div>
+        <div class="barber"><div class="ph">Barber photo</div><h3>Leo</h3><p>4 years. Fades, undercuts and kids' cuts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap place">
+      <div class="chair">Interior photo</div>
+      <div>
+        <h2>A place to unwind</h2>
+        <p class="lead">Not a salon where you sit in a queue — a place you'll want to come back to.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6v-4ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg><div><b>Coffee, tea or a beer</b><span>While you wait or right in the chair</span></div></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>We start on time</b><span>If we keep you waiting more than 10 minutes, your next cut is discounted</span></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><div><b>Parking outside</b><span>Free for the length of your visit</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="gift" class="gift">
+    <div class="wrap">
+      <div>
+        <h2>Gift card</h2>
+        <p>The best present for the man who has everything. Any amount, valid for 6 months, with a gift card in an envelope.</p>
+        <p style="margin-top: 28px"><a class="btn" href="#contact">Order a gift card</a></p>
+      </div>
+      <div class="ticket"><b>£50</b>for a haircut and shave</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Reviews</h2>
+      <div class="quotes" style="margin-top: 36px">
+        <blockquote>Finally a place where I don't have to explain the same thing every time. Jack remembers exactly how I like it.<footer>Chris, client since 2022</footer></blockquote>
+        <blockquote>The hot towel shave is a treat. I bought my dad a gift card — now we go together.<footer>Nathan</footer></blockquote>
+        <blockquote>Booked online, walked in right on time, walked out an hour later a new man.<footer>Ben</footer></blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Book a time that suits you</h2>
+      <p>Tell us the service and the barber you'd like — we'll confirm within 10 minutes.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/447700900002">Book on WhatsApp</a><a class="btn line" href="mailto:hello@example.com">Email</a></div>
+    </div>
+    <dl>
+      <dt>Phone</dt><dd><a href="tel:+447700900002">+44 7700 900002</a></dd>
+      <dt>Address</dt><dd>17 Example Street, London</dd>
+      <dt>Opening hours</dt><dd>Every day, 10am–10pm</dd>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer"><div class="wrap"><span>© Razor Barbershop</span><a href="privacy.html">Privacy policy</a></div></footer>
+<!-- Site settings: replace with your own details. Phone, WhatsApp and email are filled into every button automatically -->
+<script>
+  window.SITE = {
+    lang: "en",
+    name: "Razor Barbershop",
+    phone: "+44 7700 900002",         // how the number is shown on the site
+    whatsapp: "447700900002",         // WhatsApp number, digits only with country code; leave empty to hide the WhatsApp button
+    telegram: "",                     // Telegram username without @, if you use it
+    email: "hello@example.com",
+    formEmail: true,                  // show "Send by email" in the enquiry form
+    address: "17 Example Street, London",
+    formTitle: "Book a barber",
+    formHint: "Service, barber and a time that suits you",
+    privacy: "privacy.html"
+  };
+</script>
+<script src="kit.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>

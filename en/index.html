@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website templates for local businesses — live demos</title>
+<meta name="description" content="Live demos of one-page website templates for cleaners, personal trainers and barbershops.">
+<style>
+  :root { --bg: #FBFBFD; --ink: #1D1D1F; --mute: #6E6E73; --ease: cubic-bezier(.16, 1, .3, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.47 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; letter-spacing: -.022em; -webkit-font-smoothing: antialiased; }
+  header { max-width: 980px; margin: 0 auto; padding: 96px 22px 48px; text-align: center; }
+  h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.05; letter-spacing: -.045em; margin: 0; text-wrap: balance; animation: rise 1.2s var(--ease) both; }
+  header p { color: var(--mute); font-size: clamp(19px, 2.2vw, 23px); max-width: 30em; margin: 18px auto 0; animation: rise 1.2s .1s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; translate: 0 28px; } }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 22px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  a.card { display: block; color: inherit; text-decoration: none; background: #FFF; border-radius: 24px; overflow: hidden; box-shadow: 0 4px 24px rgba(0, 0, 0, .06); transition: scale .4s var(--ease), box-shadow .4s var(--ease); animation: rise 1.2s var(--ease) both; }
+  a.card:nth-child(2) { animation-delay: .1s; } a.card:nth-child(3) { animation-delay: .2s; }
+  a.card:hover { scale: 1.02; box-shadow: 0 12px 40px rgba(0, 0, 0, .1); }
+  a.card:focus-visible { outline: 3px solid #0071E3; outline-offset: 3px; }
+  .shot { height: 240px; overflow: hidden; position: relative; background: var(--c); }
+  .shot iframe { width: 1280px; height: 800px; border: 0; transform: scale(.28); transform-origin: 0 0; pointer-events: none; position: absolute; left: 0; top: 0; }
+  .body { padding: 22px 24px 26px; }
+  .body h2 { font-size: 24px; letter-spacing: -.03em; margin: 0 0 4px; }
+  .body p { margin: 0; color: var(--mute); font-size: 15px; }
+  .body span { display: inline-block; margin-top: 14px; color: #0066CC; font-size: 15px; }
+  footer { text-align: center; color: var(--mute); font-size: 13px; padding: 0 22px 48px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Websites for local businesses.</h1>
+  <p>One-page templates with an enquiry form that sends straight to WhatsApp or email. Click a demo to try it.</p>
+</header>
+<main>
+  <a class="card" href="13-cleaning/" style="--c:#FFE45C"><div class="shot"><iframe src="13-cleaning/" loading="lazy" tabindex="-1" title="Cleaning template preview"></iframe></div><div class="body"><h2>Cleaning business</h2><p>Instant price calculator, checklist, reviews and FAQ.</p><span>Open the demo</span></div></a>
+  <a class="card" href="07-trainer/" style="--c:#1D3BFF"><div class="shot"><iframe src="07-trainer/" loading="lazy" tabindex="-1" title="Personal trainer template preview"></iframe></div><div class="body"><h2>Personal trainer</h2><p>Training plans, before-and-after results, about and FAQ.</p><span>Open the demo</span></div></a>
+  <a class="card" href="15-barbershop/" style="--c:#1B2A41"><div class="shot"><iframe src="15-barbershop/" loading="lazy" tabindex="-1" title="Barbershop template preview"></iframe></div><div class="body"><h2>Barbershop</h2><p>Price list, barbers, gift cards and reviews.</p><span>Open the demo</span></div></a>
+</main>
+<footer>Demo versions: buttons and the form show how they work but don't send anything.</footer>
+</body>
+</html>

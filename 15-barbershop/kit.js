@@ -6,6 +6,31 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var tgUser = String(S.telegram || "").replace(/^@/, "").replace(/^https?:\/\/t\.me\//, "");
   var waNum = digits(S.whatsapp || S.phone);
+  // Тексты интерфейса: русский по умолчанию, английский при <html lang="en"> или SITE.lang = "en"
+  var T = (S.lang || document.documentElement.lang || "").slice(0, 2) === "en" ? {
+    close: "Close", formTitle: "Get in touch", lead: "Fill in the form — your message opens in WhatsApp or your email app, ready to send.",
+    name: "Your name", phone: "Phone", phoneHint: "+", comment: "Message",
+    consent: 'I agree to the processing of my personal data as described in the <a href="{p}" target="_blank">privacy policy</a>',
+    wa: "Send via WhatsApp", tg: "Send via Telegram", mail: "Send by email", done: "Your message is ready",
+    minDigits: 8, badPhone: "Please check the number: at least 8 digits",
+    hello: "Hello! My name is {n}. Phone: {p}.", subject: "Enquiry from the website",
+    waDone: "WhatsApp opened in a new tab. Check the text and tap Send.",
+    tgDone: "The message is copied. Paste it into the Telegram chat and send.",
+    mailDone: "Your email app opened with the message. Check it and press Send.",
+    menu: "Menu", fab: "Message"
+  } : {
+    close: "Закрыть", formTitle: "Оставить заявку", lead: "Заполните поля — сообщение откроется в мессенджере, останется нажать «Отправить».",
+    name: "Как к вам обращаться", phone: "Телефон", phoneHint: "+7", comment: "Комментарий",
+    consent: 'Согласен(на) на обработку персональных данных и с <a href="{p}" target="_blank">политикой конфиденциальности</a>',
+    wa: "Отправить в WhatsApp", tg: "Отправить в Telegram", mail: "Отправить на почту", done: "Сообщение готово",
+    minDigits: 10, badPhone: "Проверьте номер: нужно не меньше 10 цифр",
+    hello: "Здравствуйте! Меня зовут {n}. Телефон: {p}.", subject: "Заявка с сайта",
+    waDone: "WhatsApp открылся в новой вкладке. Проверьте текст и нажмите «Отправить».",
+    tgDone: "Текст заявки скопирован. Вставьте его в чат Telegram и отправьте.",
+    mailDone: "Открылась почта с готовым письмом. Проверьте его и нажмите «Отправить».",
+    menu: "Меню", fab: "Написать"
+  };
+  var mailTo = S.formEmail && S.email ? String(S.email) : "";
 
   /* 1. Контакты: подставляем телефон, WhatsApp, Telegram и почту из настроек во все ссылки */
   document.querySelectorAll("a[href]").forEach(function (a) {
@@ -20,7 +45,7 @@
     } else if (S.email && h.indexOf("mailto:") === 0) {
       a.href = "mailto:" + S.email;
       if (a.textContent.indexOf("@") > -1) a.textContent = S.email;
-    } else if (h === "#" && /политик/i.test(a.textContent)) {
+    } else if (h === "#" && /политик|privacy/i.test(a.textContent)) {
       a.href = S.privacy || "privacy.html";
     }
   });
@@ -44,24 +69,26 @@
   var icoTg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7 13l-4.6-1.4c-1-.3-1-1 .2-1.5L20.5 3.3c.8-.3 1.6.2 1.4 1.3Z"/></svg>';
   var icoMsg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
 
+  var icoMail = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
   var dlg = document.createElement("dialog");
   dlg.className = "kit-dialog";
   dlg.setAttribute("aria-labelledby", "kit-title");
   dlg.innerHTML =
-    '<button class="kit-close" type="button" aria-label="Закрыть">×</button>' +
+    '<button class="kit-close" type="button" aria-label="' + T.close + '">×</button>' +
     '<form novalidate>' +
-      '<h2 id="kit-title">' + esc(S.formTitle || "Оставить заявку") + '</h2>' +
-      '<p>Заполните поля — сообщение откроется в мессенджере, останется нажать «Отправить».</p>' +
-      '<label class="kit-field">Как к вам обращаться<input name="name" autocomplete="name" required></label>' +
-      '<label class="kit-field">Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7"></label>' +
-      '<label class="kit-field">Комментарий<textarea name="comment" placeholder="' + esc(S.formHint || "") + '"></textarea></label>' +
-      '<label class="kit-consent"><input type="checkbox" name="ok" required><span>Согласен(на) на обработку персональных данных и с <a href="' + esc(S.privacy || "privacy.html") + '" target="_blank">политикой конфиденциальности</a></span></label>' +
+      '<h2 id="kit-title">' + esc(S.formTitle || T.formTitle) + '</h2>' +
+      '<p>' + T.lead + '</p>' +
+      '<label class="kit-field">' + T.name + '<input name="name" autocomplete="name" required></label>' +
+      '<label class="kit-field">' + T.phone + '<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="' + T.phoneHint + '"></label>' +
+      '<label class="kit-field">' + T.comment + '<textarea name="comment" placeholder="' + esc(S.formHint || "") + '"></textarea></label>' +
+      '<label class="kit-consent"><input type="checkbox" name="ok" required><span>' + T.consent.replace("{p}", esc(S.privacy || "privacy.html")) + '</span></label>' +
       '<div class="kit-send">' +
-        (waNum ? '<button type="submit" class="kit-wa" value="wa">' + icoWa + 'Отправить в WhatsApp</button>' : '') +
-        (tgUser ? '<button type="submit" class="kit-tg" value="tg">' + icoTg + 'Отправить в Telegram</button>' : '') +
+        (waNum ? '<button type="submit" class="kit-wa" value="wa">' + icoWa + T.wa + '</button>' : '') +
+        (tgUser ? '<button type="submit" class="kit-tg" value="tg">' + icoTg + T.tg + '</button>' : '') +
+        (mailTo ? '<button type="submit" class="kit-mail" value="mail">' + icoMail + T.mail + '</button>' : '') +
       '</div>' +
     '</form>' +
-    '<div class="kit-done" hidden><b>✓</b><h2>Сообщение готово</h2><p class="kit-done-text"></p></div>';
+    '<div class="kit-done" hidden><b>✓</b><h2>' + T.done + '</h2><p class="kit-done-text"></p></div>';
   document.body.appendChild(dlg);
 
   var form = dlg.querySelector("form");
@@ -78,23 +105,26 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!form.checkValidity() || digits(form.elements.phone.value).length < 10) {
-      if (digits(form.elements.phone.value).length < 10) form.elements.phone.setCustomValidity("Проверьте номер: нужно не меньше 10 цифр");
+    if (!form.checkValidity() || digits(form.elements.phone.value).length < T.minDigits) {
+      if (digits(form.elements.phone.value).length < T.minDigits) form.elements.phone.setCustomValidity(T.badPhone);
       form.reportValidity();
       form.elements.phone.setCustomValidity("");
       return;
     }
-    var how = (e.submitter && e.submitter.value) || (waNum ? "wa" : "tg");
-    var text = "Здравствуйте! Меня зовут " + form.elements.name.value.trim() + ". Телефон: " + form.elements.phone.value.trim() + "." +
+    var how = (e.submitter && e.submitter.value) || (waNum ? "wa" : tgUser ? "tg" : "mail");
+    var text = T.hello.replace("{n}", form.elements.name.value.trim()).replace("{p}", form.elements.phone.value.trim()) +
       (form.elements.comment.value.trim() ? " " + form.elements.comment.value.trim() : "");
     var note = dlg.querySelector(".kit-done-text");
     if (how === "wa") {
       window.open("https://wa.me/" + waNum + "?text=" + encodeURIComponent(text), "_blank");
-      note.textContent = "WhatsApp открылся в новой вкладке. Проверьте текст и нажмите «Отправить».";
+      note.textContent = T.waDone;
+    } else if (how === "mail") {
+      location.href = "mailto:" + mailTo + "?subject=" + encodeURIComponent(T.subject) + "&body=" + encodeURIComponent(text);
+      note.textContent = T.mailDone;
     } else {
       if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
       window.open("https://t.me/" + tgUser, "_blank");
-      note.textContent = "Текст заявки скопирован. Вставьте его в чат Telegram и отправьте.";
+      note.textContent = T.tgDone;
     }
     form.hidden = true; done.hidden = false;
     form.reset();
@@ -112,7 +142,7 @@
     burger = document.createElement("button");
     burger.type = "button";
     burger.className = "kit-burger";
-    burger.setAttribute("aria-label", "Меню");
+    burger.setAttribute("aria-label", T.menu);
     burger.setAttribute("aria-expanded", "false");
     burger.setAttribute("aria-controls", "kit-menu");
     burger.innerHTML = "<i></i>";
@@ -125,7 +155,7 @@
     var cta = document.createElement("button");
     cta.type = "button";
     cta.className = "kit-menu-cta";
-    cta.textContent = S.formTitle || "Оставить заявку";
+    cta.textContent = S.formTitle || T.formTitle;
     cta.addEventListener("click", openForm);
     menu.appendChild(cta);
     Array.prototype.forEach.call(menu.children, function (el, i) { el.style.setProperty("--i", i); });
@@ -149,7 +179,7 @@
   var fab = document.createElement("button");
   fab.type = "button";
   fab.className = "kit-fab";
-  fab.innerHTML = icoMsg + "Написать";
+  fab.innerHTML = icoMsg + T.fab;
   fab.addEventListener("click", openForm);
   document.body.appendChild(fab);
   var onScroll = function () {
