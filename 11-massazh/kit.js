@@ -128,6 +128,7 @@
     cta.textContent = S.formTitle || "Оставить заявку";
     cta.addEventListener("click", openForm);
     menu.appendChild(cta);
+    Array.prototype.forEach.call(menu.children, function (el, i) { el.style.setProperty("--i", i); });
     document.body.appendChild(menu);
 
     burger.addEventListener("click", function () {
@@ -159,7 +160,49 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* 6. Данные для поисковиков (Яндекс, Google) */
+  /* 6. Подача в духе Apple: блоки плавно появляются при прокрутке, первый экран уходит назад */
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("kit-motion");
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("kit-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    var mark = function (el, d) {
+      // то, что уже на экране при загрузке, не прячем — иначе мигнёт
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("kit-rv");
+      el.style.setProperty("--kit-d", Math.min(d, 5));
+      io.observe(el);
+    };
+    document.querySelectorAll("main section").forEach(function (sec) {
+      var box = sec.querySelector(":scope > .wrap") || sec;
+      Array.prototype.forEach.call(box.children, function (el) {
+        var cs = getComputedStyle(el);
+        // сетки карточек появляются по одной; горизонтальные ленты — целиком, иначе дальние карточки не покажутся
+        if (el.children.length >= 3 && /grid|flex/.test(cs.display) && el.tagName !== "FORM" && !/auto|scroll/.test(cs.overflowX)) {
+          Array.prototype.forEach.call(el.children, function (c, i) { mark(c, i % 6); });
+        } else {
+          mark(el, 0);
+        }
+      });
+    });
+    var hero = document.querySelector(".hero");
+    if (hero) {
+      var tick = false;
+      var onHero = function () {
+        tick = false;
+        var h = hero.offsetHeight || 1;
+        var p = Math.max(0, Math.min(1, window.scrollY / h));
+        hero.style.setProperty("--kit-hp", p.toFixed(3));
+      };
+      window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(onHero); } }, { passive: true });
+      onHero();
+    }
+  }
+
+  /* 7. Данные для поисковиков (Яндекс, Google) */
   if (S.name) {
     var ld = { "@context": "https://schema.org", "@type": "LocalBusiness", name: S.name, url: location.href.split("#")[0] };
     if (S.phone) ld.telephone = "+" + digits(S.phone);
