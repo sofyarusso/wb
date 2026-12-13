@@ -18,8 +18,8 @@
   .hero { padding: 40px 0 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
   .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 18px; }
   .hero p { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
-  .stack { position: relative; height: 380px; }
-  .stack .scr { position: absolute; width: 62%; aspect-ratio: 9/14; border-radius: 22px; overflow: hidden; background: #fff; border: 6px solid var(--ink); box-shadow: 0 24px 50px -20px rgba(20,33,61,.45); }
+  .stack { position: relative; height: 440px; }
+  .stack .scr { position: absolute; width: 50%; aspect-ratio: 9/14; border-radius: 22px; overflow: hidden; background: #fff; border: 6px solid var(--ink); box-shadow: 0 24px 50px -20px rgba(20,33,61,.45); }
   .stack .scr iframe { width: 390px; height: 607px; border: 0; transform-origin: 0 0; pointer-events: none; }
   .stack .s1 { left: 0; top: 30px; transform: rotate(-5deg); }
   .stack .s2 { right: 0; top: 0; transform: rotate(4deg); }
@@ -65,9 +65,20 @@
   .note { font-size: 14px; color: var(--muted); margin-top: 10px; }
   footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
   footer a { color: var(--muted); margin-right: 16px; }
+  .inv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .inv .ph { display: block; aspect-ratio: 9/16; border-radius: 24px; border: 6px solid var(--ink); overflow: hidden; position: relative; background: #fff; }
+  .inv .ph iframe { width: 390px; height: 693px; border: 0; transform-origin: 0 0; pointer-events: none; position: absolute; left: 0; top: 0; }
+  .inv b { display: block; font-size: 18px; margin-top: 14px; }
+  .inv span { display: block; color: var(--muted); font-size: 15px; }
+  .inv .row { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+  .inv .row .btn { padding: 10px 16px; font-size: 15px; }
+  .inv-set { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+  .inv-set p { margin: 0; flex: 1; min-width: 240px; }
   @media (max-width: 860px) {
+    .inv { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .inv > div { scroll-snap-align: start; }
     .hero, .calc { grid-template-columns: 1fr; }
-    .stack { height: 330px; max-width: 420px; }
+    .stack { height: 300px; max-width: 420px; }
     .feats, .steps { grid-template-columns: 1fr 1fr; }
     .sets { grid-template-columns: 1fr; }
     .top nav { display: none; }
@@ -78,7 +89,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#">Сайт за вечер</a>
-  <nav><a href="#templates">Шаблоны</a><a href="#sets">Комплекты</a><a href="#calc">Калькулятор WB</a><a href="#faq">Вопросы</a></nav>
+  <nav><a href="#newyear">Приглашения</a><a href="#templates">Шаблоны</a><a href="#sets">Комплекты</a><a href="#calc">Калькулятор WB</a><a href="#faq">Вопросы</a></nav>
 </div></header>
 
 <main>
@@ -93,6 +104,13 @@
     <div class="scr s2"><iframe data-src="17-florist" tabindex="-1" title=""></iframe></div>
   </div>
 </div>
+
+<section id="newyear"><div class="wrap">
+  <h2>Новогодние приглашения</h2>
+  <p class="lead">Ссылка вместо открытки. Гость видит своё имя, обратный отсчёт и программу, а ответ присылает вам в WhatsApp или Telegram. Настраивается за 15 минут в Блокноте.</p>
+  <div class="inv" id="inv-list"></div>
+  <div class="inv-set"><p><b>Все три приглашения</b> — корпоратив, домашний праздник и детская ёлка.</p><button class="btn" data-buy="inv3"></button></div>
+</div></section>
 
 <section><div class="wrap">
   <h2>Что внутри каждого шаблона</h2>
@@ -160,11 +178,12 @@
 
 <script>
   // === Настройки магазина: меняйте только этот блок ===
-  const SHOP = { email: "[ваша почта]", seller: "[ФИО]", inn: "[ИНН]" };
-  const PRICE = { template: 990, k10: 2990, k20: 4490, calc: 490 };
+  const SHOP = { email: "russoffi@mail.ru", seller: "Русакова Софья Алексеевна", inn: "645392737192" };
+  const PRICE = { template: 990, k10: 2990, k20: 4490, calc: 490, inv: 490, inv3: 990 };
   // Ссылки на оплату из ЮKassa (Платёжные ссылки). Пустая строка — кнопка пишет письмо на почту.
   const PAY = {
     calc: "", k10: "", k20: "",
+    "inv-01-korporativ": "", "inv-02-semeynyy": "", "inv-03-detskiy": "", inv3: "",
     "01-psiholog": "", "02-manikur": "", "03-repetitor": "", "04-yurist": "", "05-konditer": "",
     "06-fotograf": "", "07-trener": "", "08-stomatologiya": "", "09-brovist": "", "10-remont": "",
     "11-massazh": "", "12-avtoservis": "", "13-klining": "", "14-grumer": "", "15-barbershop": "",
@@ -199,11 +218,22 @@
     ["k10", "10 шаблонов", "Психолог, маникюр, репетитор, юрист, кондитер, фотограф, тренер, стоматология, бровист, ремонт.", 10],
     ["k20", "Все 20 шаблонов", "Все профессии из каталога. Можно делать сайты разным клиентам.", 20],
   ];
-  const NAMES = Object.fromEntries([...T.map(t => [t[0], "Шаблон сайта «" + t[1] + "»"]),
+  const INV = [
+    ["01-korporativ", "Корпоратив «Рейс в 2027»", "Табло вылетов, посадочный талон, выбор меню"],
+    ["02-semeynyy", "Домашний Новый год", "Гирлянда, листок календаря, кто что принесёт к столу"],
+    ["03-detskiy", "Детская ёлка", "Снежный шар, программа, возраст и аллергии детей"],
+  ];
+  const NAMES = Object.fromEntries([...INV.map(t => ["inv-" + t[0], "Приглашение «" + t[1] + "»"]), ["inv3", "Три новогодних приглашения"],...T.map(t => [t[0], "Шаблон сайта «" + t[1] + "»"]),
     ...SETS.map(s => [s[0], "Комплект: " + s[1]]), ["calc", "Калькулятор прибыли WB и Ozon"]]);
-  const price = id => id in PRICE ? PRICE[id] : PRICE.template;
+  const price = id => id in PRICE ? PRICE[id] : id.startsWith("inv-") ? PRICE.inv : PRICE.template;
   const rub = n => n.toLocaleString("ru-RU") + " ₽";
 
+  document.getElementById("inv-list").innerHTML = INV.map(([id, name, text]) => `
+    <div>
+      <a class="ph" href="${DEMO}invite/${id}/" target="_blank" aria-label="Демо: ${name}"><iframe src="${DEMO}invite/${id}/" loading="lazy" tabindex="-1" title="${name}"></iframe></a>
+      <b>${name}</b><span>${text}</span>
+      <div class="row"><button class="btn" data-buy="inv-${id}"></button><a href="${DEMO}invite/${id}/" target="_blank">Демо</a></div>
+    </div>`).join("");
   document.getElementById("grid").innerHTML = T.map(([id, name, anim]) => `
     <div class="card">
       <a class="thumb" href="${DEMO}${id}/index.html" target="_blank" aria-label="Демо: ${name}"><iframe src="${DEMO}${id}/index.html" loading="lazy" tabindex="-1" title="${name}"></iframe></a>
@@ -227,11 +257,11 @@
     });
   });
   document.querySelectorAll("a.mail").forEach(a => { a.href = "mailto:" + SHOP.email; a.textContent = SHOP.email; });
-  document.getElementById("seller").textContent = "Продавец: самозанятый " + SHOP.seller + ", ИНН " + SHOP.inn + ". Почта: " + SHOP.email;
+  document.getElementById("seller").textContent = "Продавец: самозанятая " + SHOP.seller + ", ИНН " + SHOP.inn + ". Почта: " + SHOP.email;
 
   // Телефоны на первом экране: подгоняем масштаб под ширину рамки
-  document.querySelectorAll(".stack iframe").forEach(f => {
-    f.src = DEMO + f.dataset.src + "/index.html";
+  document.querySelectorAll(".stack iframe, .inv iframe").forEach(f => {
+    if (f.dataset.src) f.src = DEMO + f.dataset.src + "/index.html";
     const fit = () => { f.style.transform = "scale(" + f.parentElement.clientWidth / 390 + ")"; };
     fit(); addEventListener("resize", fit);
   });

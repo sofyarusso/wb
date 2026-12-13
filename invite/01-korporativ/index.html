@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корпоратив «Рейс в 2027»</title>
+<meta name="description" content="Приглашение на новогодний корпоратив">
+<meta property="og:title" content="Корпоратив «Рейс в 2027»">
+<meta property="og:description" content="Вы в списке пассажиров. Посадка 25 декабря в 19:00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+  /* Цвета приглашения: меняйте здесь */
+  :root { --night: #141826; --board: #1E2333; --flap: #FFC93C; --paper: #FFFFFF; --ink: #141826; --muted: #5C6378; --red: #E5383B; --line: #DADDE6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: #E9ECF5; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  h1, h2 { font-family: Unbounded, system-ui, sans-serif; font-weight: 800; letter-spacing: -.01em; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--flap); outline-offset: 2px; }
+
+  /* Табло вылетов */
+  .hero { padding: 40px 0 28px; text-align: center; }
+  .host { font-family: "PT Mono", monospace; color: #9AA3BD; margin: 0 0 22px; }
+  .board { display: inline-block; background: var(--board); border-radius: 14px; padding: 18px 20px 20px; box-shadow: inset 0 0 0 1px #2C3246, 0 30px 60px -30px #000; }
+  .board .lab { display: flex; justify-content: space-between; font-family: "PT Mono", monospace; font-size: 13px; color: #8790AA; margin-bottom: 10px; gap: 20px; }
+  .flaps { display: flex; justify-content: center; gap: 4px; }
+  .flaps span { position: relative; display: inline-grid; place-items: center; background: #0B0E17; color: var(--flap); font-family: "PT Mono", monospace; border-radius: 4px; }
+  .flaps span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; opacity: .8; }
+  .big span { width: clamp(52px, 15vw, 92px); height: clamp(72px, 20vw, 124px); font-size: clamp(48px, 13vw, 96px); }
+  .small { margin-top: 10px; }
+  .small { gap: 3px; }
+  .small span { width: clamp(14px, 4vw, 24px); height: clamp(24px, 6.6vw, 34px); font-size: clamp(14px, 4vw, 21px); }
+  h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.1; margin: 34px 0 10px; color: #fff; }
+  .greet { font-size: 20px; color: #C9CFE0; margin: 0 auto; max-width: 32em; }
+
+  /* Посадочный талон */
+  .pass { display: grid; grid-template-columns: 1fr 230px; background: var(--paper); color: var(--ink); border-radius: 18px; margin: 36px 0 0; position: relative; overflow: hidden; }
+  .pass .main { padding: 24px 28px; }
+  .pass .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 16px; gap: 12px; }
+  .pass .top b { font-family: Unbounded, sans-serif; font-size: 18px; }
+  .pass .top span { color: var(--red); font-weight: 700; font-family: "PT Mono", monospace; }
+  .route { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .route b { font-family: Unbounded, sans-serif; font-size: 40px; line-height: 1; }
+  .route i { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 14px); position: relative; }
+  .route i::after { content: "✈"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); background: var(--paper); padding: 0 6px; font-style: normal; font-size: 22px; }
+  .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 18px; margin: 0; }
+  .fields div { min-width: 0; }
+  .fields dt { font-size: 13px; color: var(--muted); }
+  .fields dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+  .fields .wide { grid-column: span 2; }
+  .stub { border-left: 2px dashed var(--line); padding: 24px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; position: relative; }
+  .stub::before, .stub::after { content: ""; position: absolute; left: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--night); }
+  .stub::before { top: -12px; } .stub::after { bottom: -12px; }
+  .stub h3 { margin: 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  #countdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+  #countdown b { display: block; font-family: Unbounded, sans-serif; font-size: 30px; line-height: 1.1; }
+  #countdown span { font-size: 12px; color: var(--muted); }
+  .cd-now { grid-column: 1 / -1; margin: 0; font-weight: 700; color: var(--red); }
+  .barcode { height: 54px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 14px); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 10px; border: 2px solid currentColor; background: transparent; color: inherit; text-decoration: none; font: 600 15px/1.2 system-ui, sans-serif; cursor: pointer; }
+  .btn.fill { background: var(--flap); border-color: var(--flap); color: var(--ink); }
+
+  section { padding: 56px 0 0; }
+  h2 { font-size: clamp(24px, 4vw, 32px); margin: 0 0 18px; color: #fff; }
+  #program { list-style: none; margin: 0; padding: 0; border-left: 2px solid #343B52; }
+  #program li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 0 0 18px 22px; position: relative; }
+  #program li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--flap); }
+  #program time { font-family: "PT Mono", monospace; color: var(--flap); }
+  .bag { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bag div { background: var(--board); border-radius: 14px; padding: 18px 20px; }
+  .bag h3 { margin: 0 0 4px; font-size: 16px; color: var(--flap); }
+  .bag p { margin: 0; color: #C9CFE0; }
+
+  /* Ответ */
+  form { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 26px 28px; display: grid; gap: 16px; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+  input[type=text], select { font: 17px system-ui, sans-serif; padding: 12px 14px; border: 1px solid #B9BFCE; border-radius: 10px; width: 100%; background: #fff; color: var(--ink); }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  legend { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .choice { display: flex; align-items: center; gap: 8px; border: 1px solid #B9BFCE; border-radius: 10px; padding: 10px 14px; font-weight: 500; cursor: pointer; }
+  .choice:has(input:checked) { border-color: var(--ink); background: #FFF4D1; }
+  .send { display: flex; flex-wrap: wrap; gap: 10px; }
+  .send .btn { color: var(--ink); }
+  .send .btn.fill { color: var(--ink); }
+  #rsvp-status { margin: 0; white-space: pre-line; color: var(--muted); }
+  .by { color: #9AA3BD; margin: -8px 0 16px; }
+  footer { padding: 56px 0 40px; color: #8790AA; font-size: 14px; text-align: center; }
+
+  @media (max-width: 680px) {
+    .pass { grid-template-columns: 1fr; }
+    .stub { border-left: 0; border-top: 2px dashed var(--line); }
+    .stub::before, .stub::after { top: -13px; left: auto; }
+    .stub::before { left: -12px; } .stub::after { right: -12px; bottom: auto; }
+    .fields { grid-template-columns: 1fr 1fr; }
+    .route b { font-size: 30px; }
+    .bag { grid-template-columns: 1fr; }
+    .pass .main, form { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="host" data-i="host"></p>
+    <div class="board" aria-label="Табло: вылет в 2027, посадка открыта">
+      <div class="lab"><span>НАПРАВЛЕНИЕ</span><span>ВЫЛЕТ <span data-time></span></span></div>
+      <div class="flaps big" data-flap="2027" aria-hidden="true"></div>
+      <div class="flaps small" data-flap="ПОСАДКА ОТКРЫТА" aria-hidden="true"></div>
+    </div>
+    <h1 data-i="title"></h1>
+    <p class="greet" data-greet></p>
+  </header>
+
+  <div class="pass">
+    <div class="main">
+      <div class="top"><b>Посадочный талон</b><span data-i="flight"></span></div>
+      <div class="route"><b>2026</b><i></i><b>2027</b></div>
+      <dl class="fields">
+        <div class="wide"><dt>Пассажир</dt><dd data-guest="Наш гость"></dd></div>
+        <div><dt>Место</dt><dd data-i="seat"></dd></div>
+        <div><dt>Дата</dt><dd><span data-date="long"></span>, <span data-date="weekday"></span></dd></div>
+        <div><dt>Посадка</dt><dd data-time></dd></div>
+        <div><dt>Выход</dt><dd data-i="place"></dd></div>
+        <div class="wide"><dt>Адрес</dt><dd data-i="address"></dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn" data-map href="#">Как добраться</a>
+        <a class="btn" data-gcal href="#">В Google Календарь</a>
+        <a class="btn" data-ics href="#">В календарь телефона</a>
+      </div>
+    </div>
+    <div class="stub">
+      <h3>До вылета</h3>
+      <div id="countdown"></div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Маршрут вечера</h2>
+    <ol id="program"></ol>
+  </section>
+
+  <section>
+    <h2>Что взять с собой</h2>
+    <div class="bag">
+      <div><h3>Дресс-код</h3><p data-i="dress"></p></div>
+      <div><h3>Ручная кладь</h3><p data-i="bring"></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Подтвердите посадку</h2>
+    <p class="by">Ответьте, пожалуйста, до <span data-i="rsvpBy"></span></p>
+    <form id="rsvp">
+      <label>Ваше имя и фамилия<input type="text" name="name" required autocomplete="name" data-label="Гость"></label>
+      <fieldset>
+        <legend>Будете?</legend>
+        <label class="choice"><input type="radio" name="go" value="Буду" data-label="Ответ" required checked> Буду</label>
+        <label class="choice"><input type="radio" name="go" value="Не смогу" data-label="Ответ"> Не смогу</label>
+      </fieldset>
+      <label>Меню
+        <select name="food" data-label="Меню">
+          <option>Любое</option><option>Без мяса</option><option>Без глютена</option><option>Без алкоголя</option>
+        </select>
+      </label>
+      <label>Комментарий (по желанию)<input type="text" name="note" data-label="Комментарий"></label>
+      <div class="send">
+        <button type="button" class="btn fill" data-send="wa">Ответить в WhatsApp</button>
+        <button type="button" class="btn" data-send="tg">Ответить в Telegram</button>
+      </div>
+      <p id="rsvp-status" role="status" hidden></p>
+    </form>
+  </section>
+
+  <footer>Организатор: <span data-i="organizer"></span></footer>
+</main>
+
+<script>
+  /* ====== Настройки приглашения: меняйте только этот блок ====== */
+  window.INVITE = {
+    title: "Корпоратив «Рейс в 2027»",
+    host: "Компания «Северный ветер»",
+    greet: "{name}, вы в списке пассажиров! Летим в 2027 вместе — с музыкой, ужином и подарками.",
+    greetAll: "Вы в списке пассажиров! Летим в 2027 вместе — с музыкой, ужином и подарками.",
+    date: "2026-12-25",          // год-месяц-день
+    time: "19:00",
+    tz: "+03:00",                // часовой пояс праздника: Москва +03:00, Екатеринбург +05:00
+    hours: 5,                    // сколько длится, для календаря
+    place: "Ресторан «Полярная звезда»",
+    address: "Москва, ул. Примерная, 10",
+    mapUrl: "",                  // ссылка на точку в Яндекс Картах; пусто — поиск по адресу
+    flight: "Рейс NY-27",
+    seat: "Любое у ёлки",
+    program: [
+      ["19:00", "Посадка: встреча гостей и фуршет"],
+      ["19:45", "Взлёт: слово руководителя и итоги года"],
+      ["20:15", "Ужин и шоу-программа"],
+      ["22:00", "Награждение «Пассажиры года»"],
+      ["22:30", "Танцы до утра… ну, до полуночи"],
+    ],
+    dress: "Блеск и серебро. Можно в костюме пилота или стюардессы — за лучший образ приз.",
+    bring: "Хорошее настроение и подарок до 1 000 ₽ для игры «Тайный Дед Мороз».",
+    rsvpBy: "18 декабря",
+    organizer: "Мария, офис-менеджер",
+    whatsapp: "79990000000",     // номер для ответов, только цифры; пусто — кнопки не будет
+    telegram: "username",        // ник в Telegram без @; пусто — кнопки не будет
+    nowText: "Посадка идёт! Ждём вас.",
+    pastText: "Спасибо, что летели с нами!",
+  };
+  /* ====== конец настроек ====== */
+
+  // Табло: буквы перелистываются и встают на место
+  (function () {
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var abc = "АБВГДЕКМНОПРСТУ0123456789";
+    document.querySelectorAll("[data-flap]").forEach(function (row, r) {
+      var text = row.getAttribute("data-flap");
+      text.split("").forEach(function (ch, i) {
+        var s = document.createElement("span");
+        row.appendChild(s);
+        if (ch === " " || still) { s.textContent = ch; return; }
+        var n = 8 + i * 2 + r * 6;
+        (function flip() {
+          s.textContent = n-- > 0 ? abc[Math.floor(Math.random() * abc.length)] : ch;
+          if (n >= 0) setTimeout(flip, 55);
+        })();
+      });
+    });
+  })();
+</script>
+<script>window.open = function () { alert("Это демо. В вашем приглашении здесь откроется WhatsApp или Telegram с готовым ответом гостя."); };</script>
+<script src="invite.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодняя ёлка для детей</title>
+<meta name="description" content="Приглашение на детскую новогоднюю ёлку">
+<meta property="og:title" content="Новогодняя ёлка для детей">
+<meta property="og:description" content="Дед Мороз ждёт тебя! 27 декабря, 11:00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Цвета приглашения: меняйте здесь */
+  :root { --ice: #E8F1FF; --ink: #1E2A5E; --muted: #55608A; --red: #EF476F; --star: #FFD166; --tree: #1B7A5A; --tree-2: #23956E; --wood: #8A5A3B; --line: #C9D7F2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ice); color: var(--ink); font: 18px/1.6 Nunito, system-ui, sans-serif; overflow-x: clip; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, .card b { font-family: Comfortaa, system-ui, sans-serif; font-weight: 700; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  /* Снежный шар */
+  .hero { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center; padding: 40px 0 10px; }
+  .host { color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+  .greet { font-size: 21px; margin: 0; }
+  .globe-wrap { position: relative; width: 300px; justify-self: center; }
+  .globe { width: 300px; height: 300px; border-radius: 50%; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0 6%, transparent 7%), radial-gradient(circle at 50% 45%, #3D5BB8, #1E2A5E 75%);
+    box-shadow: inset -14px -18px 40px rgba(0,0,0,.35), 0 20px 40px -20px rgba(30,42,94,.7); transform-origin: 50% 100%; }
+  .globe.shake { animation: shake .9s ease-in-out; }
+  @keyframes shake { 15% { transform: rotate(-8deg); } 35% { transform: rotate(7deg); } 55% { transform: rotate(-5deg); } 75% { transform: rotate(3deg); } 100% { transform: none; } }
+  .globe svg { position: absolute; left: 50%; bottom: 0; width: 230px; transform: translateX(-50%); }
+  .flake { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .9; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate(var(--dx), 320px); } }
+  .stand { width: 220px; height: 54px; margin: -18px auto 0; background: var(--wood); clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); border-radius: 0 0 10px 10px; display: grid; place-items: center; color: #FCE7D6; font: 700 15px Comfortaa, sans-serif; position: relative; }
+
+  /* Карточки */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  .card { background: #fff; border-radius: 22px; padding: 20px 22px; border: 2px solid var(--line); }
+  .card > span { display: block; color: var(--muted); font-size: 15px; }
+  .card b { display: block; font-size: 22px; line-height: 1.25; margin: 4px 0; }
+  .card p { margin: 0; font-size: 16px; }
+  #countdown { display: flex; gap: 14px; }
+  #countdown b { font-size: 30px; color: var(--red); margin: 0; }
+  #countdown span { display: block; font-size: 13px; color: var(--muted); }
+  .cd-now { margin: 0; color: var(--red); font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 16px; border: 2px solid var(--ink); background: #fff; color: var(--ink); text-decoration: none; font: 700 16px/1.2 Nunito, system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 0 var(--ink); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .btn.fill { background: var(--red); color: #fff; border-color: var(--ink); }
+
+  section { padding: 60px 0 0; }
+  h2 { font-size: clamp(26px, 4.4vw, 36px); margin: 0 0 18px; }
+  #program { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  #program li { background: #fff; border-radius: 18px; padding: 14px 18px; display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center; }
+  #program time { background: var(--star); border-radius: 10px; text-align: center; font-weight: 700; padding: 4px 0; }
+  .bring { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .bring li { background: #fff; border: 2px dashed var(--line); border-radius: 999px; padding: 8px 16px; }
+  .bring li::before { content: "★ "; color: var(--star); }
+  .note { color: var(--muted); }
+
+  form { background: #fff; border-radius: 26px; padding: 26px 28px; display: grid; gap: 16px; border: 2px solid var(--line); }
+  label { display: grid; gap: 6px; font-weight: 700; font-size: 16px; }
+  input[type=text], select { font: 18px Nunito, system-ui, sans-serif; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; width: 100%; background: #fff; color: var(--ink); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  legend { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .choice { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 14px; padding: 9px 16px; cursor: pointer; }
+  .choice:has(input:checked) { border-color: var(--ink); background: #FFF3D6; }
+  .send { display: flex; flex-wrap: wrap; gap: 12px; }
+  #rsvp-status { margin: 0; white-space: pre-line; color: var(--muted); }
+  footer { padding: 56px 0 40px; text-align: center; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 28px; }
+    .cards { grid-template-columns: 1fr; }
+    .two { grid-template-columns: 1fr; }
+    form { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .flake { animation: none; } .globe.shake { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="host" data-i="host"></p>
+      <h1 data-i="title"></h1>
+      <p class="greet" data-greet></p>
+    </div>
+    <div class="globe-wrap" aria-hidden="true">
+      <div class="globe" id="globe">
+        <svg viewBox="0 0 230 190">
+          <ellipse cx="115" cy="190" rx="140" ry="26" fill="#fff"/>
+          <rect x="105" y="150" width="20" height="24" fill="#8A5A3B"/>
+          <polygon points="115,52 60,112 170,112" fill="#1B7A5A"/>
+          <polygon points="115,80 48,140 182,140" fill="#23956E"/>
+          <polygon points="115,108 36,162 194,162" fill="#1B7A5A"/>
+          <polygon points="115,30 120,44 135,44 123,53 128,67 115,58 102,67 107,53 95,44 110,44" fill="#FFD166"/>
+          <circle cx="96" cy="102" r="5" fill="#EF476F"/><circle cx="138" cy="122" r="5" fill="#FFD166"/><circle cx="84" cy="148" r="5" fill="#fff"/>
+          <circle cx="146" cy="150" r="5" fill="#EF476F"/><circle cx="112" cy="132" r="5" fill="#fff"/>
+          <rect x="42" y="160" width="26" height="22" rx="3" fill="#EF476F"/><rect x="53" y="160" width="4" height="22" fill="#FFD166"/>
+          <rect x="160" y="164" width="22" height="18" rx="3" fill="#FFD166"/><rect x="169" y="164" width="4" height="18" fill="#EF476F"/>
+        </svg>
+      </div>
+      <div class="stand" data-date="short"></div>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><span>Когда</span><b><span data-date="long"></span>, <span data-time></span></b><p data-date="weekday"></p></div>
+    <div class="card"><span>Где</span><b data-i="place"></b><p data-i="address"></p></div>
+    <div class="card"><span>До праздника</span><div id="countdown"></div></div>
+  </div>
+  <div class="actions">
+    <a class="btn fill" data-map href="#">Как добраться</a>
+    <a class="btn" data-gcal href="#">В Google Календарь</a>
+    <a class="btn" data-ics href="#">В календарь телефона</a>
+  </div>
+
+  <section>
+    <h2>Что будет на празднике</h2>
+    <ol id="program"></ol>
+  </section>
+
+  <section>
+    <h2>Что взять с собой</h2>
+    <ul class="bring" data-list="bring"></ul>
+    <p class="note" data-i="costume"></p>
+  </section>
+
+  <section>
+    <h2>Вы придёте?</h2>
+    <p class="note">Ответьте, пожалуйста, до <span data-i="rsvpBy"></span> — нужно знать, сколько готовить подарков.</p>
+    <form id="rsvp">
+      <label>Имя ребёнка<input type="text" name="name" required data-label="Ребёнок"></label>
+      <fieldset>
+        <legend>Ответ</legend>
+        <label class="choice"><input type="radio" name="go" value="Придём" data-label="Ответ" required checked> Придём</label>
+        <label class="choice"><input type="radio" name="go" value="Не сможем" data-label="Ответ"> Не сможем</label>
+      </fieldset>
+      <div class="two">
+        <label>Возраст
+          <select name="age" data-label="Возраст"><option>2 года</option><option>3 года</option><option>4 года</option><option selected>5 лет</option><option>6 лет</option><option>7 лет</option><option>8 лет</option><option>9 лет</option><option>10 лет</option></select>
+        </label>
+        <label>Кто придёт со взрослых<input type="text" name="adult" data-label="Взрослые" placeholder="Мама, папа"></label>
+      </div>
+      <label>Аллергия на продукты (если есть)<input type="text" name="allergy" data-label="Аллергия"></label>
+      <div class="send">
+        <button type="button" class="btn fill" data-send="wa">Ответить в WhatsApp</button>
+        <button type="button" class="btn" data-send="tg">Ответить в Telegram</button>
+      </div>
+      <p id="rsvp-status" role="status" hidden></p>
+    </form>
+  </section>
+
+  <footer>Организатор: <span data-i="organizer"></span></footer>
+</main>
+
+<script>
+  /* ====== Настройки приглашения: меняйте только этот блок ====== */
+  window.INVITE = {
+    title: "Новогодняя ёлка",
+    host: "Группа «Звёздочки» приглашает",
+    greet: "{name}, Дед Мороз и Снегурочка ждут тебя на празднике!",
+    greetAll: "Дед Мороз и Снегурочка ждут тебя на празднике!",
+    date: "2026-12-27",          // год-месяц-день
+    time: "11:00",
+    tz: "+03:00",                // часовой пояс праздника: Москва +03:00, Екатеринбург +05:00
+    hours: 2,                    // сколько длится, для календаря
+    place: "Детский центр «Улыбка»",
+    address: "Самара, ул. Примерная, 3, 2 этаж",
+    mapUrl: "",                  // ссылка на точку в Яндекс Картах; пусто — поиск по адресу
+    program: [
+      ["11:00", "Встречаем гостей, раздеваемся, фотографируемся"],
+      ["11:15", "Хоровод и игры со Снегурочкой"],
+      ["11:45", "Приходит Дед Мороз! Стихи и песни"],
+      ["12:15", "Подарки каждому"],
+      ["12:30", "Чаепитие и сладкий стол"],
+    ],
+    bring: ["Сменная обувь", "Новогодний костюм", "Стихотворение для Деда Мороза"],
+    costume: "Костюм любой: снежинка, зайчик, супергерой — главное, чтобы ребёнку было удобно двигаться.",
+    rsvpBy: "22 декабря",
+    organizer: "Елена, мама Сони",
+    whatsapp: "79990000000",     // номер для ответов, только цифры; пусто — кнопки не будет
+    telegram: "username",        // ник в Telegram без @; пусто — кнопки не будет
+    nowText: "Праздник уже начался!",
+    pastText: "Спасибо, что были с нами! С Новым годом!",
+  };
+  /* ====== конец настроек ====== */
+
+  // Снежный шар: встряхивается при загрузке и по нажатию
+  (function () {
+    var globe = document.getElementById("globe");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (var i = 0; i < 40; i++) {
+      var f = document.createElement("i");
+      f.className = "flake";
+      var size = 3 + Math.random() * 5;
+      f.style.cssText = "left:" + Math.random() * 100 + "%;width:" + size + "px;height:" + size + "px;--dx:" + (Math.random() * 40 - 20) + "px;"
+        + "animation-duration:" + (4 + Math.random() * 5) + "s;animation-delay:-" + Math.random() * 8 + "s";
+      globe.appendChild(f);
+    }
+    var shake = function () { globe.classList.remove("shake"); void globe.offsetWidth; globe.classList.add("shake"); };
+    setTimeout(shake, 300);
+    globe.parentElement.addEventListener("click", shake);
+  })();
+</script>
+<script>window.open = function () { alert("Это демо. В вашем приглашении здесь откроется WhatsApp или Telegram с готовым ответом гостя."); };</script>
+<script src="invite.js"></script>
+</body>
+</html>
