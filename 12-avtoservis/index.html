@@ -53,16 +53,10 @@
   .tach text { font-family: var(--display); font-weight: 800; fill: var(--white); font-size: 17px; }
   .tach .tick { stroke: var(--steel); }
   .tach .read { font-size: 13px; fill: var(--steel); font-weight: 600; }
-  .badges { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 44px; }
-  .badges div { border-left: 3px solid var(--red); padding-left: 14px; }
-  .badges b { display: block; font-family: var(--display); font-size: 26px; }
-  .badges span { font-size: 14px; color: var(--steel); }
-
-  /* Услуги */
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #D7DADF; border: 2px solid #D7DADF; border-radius: 12px; overflow: hidden; }
-  .services div { background: var(--white); padding: 28px 26px; }
-  .services svg { width: 34px; height: 34px; stroke: var(--red); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .services h3 { font-size: 21px; margin: 14px 0 6px; }
+  /* Услуги: список в две колонки */
+  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 2px solid var(--ink); }
+  .services div { padding: 20px 0; border-bottom: 1px solid #D7DADF; display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+  .services h3 { font-size: 20px; }
   .services p { margin: 0; color: var(--muted); font-size: 15px; }
 
   /* Прайс с переключателем класса авто */
@@ -77,20 +71,14 @@
   td:last-child { font-family: var(--display); font-weight: 800; font-size: 18px; }
   .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
 
-  /* Как мы работаем */
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
-  .steps li { counter-increment: s; background: var(--white); border-radius: 12px; padding: 26px 22px; }
-  .steps li::before { content: counter(s); font-family: var(--display); font-style: italic; font-weight: 800; font-size: 44px; color: var(--red); line-height: 1; display: block; margin-bottom: 12px; }
-  .steps h3 { font-size: 20px; margin-bottom: 6px; }
-  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  .video { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-  .screen { aspect-ratio: 16 / 10; border-radius: 14px; background: linear-gradient(135deg, #3A3F46, #1B1D21); position: relative; display: grid; place-items: center; color: var(--steel); font-size: 14px; }
-  .screen::before { content: ""; width: 64px; height: 64px; border-radius: 50%; background: var(--red); clip-path: none; position: absolute; }
-  .screen::after { content: ""; position: absolute; border-left: 20px solid var(--white); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 6px; }
-  .screen span { position: absolute; bottom: 14px; left: 16px; }
-  .video ul { padding-left: 20px; color: var(--muted); }
-  .video li { margin-bottom: 8px; }
+  /* Как проходит ремонт: переписка с мастером */
+  .video { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .video img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+  .chat { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .chat li { max-width: 88%; padding: 12px 16px; border-radius: 12px 12px 12px 2px; background: var(--paper); font-size: 16px; }
+  .chat li.me { justify-self: end; background: var(--graphite); color: var(--white); border-radius: 12px 12px 2px 12px; }
+  .chat time { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .chat .me time { color: var(--steel); }
 
   details { background: var(--white); border-radius: 10px; padding: 18px 22px; margin-bottom: 10px; }
   summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
@@ -103,9 +91,7 @@
   .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   .contact p { color: var(--steel); }
   .contact .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
-  .map { aspect-ratio: 4 / 3; border-radius: 14px; background: #2E3238; background-image: linear-gradient(#3A3F46 2px, transparent 2px), linear-gradient(90deg, #3A3F46 2px, transparent 2px); background-size: 46px 46px; position: relative; display: grid; place-items: center; }
-  .map b { background: var(--red); color: var(--white); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
-  .map small { position: absolute; bottom: 12px; left: 14px; color: var(--steel); }
+  .map { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 6px; background: #2E3238; }
   .contact dl { margin: 24px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; }
   .contact dt { color: var(--steel); }
   .contact dd { margin: 0; }
@@ -115,7 +101,8 @@
   @media (max-width: 900px) {
     .hero, .video, .contact .wrap { grid-template-columns: 1fr; }
     .tach { max-width: 320px; }
-    .services, .steps { grid-template-columns: 1fr; }
+    .services, .services div { grid-template-columns: 1fr; }
+    .services div { gap: 4px; }
     section { padding: 64px 0; }
     th:nth-child(2), td:nth-child(2) { display: none; }
   }
@@ -138,7 +125,7 @@
 <header class="wrap">
   <nav>
     <a class="logo" href="#"><i></i>Оборот</a>
-    <div class="links"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#video">Видеоотчёт</a><a href="#contact">Контакты</a></div>
+    <div class="links"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#video">Как ремонтируем</a><a href="#contact">Контакты</a></div>
     <a class="btn" href="#contact">Записаться</a>
   </nav>
 </header>
@@ -146,13 +133,9 @@
   <div class="wrap hero">
     <div>
       <h1>Ремонт без сюрпризов в счёте</h1>
-      <p>Называем цену до начала работ и не меняем её без вашего согласия. Каждую замену снимаем на видео — вы видите, что и зачем сделали.</p>
+      <p>Называем цену до начала работ и не меняем её без вашего согласия. Каждую замену снимаем на видео. Большинство ремонтов — за день, гарантия 12 месяцев.</p>
       <div class="actions"><a class="btn" href="#contact">Записаться на ТО</a><a class="btn ghost" href="#prices">Цены на работы</a></div>
-      <div class="badges">
-        <div><b>12 мес.</b><span>гарантия на работы</span></div>
-        <div><b>1 день</b><span>на большинство ремонтов</span></div>
-        <div><b>6 постов</b><span>без долгих очередей</span></div>
-      </div>
+
     </div>
     <svg class="tach" viewBox="0 0 300 260" role="img" aria-label="Тахометр">
       <path d="M 46.1 210 A 120 120 0 1 1 253.9 210" fill="none" stroke="#3A3F46" stroke-width="14" stroke-linecap="round"/>
@@ -174,12 +157,12 @@
       <h2>Что делаем</h2>
       <p class="lead">Обслуживаем легковые автомобили и кроссоверы всех марок. Работаем с запчастями клиента или подберём оригинал и аналоги на выбор.</p>
       <div class="services">
-        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><h3>Техобслуживание</h3><p>Масло, фильтры, свечи по регламенту производителя. Сохраняем гарантию дилера.</p></div>
-        <div><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Компьютерная диагностика</h3><p>Считываем ошибки, расшифровываем и объясняем простыми словами.</p></div>
-        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><h3>Тормоза и подвеска</h3><p>Колодки, диски, амортизаторы, рычаги. Проверка на стенде после ремонта.</p></div>
-        <div><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5Z"/></svg><h3>Ремонт двигателя</h3><p>От замены ремня ГРМ до капитального ремонта.</p></div>
-        <div><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/></svg><h3>Шиномонтаж</h3><p>Сезонная замена, балансировка, хранение шин.</p></div>
-        <div><svg viewBox="0 0 24 24"><path d="M2 12a10 10 0 0 1 20 0M6 12a6 6 0 0 1 12 0M12 12v8"/></svg><h3>Кондиционер</h3><p>Заправка, поиск утечек, антибактериальная обработка.</p></div>
+        <div><h3>Техобслуживание</h3><p>Масло, фильтры, свечи по регламенту производителя. Сохраняем гарантию дилера.</p></div>
+        <div><h3>Компьютерная диагностика</h3><p>Считываем ошибки, расшифровываем и объясняем простыми словами.</p></div>
+        <div><h3>Тормоза и подвеска</h3><p>Колодки, диски, амортизаторы, рычаги. Проверка на стенде после ремонта.</p></div>
+        <div><h3>Ремонт двигателя</h3><p>От замены ремня ГРМ до капитального ремонта.</p></div>
+        <div><h3>Шиномонтаж</h3><p>Сезонная замена, балансировка, хранение шин.</p></div>
+        <div><h3>Кондиционер</h3><p>Заправка, поиск утечек, антибактериальная обработка.</p></div>
       </div>
     </div>
   </section>
@@ -208,31 +191,21 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Как проходит ремонт</h2>
-      <p class="lead">От записи до выдачи машины — без звонков с вопросом «ну что там?».</p>
-      <ol class="steps">
-        <li><h3>Запись</h3><p>Выбираете удобное время, приезжаете без очереди.</p></li>
-        <li><h3>Осмотр и смета</h3><p>Присылаем список работ и цену в мессенджер.</p></li>
-        <li><h3>Ремонт</h3><p>Начинаем только после вашего «да» на каждую позицию.</p></li>
-        <li><h3>Видео и выдача</h3><p>Отдаём машину, старые запчасти и видеоотчёт.</p></li>
-      </ol>
-    </div>
-  </section>
-
   <section id="video" class="prices">
     <div class="wrap video">
-      <div class="screen"><span>Здесь — ваше видео из сервиса</span></div>
       <div>
-        <h2>Вы видите каждую замену</h2>
-        <p class="lead">Мастер снимает короткое видео: что было, что поставили, в каком состоянии остальные узлы.</p>
-        <ul>
-          <li>Видео приходит в WhatsApp или Telegram в день ремонта</li>
-          <li>Старые запчасти отдаём вам в пакете</li>
-          <li>Все работы — в заказ-наряде с гарантией</li>
-        </ul>
+        <h2>Как проходит ремонт</h2>
+        <p class="lead">Без звонков с вопросом «ну что там?». Так выглядит переписка с мастером в обычный день.</p>
+        <!-- Фото: Unsplash, бесплатная лицензия. Замените на фото своего сервиса -->
+        <img src="img/1625047509248-ec889cbff17f.jpg" width="900" height="675" alt="Мастер осматривает двигатель" loading="lazy">
       </div>
+      <ol class="chat" aria-label="Пример переписки с сервисом">
+        <li class="me">Здравствуйте! Стучит что-то спереди на кочках, можно завтра утром?<time>вт, 18:40</time></li>
+        <li>Да, ждём в 9:00 на посту 3. Осмотр бесплатный, если ремонт делаем у нас.<time>вт, 18:52</time></li>
+        <li>Нашли: износ стоек стабилизатора, обе. Работа 1 400 ₽, стойки 2 600 ₽ (аналог) или 4 900 ₽ (оригинал). Остальное в порядке, видео прикладываем.<time>ср, 9:35</time></li>
+        <li class="me">Ставьте аналог<time>ср, 9:41</time></li>
+        <li>Готово, видео замены выше. Старые стойки положили в багажник. Гарантия 12 месяцев, заказ-наряд на почте.<time>ср, 11:20</time></li>
+      </ol>
     </div>
   </section>
 
@@ -259,7 +232,8 @@
         <dt>Телефон</dt><dd><a href="tel:+79990000000">+7 999 000-00-00</a></dd>
       </dl>
     </div>
-    <div class="map"><b>Оборот</b><small>Здесь можно вставить карту из Яндекс Карт</small></div>
+    <!-- Карта: поменяйте координаты на свои (долгота,широта) в обоих местах ссылки -->
+    <iframe class="map" src="https://yandex.ru/map-widget/v1/?ll=37.6176,55.7558&z=14&pt=37.6176,55.7558,pm2rdm" title="Автосервис на карте" loading="lazy"></iframe>
   </div>
 </section>
 <footer class="site-footer"><div class="wrap"><span>© ООО «Оборот», ИНН 0000000000</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>

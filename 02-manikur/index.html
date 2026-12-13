@@ -33,7 +33,7 @@
   .links { display: flex; gap: 28px; font-size: 15px; }
   .links a { text-decoration: none; color: var(--muted); }
   .links a:hover { color: var(--ink); }
-  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--pink); color: var(--deep); text-decoration: none; font-weight: 600; transition: background .2s; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 10px; background: var(--pink); color: var(--deep); text-decoration: none; font-weight: 600; transition: background .2s; }
   .btn:hover { background: var(--nude); }
   .btn.line { background: transparent; color: var(--ink); border: 1px solid var(--muted); }
 
@@ -56,17 +56,21 @@
   .item span { display: block; color: var(--muted); font-size: 14px; }
   .item b { font-family: var(--display); font-size: 20px; white-space: nowrap; }
 
-  .why { background: var(--nude); color: var(--deep); }
-  .why .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .why h3 { font-size: 22px; margin-bottom: 10px; }
-  .why p { margin: 0; }
+  /* Работы: одна большая и три поменьше, подписи — оттенок и техника */
+  #works { padding-top: 0; }
+  .gallery { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: auto auto; gap: 12px; margin: 0; }
+  .gallery figure { margin: 0; }
+  .gallery figure:first-child { grid-row: span 2; }
+  .gallery img { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; border-radius: 6px; }
+  .gallery figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .gallery figure:first-child img { height: calc(100% - 30px); }
 
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .gallery div { aspect-ratio: 3 / 4; border-radius: 20px; background: linear-gradient(150deg, var(--a), var(--b)); display: grid; place-items: end start; padding: 14px; font-size: 13px; color: var(--deep); }
-
-  .master { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .master .ph { aspect-ratio: 1; border-radius: 50%; background: linear-gradient(140deg, var(--pink), var(--deep)); display: grid; place-items: center; font-size: 14px; }
+  .master { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+  .master img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
   .master p { color: var(--muted); }
+  .rules { list-style: none; margin: 28px 0 0; padding: 0; }
+  .rules li { padding: 14px 0; border-top: 1px solid rgba(233,185,198,.25); color: var(--muted); }
+  .rules b { color: var(--ink); font-weight: 600; }
 
   .contact { background: var(--deep); }
   .contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
@@ -80,8 +84,9 @@
   @media (max-width: 820px) {
     .links { display: none; }
     .menu, .master, .contact .wrap { grid-template-columns: 1fr; }
-    .why .grid { grid-template-columns: 1fr; gap: 28px; }
     .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery figure:first-child { grid-column: span 2; grid-row: auto; }
+    .gallery figure:first-child img { height: auto; aspect-ratio: 4 / 3; }
     .nails .nail:nth-child(n+6) { display: none; }
     section { padding: 64px 0; }
   }
@@ -107,7 +112,7 @@
 <header class="wrap">
   <nav>
     <a class="logo" href="#">Вишня</a>
-    <div class="links"><a href="#prices">Цены</a><a href="#works">Работы</a><a href="#master">Мастер</a><a href="#contact">Контакты</a></div>
+    <div class="links"><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#master">Мастер</a><a href="#contact">Контакты</a></div>
     <a class="btn" href="#contact">Записаться</a>
   </nav>
 </header>
@@ -126,6 +131,19 @@
     </div>
   </div>
 
+  <section id="works">
+    <div class="wrap">
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на фото своих работ -->
+      <div class="gallery">
+        <figure><img src="img/1604654894610-df63bc536371.jpg" width="900" height="1100" alt="Маникюр: чёрный и черепаховый дизайн"><figcaption>Черепаховый дизайн, 2 ч 30 мин</figcaption></figure>
+        <figure><img src="img/1610992015762-45dca7fa3a85.jpg" width="600" height="600" alt="Светло-розовое покрытие" loading="lazy"><figcaption>Нюд, однотон</figcaption></figure>
+        <figure><img src="img/1630843599725-32ead7671867.jpg" width="600" height="600" alt="Белое покрытие" loading="lazy"><figcaption>Молочный</figcaption></figure>
+        <figure><img src="img/1607779097040-26e80aa78e66.jpg" width="600" height="600" alt="Маникюр с блёстками" loading="lazy"><figcaption>Мокко и серебро</figcaption></figure>
+        <figure><img src="img/1762373349045-c2decd4ec3f3.jpg" width="600" height="600" alt="Френч" loading="lazy"><figcaption>Тонкий френч</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section id="prices">
     <div class="wrap">
       <h2>Цены</h2>
@@ -140,31 +158,20 @@
     </div>
   </section>
 
-  <section class="why">
-    <div class="wrap grid">
-      <div><h3>Стерильно</h3><p>Инструменты проходят сухожар, вскрываю крафт-пакет при вас.</p></div>
-      <div><h3>Надолго</h3><p>Покрытие держится 3–4 недели. Если отколется за 7 дней — исправлю бесплатно.</p></div>
-      <div><h3>Спокойно</h3><p>Отдельный кабинет, чай, плед и ваш плейлист.</p></div>
-    </div>
-  </section>
-
-  <section id="works">
-    <div class="wrap">
-      <h2>Работы</h2>
-      <div class="gallery">
-        <div style="--a:#FFC1CF;--b:#FF5C8A">Фото работы</div><div style="--a:#F3D9CF;--b:#D4A59A">Фото работы</div>
-        <div style="--a:#E8A2B4;--b:#8E1B3A">Фото работы</div><div style="--a:#FFFFFF;--b:#F3D9CF">Фото работы</div>
-      </div>
-    </div>
-  </section>
 
   <section id="master">
     <div class="wrap master">
-      <div class="ph" role="img" aria-label="Фото мастера">Ваше фото</div>
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на своё фото за работой -->
+      <img src="img/1632345031435-8727f6897d53.jpg" width="700" height="875" alt="Мастер делает маникюр" loading="lazy">
       <div>
         <h2>Мастер Алина</h2>
         <p>Делаю маникюр 6 лет, прошла обучение комбинированной технике и аппаратному педикюру. Больше всего люблю нюдовые оттенки и чистый френч.</p>
         <p>Работаю только на профессиональных материалах с сертификатами.</p>
+        <ul class="rules">
+          <li><b>Инструменты после сухожара.</b> Крафт-пакет вскрываю при вас.</li>
+          <li><b>Гарантия 7 дней.</b> Если покрытие отколется — исправлю бесплатно.</li>
+          <li><b>Отдельный кабинет.</b> Чай, плед и ваш плейлист.</li>
+        </ul>
       </div>
     </div>
   </section>

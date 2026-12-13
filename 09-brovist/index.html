@@ -32,7 +32,7 @@
   .links { display: flex; gap: 28px; font-size: 15px; }
   .links a { text-decoration: none; color: var(--muted); }
   .links a:hover { color: var(--cocoa); }
-  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--cocoa); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px; transition: background .2s; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 3px; background: var(--cocoa); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px; transition: background .2s; }
   .btn:hover { background: var(--ink); }
   .btn.out { background: transparent; color: var(--cocoa); border: 1px solid var(--cocoa); }
 
@@ -57,21 +57,19 @@
   .item p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 15px; }
   .item span { color: var(--rose); font-size: 14px; }
 
-  .ba { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .ba figure { margin: 0; }
-  .ba .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; }
-  .ba .pair div { background: linear-gradient(160deg, #E7D9D6, #B79C95); display: grid; place-items: end start; padding: 10px; font-size: 13px; color: var(--paper); }
-  .ba .pair div + div { background: linear-gradient(160deg, #D8C1BA, #8E6A60); }
-  .ba figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
-
-  .steps { counter-reset: s; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .steps li { counter-increment: s; }
-  .steps li::before { content: counter(s); display: block; font-family: var(--display); font-style: italic; font-size: 48px; color: var(--rose); line-height: 1; margin-bottom: 10px; }
-  .steps h3 { font-size: 21px; margin-bottom: 6px; }
-  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+  /* Форма бровей под тип лица */
+  .shape { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+  .faces { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+  .faces button { font: inherit; font-size: 15px; padding: 10px 16px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 3px; cursor: pointer; }
+  .faces button[aria-pressed="true"] { border-color: var(--cocoa); background: var(--cocoa); color: var(--paper); }
+  .shape .tip { color: var(--muted); min-height: 5em; }
+  .face { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+  .face .oval { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+  .face .bl, .face .br { fill: none; stroke: var(--cocoa); stroke-width: 7; stroke-linecap: round; }
+  .face .eye { fill: none; stroke: var(--muted); stroke-width: 2; }
 
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .about .ph { aspect-ratio: 4 / 5; border-radius: 240px 240px 0 0; background: linear-gradient(170deg, #E7D9D6, var(--rose)); display: grid; place-items: end center; padding: 18px; font-size: 14px; color: var(--paper); }
+  .about img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
   .about p { color: var(--muted); }
 
   details { border-bottom: 1px solid var(--line); padding: 20px 0; }
@@ -92,8 +90,7 @@
 
   @media (max-width: 860px) {
     .links { display: none; }
-    .list, .about, .ba { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; }
+    .list, .about, .shape { grid-template-columns: 1fr; }
     section { padding: 64px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -118,7 +115,7 @@
 <header class="wrap">
   <nav>
     <a class="logo" href="#">Виктория</a>
-    <div class="links"><a href="#services">Услуги</a><a href="#works">До и после</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
+    <div class="links"><a href="#services">Услуги</a><a href="#shape">Форма</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
     <a class="btn" href="#contact">Записаться</a>
   </nav>
 </header>
@@ -150,36 +147,36 @@
     </div>
   </section>
 
-  <section id="works">
-    <div class="wrap">
-      <h2>До и после</h2>
-      <div class="ba">
-        <figure><div class="pair" role="img" aria-label="Фото до и после"><div>До</div><div>После</div></div><figcaption>Архитектура и окрашивание хной</figcaption></figure>
-        <figure><div class="pair" role="img" aria-label="Фото до и после"><div>До</div><div>После</div></div><figcaption>Долговременная укладка</figcaption></figure>
-        <figure><div class="pair" role="img" aria-label="Фото до и после"><div>До</div><div>После</div></div><figcaption>Ламинирование ресниц</figcaption></figure>
+  <section id="shape">
+    <div class="wrap shape">
+      <div>
+        <h2>Какая форма вам подойдёт</h2>
+        <p>Выберите, на что больше похоже ваше лицо. На процедуре я всё равно сделаю разметку по пропорциям, но направление будет понятно уже сейчас.</p>
+        <div class="faces" role="group" aria-label="Форма лица">
+          <button type="button" data-f="oval" aria-pressed="true">Овальное</button>
+          <button type="button" data-f="round" aria-pressed="false">Круглое</button>
+          <button type="button" data-f="square" aria-pressed="false">Квадратное</button>
+          <button type="button" data-f="long" aria-pressed="false">Вытянутое</button>
+        </div>
+        <p class="tip" id="tip" aria-live="polite"></p>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Как проходит процедура</h2>
-      <ol class="steps">
-        <li><h3>Разговор</h3><p>Обсуждаем, что нравится и чего хочется избежать.</p></li>
-        <li><h3>Разметка</h3><p>Размечаю форму по пропорциям лица и показываю в зеркале.</p></li>
-        <li><h3>Работа</h3><p>Коррекция, окрашивание или укладка — без спешки.</p></li>
-        <li><h3>Уход</h3><p>Рассказываю, как сохранить результат дольше.</p></li>
-      </ol>
+      <svg class="face" viewBox="0 0 400 440" aria-hidden="true">
+        <path class="oval" id="f-oval" d=""/>
+        <path class="bl" id="f-bl" d=""/><path class="br" id="f-br" d=""/>
+        <path class="eye" d="M110 200 q40 -26 80 0 q-40 22 -80 0z"/><path class="eye" d="M210 200 q40 -26 80 0 q-40 22 -80 0z"/>
+      </svg>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap about">
-      <div class="ph" role="img" aria-label="Фото мастера">Ваше фото</div>
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на своё фото или фото работы -->
+      <img src="img/1516220362602-dba5272034e7.jpg" width="800" height="1000" alt="Глаз и бровь крупным планом" loading="lazy">
       <div>
         <h2>Обо мне</h2>
         <p>Меня зовут Виктория, я бровист с 7-летним опытом. Люблю естественный результат: чтобы брови выглядели вашими, только лучше.</p>
         <p>Работаю на гипоаллергенных составах, перед окрашиванием делаю тест на чувствительность.</p>
+        <p>Сначала обсуждаем, что вам нравится, потом размечаю форму и показываю в зеркале. Начинаю работу, только когда вы согласны. В конце расскажу, как сохранить результат дольше.</p>
       </div>
     </div>
   </section>
@@ -199,10 +196,31 @@
     <h2>Запишитесь на удобное время</h2>
     <p>Напишите, какая услуга интересует, — пришлю свободные окошки.</p>
     <div class="actions"><a class="btn" href="https://t.me/username">Записаться в Telegram</a><a class="btn out" href="https://wa.me/79990000000">WhatsApp</a></div>
-    <address>Москва, ул. Пример, 7 · <a href="tel:+79990000000">+7 999 000-00-00</a></address>
+    <address>Москва, ул. Пример, 7, <a href="tel:+79990000000">+7 999 000-00-00</a></address>
   </div>
 </section>
 <footer><div class="wrap"><span>© Студия бровей «Виктория»</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+<script>
+  // Форма бровей под тип лица: контур лица и линия бровей меняются
+  (function () {
+    var F = {
+      oval: ["M200 40 C300 40 340 140 340 230 C340 340 270 410 200 410 C130 410 60 340 60 230 C60 140 100 40 200 40Z", "M175 165 C150 150 120 138 100 145", "M225 165 C250 150 280 138 300 145", "Повезло: подходит почти любая форма. Обычно оставляю естественный изгиб и слегка удлиняю хвостик."],
+      round: ["M200 50 C310 50 350 140 350 235 C350 345 290 400 200 400 C110 400 50 345 50 235 C50 140 90 50 200 50Z", "M175 168 C150 138 125 124 100 150", "M225 168 C250 138 275 124 300 150", "Приподнятый излом визуально вытягивает лицо. Круглые дуги не делаем — они его расширяют."],
+      square: ["M200 45 C320 45 345 110 345 220 C345 330 330 400 200 405 C70 400 55 330 55 220 C55 110 80 45 200 45Z", "M175 166 C150 140 120 130 98 146", "M225 166 C250 140 280 130 302 146", "Мягкая дуга без резкого угла уравновешивает линию челюсти."],
+      long: ["M200 30 C285 30 320 130 320 235 C320 350 265 425 200 425 C135 425 80 350 80 235 C80 130 115 30 200 30Z", "M175 162 C150 156 120 154 96 160", "M225 162 C250 156 280 154 304 160", "Почти прямые брови с лёгким изгибом делают лицо шире и мягче."]
+    };
+    var btns = document.querySelectorAll(".faces button");
+    var show = function (k) {
+      document.getElementById("f-oval").setAttribute("d", F[k][0]);
+      document.getElementById("f-bl").setAttribute("d", F[k][1]);
+      document.getElementById("f-br").setAttribute("d", F[k][2]);
+      document.getElementById("tip").textContent = F[k][3];
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.f === k); });
+    };
+    btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.f); }); });
+    show("oval");
+  })();
+</script>
 <!-- Настройки сайта: поменяйте на свои. Телефон, мессенджеры и почта подставятся во все кнопки сами -->
 <script>
   window.SITE = {

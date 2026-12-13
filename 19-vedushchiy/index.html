@@ -35,7 +35,7 @@
   .links { display: flex; gap: 28px; font-size: 15px; }
   .links a { text-decoration: none; color: var(--lilac); }
   .links a:hover { color: var(--white); }
-  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--gold); color: var(--deep); text-decoration: none; font-weight: 700; transition: box-shadow .25s, transform .2s; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 6px; background: var(--gold); color: var(--deep); text-decoration: none; font-weight: 700; transition: box-shadow .25s, transform .2s; }
   .btn:hover { box-shadow: 0 0 30px rgba(245,192,74,.55); transform: translateY(-1px); }
   .btn.line { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
   .btn.line:hover { box-shadow: inset 0 0 0 1.5px var(--white); }
@@ -58,31 +58,22 @@
   .sparks { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--gold) 1px, transparent 1.5px), radial-gradient(circle, var(--white) 1px, transparent 1.5px); background-size: 90px 70px, 130px 110px; background-position: 10px 20px, 50px 40px; opacity: .25; }
 
   /* Форматы */
-  .formats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .formats div { background: var(--night-2); border-radius: 22px; padding: 26px 22px; border: 1px solid rgba(201,182,232,.15); }
-  .formats h3 { font-size: 22px; margin-bottom: 8px; color: var(--gold); }
+  .formats { max-width: 900px; }
+  .formats div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid rgba(201,182,232,.2); }
+  .formats h3 { font-size: 26px; color: var(--gold); }
   .formats p { margin: 0; color: var(--lilac); font-size: 15px; }
 
   .reel { background: var(--deep); }
-  .reel .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 48px; align-items: center; }
-  .video { aspect-ratio: 16 / 9; border-radius: 22px; background: linear-gradient(135deg, #4A2380, #1A0830); position: relative; display: grid; place-items: center; }
-  .video b { width: 76px; height: 76px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
-  .video b::after { content: ""; border-left: 22px solid var(--deep); border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
-  .video span { position: absolute; left: 18px; bottom: 14px; color: var(--muted); font-size: 14px; }
-  .reel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
-  .reel li b { display: block; font-family: var(--display); font-size: 32px; color: var(--gold); font-weight: 400; }
-  .reel li span { color: var(--lilac); font-size: 15px; }
+  .reel .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
+  .shot { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
 
   /* Пакеты */
-  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-  .pack { background: var(--night-2); border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
-  .pack.main { background: var(--gold); color: var(--deep); }
-  .pack h3 { font-size: 26px; }
-  .pack .sum { font-size: 34px; font-weight: 700; }
-  .pack ul { margin: 6px 0 18px; padding-left: 18px; font-size: 15px; flex: 1; color: var(--lilac); }
-  .pack.main ul { color: #4A3A12; }
-  .pack .btn { text-align: center; }
-  .pack.main .btn { background: var(--deep); color: var(--gold); }
+  .packs { border-top: 2px solid var(--gold); }
+  .pack { display: grid; grid-template-columns: 240px 1fr auto; gap: 8px 32px; align-items: start; padding: 26px 0; border-bottom: 1px solid rgba(201,182,232,.2); }
+  .pack h3 { font-size: 28px; }
+  .pack .sum { font-size: 26px; font-weight: 700; white-space: nowrap; grid-column: 3; grid-row: 1; }
+  .pack ul { margin: 0; padding-left: 18px; color: var(--lilac); font-size: 15px; }
+  .pack .btn { grid-column: 3; grid-row: 2; justify-self: end; padding: 11px 20px; }
 
   /* Календарь свободных дат */
   .dates { background: var(--deep); }
@@ -132,8 +123,8 @@
   @media (max-width: 900px) {
     .hero, .reel .wrap, .dgrid, .contact .wrap { grid-template-columns: 1fr; }
     .stage { max-width: 360px; }
-    .formats { grid-template-columns: 1fr 1fr; }
-    .packs, .steps, .quotes { grid-template-columns: 1fr; }
+    .formats div, .pack, .steps, .quotes { grid-template-columns: 1fr; }
+    .pack .sum, .pack .btn { grid-column: auto; grid-row: auto; justify-self: start; }
     section { padding: 64px 0; }
   }
   @media (max-width: 480px) {
@@ -167,7 +158,7 @@
     <div>
       <h1>Праздник, который гости вспоминают годами</h1>
       <p>Ведущий без пошлых конкурсов и шаблонных сценариев. Знакомлюсь с вами заранее и строю вечер вокруг ваших историй.</p>
-      <div class="actions"><a class="btn" href="#dates">Проверить свободную дату</a><a class="btn line" href="#reel">Смотреть видео</a></div>
+      <div class="actions"><a class="btn" href="#dates">Проверить свободную дату</a><a class="btn line" href="#packs">Стоимость</a></div>
     </div>
     <div class="stage" aria-hidden="true">
       <span class="sparks"></span>
@@ -177,7 +168,21 @@
     </div>
   </div>
 
-  <section id="formats" style="padding-top: 24px">
+  <section id="dates" class="dates" style="padding-top: 48px">
+    <div class="wrap dgrid">
+      <div>
+        <h2>Свободные даты</h2>
+        <p class="lead">Выберите день — откроется заявка с этой датой. Летние субботы бронируют за 6–9 месяцев.</p>
+      </div>
+      <div class="cal">
+        <div class="cal-head"><button type="button" id="prev" aria-label="Предыдущий месяц">‹</button><b id="month"></b><button type="button" id="next" aria-label="Следующий месяц">›</button></div>
+        <div class="grid7" id="days"></div>
+        <div class="legend"><span><i></i>свободно</span><span><i class="b"></i>занято</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats">
     <div class="wrap">
       <h2>Какие праздники веду</h2>
       <p class="lead">Каждый вечер — под конкретных людей. Никаких «надуй шарик быстрее всех».</p>
@@ -192,12 +197,13 @@
 
   <section id="reel" class="reel">
     <div class="wrap">
-      <div class="video"><b aria-hidden="true"></b><span>Здесь ваше видео с мероприятий</span></div>
-      <ul>
-        <li><b>600+</b><span>праздников с 2013 года</span></li>
-        <li><b>4,9</b><span>средняя оценка на площадках отзывов</span></li>
-        <li><b>2 языка</b><span>веду на русском и английском</span></li>
-      </ul>
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на фото со своих мероприятий -->
+      <img class="shot" src="img/1513151233558-d860c5398176.jpg" width="900" height="600" alt="Конфетти над танцполом" loading="lazy">
+      <div>
+        <h2>Веду с 2013 года</h2>
+        <p class="lead">Больше 600 праздников: свадьбы, юбилеи, корпоративы на 300 человек. Веду на русском и английском. Видео с похожих вечеров пришлю в мессенджер, когда напишете дату.</p>
+        <a class="btn" href="#contact" data-kit-note="Пришлите видео с похожих мероприятий. Формат и дата: ">Попросить видео</a>
+      </div>
     </div>
   </section>
 
@@ -206,23 +212,9 @@
       <h2>Стоимость</h2>
       <p class="lead">Цена фиксируется в договоре при бронировании даты. Предоплата — 30%.</p>
       <div class="packs">
-        <div class="pack"><h3>Ведущий</h3><div class="sum">от 45 000 ₽</div><ul><li>До 5 часов работы</li><li>Встреча и сценарий под вас</li><li>Свой реквизит</li></ul><a class="btn line" href="#contact">Узнать дату</a></div>
-        <div class="pack main"><h3>Ведущий + DJ</h3><div class="sum">от 70 000 ₽</div><ul><li>Всё из пакета «Ведущий»</li><li>DJ и звуковое оборудование</li><li>Световое шоу</li><li>Плейлист по вашим пожеланиям</li></ul><a class="btn" href="#contact">Узнать дату</a></div>
-        <div class="pack"><h3>Под ключ</h3><div class="sum">от 120 000 ₽</div><ul><li>Ведущий, DJ, свет</li><li>Шоу-программа на выбор</li><li>Координатор в день праздника</li></ul><a class="btn line" href="#contact">Узнать дату</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="dates" class="dates">
-    <div class="wrap dgrid">
-      <div>
-        <h2>Свободные даты</h2>
-        <p class="lead">Выберите день — откроется заявка с этой датой. Летние субботы бронируют за 6–9 месяцев.</p>
-      </div>
-      <div class="cal">
-        <div class="cal-head"><button type="button" id="prev" aria-label="Предыдущий месяц">‹</button><b id="month"></b><button type="button" id="next" aria-label="Следующий месяц">›</button></div>
-        <div class="grid7" id="days"></div>
-        <div class="legend"><span><i></i>свободно</span><span><i class="b"></i>занято</span></div>
+        <div class="pack"><h3>Ведущий</h3><div class="sum">от 45 000 ₽</div><ul><li>До 5 часов работы</li><li>Встреча и сценарий под вас</li><li>Свой реквизит</li></ul><a class="btn line" href="#contact" data-kit-note="Пакет «Ведущий». Дата, город и формат: ">Узнать дату</a></div>
+        <div class="pack"><h3>Ведущий + DJ</h3><div class="sum">от 70 000 ₽</div><ul><li>Всё из пакета «Ведущий»</li><li>DJ и звуковое оборудование</li><li>Световое шоу</li><li>Плейлист по вашим пожеланиям</li></ul><a class="btn line" href="#contact" data-kit-note="Пакет «Ведущий + DJ». Дата, город и формат: ">Узнать дату</a></div>
+        <div class="pack"><h3>Под ключ</h3><div class="sum">от 120 000 ₽</div><ul><li>Ведущий, DJ, свет</li><li>Шоу-программа на выбор</li><li>Координатор в день праздника</li></ul><a class="btn line" href="#contact" data-kit-note="Пакет «Под ключ». Дата, город и формат: ">Узнать дату</a></div>
       </div>
     </div>
   </section>

@@ -56,9 +56,17 @@
   @keyframes write { to { width: 100%; } }
   @keyframes tick { to { opacity: 1; transform: none; } }
 
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .facts b { display: block; font-size: 44px; color: var(--pen); }
-  .facts span { color: var(--muted); }
+  /* Задача для проверки себя */
+  .quiz { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+  .quiz .task { font-family: var(--hand); font-size: clamp(30px, 3.4vw, 40px); color: var(--pen); margin: 8px 0 0; }
+  .quiz fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 12px; flex-wrap: wrap; }
+  .quiz legend { font-weight: 500; margin-bottom: 14px; }
+  .quiz button { font: 500 22px var(--body); width: 72px; height: 64px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; }
+  .quiz button:hover { background: var(--grid); }
+  .quiz button[aria-pressed="true"].ok { background: var(--pen); color: #fff; border-color: var(--pen); }
+  .quiz button[aria-pressed="true"].no { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+  .verdict { min-height: 3.2em; margin: 18px 0 0; }
+  .verdict .note { display: block; font-size: 30px; }
 
   .courses { display: grid; gap: 0; border-top: 2px solid var(--ink); }
   .course { display: grid; grid-template-columns: 1.2fr 2fr auto; gap: 24px; padding: 24px 0; border-bottom: 2px solid var(--ink); align-items: baseline; }
@@ -73,8 +81,9 @@
   .steps p { margin: 0; color: var(--muted); }
 
   .about { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start; }
-  .ph { aspect-ratio: 3 / 4; background: #fff; border: 2px solid var(--ink); padding: 12px 12px 48px; box-shadow: 6px 6px 0 var(--grid); transform: rotate(-2deg); }
-  .ph div { height: 100%; background: linear-gradient(160deg, var(--grid), #A9BCDD); display: grid; place-items: center; font-size: 14px; }
+  .ph { margin: 0; background: #fff; border: 2px solid var(--ink); padding: 12px 12px 10px; box-shadow: 6px 6px 0 var(--grid); transform: rotate(-2deg); }
+  .ph img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  .ph figcaption { font-family: var(--hand); font-size: 24px; color: var(--pen); padding-top: 6px; }
   .about .note { margin-top: 16px; }
 
   details { background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
@@ -94,7 +103,7 @@
     .links { display: none; }
     .wrap { padding-left: 40px; }
     .hero, .about { grid-template-columns: 1fr; }
-    .facts { grid-template-columns: 1fr; gap: 16px; }
+    .quiz { grid-template-columns: 1fr; gap: 20px; }
     .course { grid-template-columns: 1fr; gap: 6px; }
     .ph { max-width: 260px; }
     section { padding: 60px 0; }
@@ -121,7 +130,7 @@
 <body>
 <header class="wrap">
   <nav>
-    <a class="logo" href="#">Игорь Белов · математика</a>
+    <a class="logo" href="#">Игорь Белов, математика</a>
     <div class="links"><a href="#courses">Занятия</a><a href="#how">Как учимся</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
     <a class="btn" href="#contact">Пробный урок</a>
   </nav>
@@ -142,11 +151,22 @@
     </div>
   </div>
 
-  <section>
-    <div class="wrap facts">
-      <div><b>12 лет</b><span>преподаю математику в школе и онлайн</span></div>
-      <div><b>82 балла</b><span>средний результат учеников на ЕГЭ в прошлом году</span></div>
-      <div><b>1 на 1</b><span>только индивидуальные занятия</span></div>
+  <section id="try">
+    <div class="wrap quiz">
+      <div>
+        <h2>Проверьте себя за 30 секунд</h2>
+        <p class="task">3(x − 2) = x + 4</p>
+      </div>
+      <div>
+        <fieldset>
+          <legend>Чему равен x?</legend>
+          <button type="button" data-a="1" aria-pressed="false">1</button>
+          <button type="button" data-a="3" aria-pressed="false">3</button>
+          <button type="button" data-a="5" aria-pressed="false">5</button>
+          <button type="button" data-a="10" aria-pressed="false">10</button>
+        </fieldset>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
@@ -176,10 +196,12 @@
 
   <section id="about">
     <div class="wrap about">
-      <div class="ph"><div role="img" aria-label="Фото преподавателя">Ваше фото</div></div>
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на своё фото -->
+      <figure class="ph"><img src="img/1518133910546-b6c2fb7d79e3.jpg" width="600" height="800" alt="Карандаш на листе с решением" loading="lazy"><figcaption>разбираем на уроке</figcaption></figure>
       <div>
         <h2>Обо мне</h2>
-        <p>Меня зовут Игорь, я учитель математики высшей категории и эксперт ЕГЭ. Знаю, за что снимают баллы, и учу этого избегать.</p>
+        <p>Меня зовут Игорь, я 12 лет преподаю математику, учитель высшей категории и эксперт ЕГЭ. Знаю, за что снимают баллы, и учу этого избегать. Занимаюсь только один на один.</p>
+        <p>В прошлом году средний результат моих учеников на ЕГЭ — 82 балла.</p>
         <p>Со мной занимаются ребята, которые «никогда не понимали математику», и те, кто идёт на 90+.</p>
         <p class="note">Спокойно, без давления, с юмором</p>
       </div>
@@ -220,6 +242,22 @@
     formHint: "Класс и цель: экзамен или оценки",
     privacy: "privacy.html"
   };
+</script>
+<script>
+  // Задача «Проверьте себя»: правильный ответ 5
+  (function () {
+    var out = document.getElementById("verdict");
+    document.querySelectorAll("#try button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var ok = b.dataset.a === "5";
+        b.setAttribute("aria-pressed", "true");
+        b.classList.add(ok ? "ok" : "no");
+        out.innerHTML = ok
+          ? '<span class="note">Верно!</span>Это задание из первой части ОГЭ. На пробном уроке посмотрим, как дела со второй.'
+          : '<span class="note">Не совсем</span>Частая ошибка — потерять минус, когда раскрываешь скобки. Такие места и разбираем на занятиях.';
+      });
+    });
+  })();
 </script>
 <script src="kit.js" defer></script>
 <script src="demo.js" defer></script>

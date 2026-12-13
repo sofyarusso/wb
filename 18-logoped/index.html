@@ -59,11 +59,9 @@
   .bubble p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
 
   /* С чем работаю */
-  .issues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .issues div { background: var(--sky-soft); border-radius: 26px; padding: 26px; }
-  .issues div:nth-child(3n+2) { background: #EAF6EA; }
-  .issues div:nth-child(3n) { background: #FFF6DC; }
-  .issues h3 { font-size: 26px; margin-bottom: 6px; }
+  .issues { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .issues div { padding: 16px 0; border-top: 2px solid var(--sky-soft); }
+  .issues h3 { font-size: 22px; margin-bottom: 2px; }
   .issues p { margin: 0; color: var(--muted); font-size: 15px; }
 
   /* Проверка речи по возрасту */
@@ -88,22 +86,21 @@
   .verdict .btn { background: var(--white); color: var(--ink); box-shadow: 0 5px 0 rgba(0,0,0,.2); }
   .disclaimer { font-size: 13px; color: var(--muted); margin-top: 16px; }
 
-  .plan { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
-  .plan li { counter-increment: s; text-align: center; }
-  .plan li::before { content: counter(s); display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--sun); font-family: var(--display); font-size: 30px; }
-  .plan h3 { font-size: 24px; margin-bottom: 4px; }
-  .plan p { margin: 0; color: var(--muted); font-size: 15px; }
+  .plan { list-style: none; padding: 0; margin: 0; counter-reset: s; max-width: 820px; }
+  .plan li { counter-increment: s; display: grid; grid-template-columns: 52px 200px 1fr; gap: 16px; align-items: baseline; padding: 18px 0; border-top: 2px solid var(--sky-soft); }
+  .plan li::before { content: counter(s); font-family: var(--display); font-size: 30px; color: var(--berry); }
+  .plan h3 { font-size: 24px; }
+  .plan p { margin: 0; color: var(--muted); }
 
-  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .price { border: 3px solid var(--sky-soft); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 8px; }
-  .price.main { border-color: var(--grass); }
-  .price h3 { font-size: 28px; }
-  .price b { font-size: 32px; font-weight: 800; }
-  .price p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
-  .price .btn { text-align: center; margin-top: 12px; }
+  .prices { max-width: 860px; border-top: 3px solid var(--ink); }
+  .price { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 22px 0; border-bottom: 2px solid var(--sky-soft); align-items: center; }
+  .price h3 { font-size: 26px; }
+  .price b { font-size: 26px; font-weight: 800; white-space: nowrap; }
+  .price p { margin: 0; color: var(--muted); font-size: 15px; }
+  .price .btn { grid-column: 2; grid-row: 2; padding: 10px 18px; font-size: 15px; justify-self: end; }
 
   .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
-  .photo { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #BFE5F5, var(--sky) 70%); display: grid; place-items: center; color: var(--white); font-weight: 800; border: 10px solid var(--sun); }
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 10px solid var(--sun); }
   .about ul { padding-left: 20px; color: var(--muted); }
   .about li { margin-bottom: 6px; }
 
@@ -130,8 +127,10 @@
 
   @media (max-width: 900px) {
     .hero, .cgrid, .about, .contact .wrap { grid-template-columns: 1fr; }
-    .issues, .plan, .prices, .quotes { grid-template-columns: 1fr; }
-    .photo { max-width: 260px; }
+    .issues, .quotes { grid-template-columns: 1fr; }
+    .plan li { grid-template-columns: 40px 1fr; }
+    .plan li p { grid-column: 2; }
+    .photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 10px solid var(--sun); }
     .check { margin: 0 8px; border-radius: 28px; }
     section { padding: 64px 0; }
   }
@@ -173,21 +172,6 @@
 </div>
 
 <main>
-  <section id="issues">
-    <div class="wrap">
-      <h2>С чем приходят родители</h2>
-      <p class="lead">Если узнали своего ребёнка хотя бы в одном пункте — приходите на диагностику. Чем раньше начать, тем быстрее результат.</p>
-      <div class="issues">
-        <div><h3>Не выговаривает звуки</h3><p>Р, Л, шипящие или свистящие звучат неправильно или пропускаются.</p></div>
-        <div><h3>Мало говорит</h3><p>В 2,5–3 года в словаре меньше 50 слов, нет простых фраз.</p></div>
-        <div><h3>Путает слоги</h3><p>Переставляет слоги, «съедает» окончания, говорит невнятно.</p></div>
-        <div><h3>Скоро в школу</h3><p>Нужно подготовиться к чтению и письму, развить фонематический слух.</p></div>
-        <div><h3>Заикание</h3><p>Запинки, повторы первого слога, напряжение при разговоре.</p></div>
-        <div><h3>Ошибки в письме</h3><p>Школьник пропускает или путает буквы — это дисграфия, её можно исправить.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section id="check" class="check">
     <div class="wrap">
       <h2>Проверьте речь ребёнка за минуту</h2>
@@ -210,6 +194,44 @@
     </div>
   </section>
 
+  <section id="issues" style="padding-bottom: 0">
+    <div class="wrap">
+      <h2>С чем приходят родители</h2>
+      <p class="lead">Если узнали своего ребёнка хотя бы в одном пункте — приходите на диагностику. Чем раньше начать, тем быстрее результат.</p>
+      <div class="issues">
+        <div><h3>Не выговаривает звуки</h3><p>Р, Л, шипящие или свистящие звучат неправильно или пропускаются.</p></div>
+        <div><h3>Мало говорит</h3><p>В 2,5–3 года в словаре меньше 50 слов, нет простых фраз.</p></div>
+        <div><h3>Путает слоги</h3><p>Переставляет слоги, «съедает» окончания, говорит невнятно.</p></div>
+        <div><h3>Скоро в школу</h3><p>Нужно подготовиться к чтению и письму, развить фонематический слух.</p></div>
+        <div><h3>Заикание</h3><p>Запинки, повторы первого слога, напряжение при разговоре.</p></div>
+        <div><h3>Ошибки в письме</h3><p>Школьник пропускает или путает буквы — это дисграфия, её можно исправить.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <!-- Фото: Unsplash, бесплатная лицензия. Замените на своё фото -->
+        <img class="photo" src="img/1535572290543-960a8046f5af.jpg" width="600" height="600" alt="Деревянные кубики с буквами" loading="lazy">
+        <div>
+          <h2>Наталья Кузнецова</h2>
+          <p class="lead">Логопед-дефектолог, 14 лет работы с детьми. Раньше — логопед в детском саду, теперь веду частную практику.</p>
+          <ul>
+            <li>Высшее дефектологическое образование</li>
+            <li>Курсы по логопедическому массажу и нейропсихологии</li>
+            <li>Более 600 детей, которые теперь говорят чисто</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quotes">
+        <blockquote>Сын не выговаривал Р и Ш. За 3 месяца поставили оба звука, а ещё он полюбил занятия и ждёт их.<footer>Мама Тимура, 5 лет</footer></blockquote>
+        <blockquote>Занимаемся онлайн из другого города. Удобно, и дочка не отвлекается — у Натальи всё в игре.<footer>Мама Евы, 6 лет</footer></blockquote>
+        <blockquote>Наталья объяснила, что делать дома, и не пугала. Через полгода в саду заметили разницу.<footer>Папа Лёвы, 4 года</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
   <section id="lessons">
     <div class="wrap">
       <h2>Как проходят занятия</h2>
@@ -228,31 +250,9 @@
       <h2>Цены</h2>
       <p class="lead">Онлайн-занятия так же эффективны для детей старше 5 лет. Малышам лучше очно.</p>
       <div class="prices">
-        <div class="price"><h3>Диагностика</h3><b>2 000 ₽</b><p>40 минут, письменное заключение и план занятий.</p><a class="btn white" href="#contact">Записаться</a></div>
-        <div class="price main"><h3>Разовое занятие</h3><b>1 800 ₽</b><p>Очно или онлайн, 30–45 минут, домашнее задание.</p><a class="btn" href="#contact">Записаться</a></div>
-        <div class="price"><h3>Абонемент на 8</h3><b>12 800 ₽</b><p>1 600 ₽ за занятие. Действует 6 недель, пропуск по болезни переносится.</p><a class="btn white" href="#contact">Купить</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" style="padding-top: 0">
-    <div class="wrap">
-      <div class="about">
-        <div class="photo">Ваше фото</div>
-        <div>
-          <h2>Наталья Кузнецова</h2>
-          <p class="lead">Логопед-дефектолог, 14 лет работы с детьми. Раньше — логопед в детском саду, теперь веду частную практику.</p>
-          <ul>
-            <li>Высшее дефектологическое образование</li>
-            <li>Курсы по логопедическому массажу и нейропсихологии</li>
-            <li>Более 600 детей, которые теперь говорят чисто</li>
-          </ul>
-        </div>
-      </div>
-      <div class="quotes">
-        <blockquote>Сын не выговаривал Р и Ш. За 3 месяца поставили оба звука, а ещё он полюбил занятия и ждёт их.<footer>Мама Тимура, 5 лет</footer></blockquote>
-        <blockquote>Занимаемся онлайн из другого города. Удобно, и дочка не отвлекается — у Натальи всё в игре.<footer>Мама Евы, 6 лет</footer></blockquote>
-        <blockquote>Наталья объяснила, что делать дома, и не пугала. Через полгода в саду заметили разницу.<footer>Папа Лёвы, 4 года</footer></blockquote>
+        <div class="price"><h3>Диагностика</h3><b>2 000 ₽</b><p>40 минут, письменное заключение и план занятий.</p><a class="btn white" href="#contact" data-kit-note="Хочу на диагностику. Возраст ребёнка: ">Записаться</a></div>
+        <div class="price"><h3>Разовое занятие</h3><b>1 800 ₽</b><p>Очно или онлайн, 30–45 минут, домашнее задание.</p><a class="btn white" href="#contact" data-kit-note="Хочу на занятие. Возраст ребёнка: ">Записаться</a></div>
+        <div class="price"><h3>Абонемент на 8</h3><b>12 800 ₽</b><p>1 600 ₽ за занятие. Действует 6 недель, пропуск по болезни переносится.</p><a class="btn white" href="#contact" data-kit-note="Хочу абонемент на 8 занятий. Возраст ребёнка: ">Купить</a></div>
       </div>
     </div>
   </section>
@@ -297,6 +297,7 @@
   function judge() {
     const bad = [...slist.querySelectorAll("input:checked")].map(i => i.value);
     verdict.classList.toggle("warn", bad.length > 0);
+    verdict.querySelector(".btn").setAttribute("data-kit-note", "Возраст " + document.querySelector('.ages [aria-pressed="true"]').textContent + (bad.length ? ", трудности со звуками: " + bad.join(", ") : ", по тесту всё по возрасту") + ". ");
     verdict.querySelector("h3").textContent = bad.length ? "Стоит показаться логопеду" : "Похоже, всё по возрасту";
     verdict.querySelector("p").textContent = bad.length
       ? "К этому возрасту " + (bad.length === 1 ? "звук " + bad[0] + " обычно уже звучит" : "звуки " + bad.join(", ") + " обычно уже звучат") + " чисто. Сами такие трудности редко проходят — лучше проверить."

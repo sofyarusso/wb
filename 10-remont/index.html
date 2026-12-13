@@ -49,9 +49,11 @@
   @keyframes show { to { opacity: 1; } }
 
   .ba { position: relative; aspect-ratio: 4 / 3; border: 2px solid var(--black); overflow: hidden; --pos: 50%; user-select: none; }
-  .ba .before, .ba .after { position: absolute; inset: 0; display: grid; place-items: end start; padding: 16px; font-weight: 800; }
-  .ba .before { background: repeating-linear-gradient(45deg, #9E9A90 0 18px, #8F8B81 18px 36px); color: var(--white); }
-  .ba .after { background: linear-gradient(160deg, #F4EFE6, #CBBBA2 70%, #A38D6D); clip-path: inset(0 0 0 var(--pos)); place-items: end end; }
+  .ba .before, .ba .after { position: absolute; inset: 0; }
+  .ba img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ba .after { clip-path: inset(0 0 0 var(--pos)); }
+  .ba span { position: absolute; bottom: 12px; padding: 4px 10px; background: var(--black); color: var(--white); font-weight: 800; font-size: 14px; }
+  .ba .before span { left: 12px; } .ba .after span { right: 12px; }
   .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: var(--orange); pointer-events: none; }
   .ba .handle::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: var(--orange); border: 2px solid var(--black); display: grid; place-items: center; font-weight: 800; }
   .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
@@ -80,10 +82,6 @@
   .works h3 { font-size: 19px; margin: 6px 0; }
   .works p { margin: 0; color: var(--muted); font-size: 15px; }
 
-  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .why div { background: var(--light); border-left: 6px solid var(--orange); padding: 24px; }
-  .why h3 { font-size: 22px; margin-bottom: 6px; }
-  .why p { margin: 0; color: var(--muted); }
 
   details { background: var(--white); border: 2px solid var(--black); padding: 18px 22px; margin-bottom: 10px; }
   summary { cursor: pointer; list-style: none; font-weight: 800; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
@@ -108,7 +106,7 @@
     .works { grid-template-columns: 1fr; }
     .works li { border-right: 0; border-bottom: 2px solid var(--black); }
     .works li:last-child { border-bottom: 0; }
-    .why { grid-template-columns: 1fr; }
+
     section { padding: 64px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -148,12 +146,13 @@
     <div>
       <div class="tape" aria-hidden="true"></div>
       <div class="ba" id="ba">
-        <div class="before">До</div>
-        <div class="after">После</div>
+        <!-- Фото: Unsplash, бесплатная лицензия. Замените на фото своего объекта до и после -->
+        <div class="before"><img src="img/1618832515490-e181c4794a45.jpg" width="900" height="675" alt="Кухня во время ремонта"><span>До</span></div>
+        <div class="after"><img src="img/1484154218962-a197022b5858.jpg" width="900" height="675" alt="Кухня после ремонта"><span>После</span></div>
         <div class="handle" aria-hidden="true"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Сравнить фото до и после ремонта">
       </div>
-      <p class="ba-note">Двигайте ползунок, чтобы сравнить. Замените на свои фото объекта.</p>
+      <p class="ba-note">Двигайте ползунок, чтобы сравнить.</p>
     </div>
   </div>
   <div class="stripe" aria-hidden="true"></div>
@@ -176,7 +175,7 @@
         </div>
         <div class="total">
           <div><small>Примерная стоимость работ</small><output id="sum" for="area" aria-live="polite">600 000 ₽</output><small>Без учёта черновых и чистовых материалов. Точную смету составим после бесплатного замера.</small></div>
-          <a class="btn" href="#contact">Записаться на замер</a>
+          <a class="btn" href="#contact" id="calcBtn">Записаться на замер</a>
         </div>
       </form>
     </div>
@@ -189,22 +188,12 @@
         <li><h3>Замер</h3><p>Бесплатно, в удобное время</p></li>
         <li><h3>Смета</h3><p>Подробная, по каждой позиции</p></li>
         <li><h3>Договор</h3><p>Цена и сроки фиксируются</p></li>
-        <li><h3>Ремонт</h3><p>Фотоотчёт каждый день</p></li>
+        <li><h3>Ремонт</h3><p>Своя бригада, фотоотчёт и вывоз мусора каждый день. Платите за готовый этап, а не вперёд</p></li>
         <li><h3>Сдача</h3><p>Приёмка по чек-листу</p></li>
       </ol>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Почему нам доверяют</h2>
-      <div class="why">
-        <div><h3>Своя бригада</h3><p>Не нанимаем случайных субподрядчиков.</p></div>
-        <div><h3>Оплата этапами</h3><p>Платите за выполненную работу, а не вперёд.</p></div>
-        <div><h3>Чистота</h3><p>Вывозим мусор и убираем объект в конце каждого дня.</p></div>
-      </div>
-    </div>
-  </section>
 
   <section id="faq">
     <div class="wrap">
@@ -244,6 +233,8 @@
     const price = +document.querySelector('input[name="type"]:checked').value;
     areaVal.textContent = area.value;
     sum.textContent = fmt(area.value * price);
+    const type = document.querySelector('input[name="type"]:checked').parentNode.textContent.split("—")[0].trim().toLowerCase();
+    document.getElementById("calcBtn").setAttribute("data-kit-note", "Квартира " + area.value + " м², " + type + " ремонт, по калькулятору " + fmt(area.value * price) + ". Адрес: ");
   }
   document.getElementById("calcForm").addEventListener("input", update);
   update();

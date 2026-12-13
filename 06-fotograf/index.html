@@ -43,7 +43,7 @@
   .hero h1 { font-size: clamp(44px, 5.4vw, 80px); }
   .hero p { color: var(--grey); max-width: 26em; margin: 28px 0 36px; }
   .frame { position: relative; aspect-ratio: 4 / 5; background: linear-gradient(165deg, #D9D2C7 0%, #A79E91 55%, #6E665B 100%); overflow: hidden; }
-  .frame span { position: absolute; left: 20px; bottom: 16px; color: var(--white); font-size: 14px; }
+  .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .shutter { position: absolute; inset: 0; background: var(--black); -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0, transparent var(--r), #000 calc(var(--r) + 1px)); mask: radial-gradient(circle at 50% 50%, transparent 0, transparent var(--r), #000 calc(var(--r) + 1px)); animation: open 1.4s .3s cubic-bezier(.7,0,.2,1) forwards; --r: 0%; }
   @property --r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
   @keyframes open { to { --r: 150%; } } /* 150%: затвор открывается полностью и в углах кадра */
@@ -53,8 +53,10 @@
   .meta { display: flex; gap: 22px; color: var(--grey); font-size: 14px; margin-top: 14px; }
 
   .strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 0 28px; }
-  .strip div { flex: 0 0 clamp(220px, 28vw, 340px); aspect-ratio: 2 / 3; scroll-snap-align: start; background: linear-gradient(170deg, var(--a), var(--b)); display: grid; place-items: end start; padding: 14px; font-size: 13px; color: var(--white); filter: grayscale(1); transition: filter .4s; }
-  .strip div:hover, .strip div:focus { filter: none; }
+  .strip figure { flex: 0 0 clamp(220px, 28vw, 340px); margin: 0; scroll-snap-align: start; }
+  .strip img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; filter: grayscale(1); transition: filter .4s; }
+  .strip figure:hover img, .strip figure:focus img { filter: none; }
+  .strip figcaption { font-size: 14px; color: var(--grey); margin-top: 8px; }
   .hint { color: var(--grey); font-size: 14px; }
 
   .packs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--black); }
@@ -70,7 +72,7 @@
   .quote cite { display: block; margin-top: 24px; font-family: var(--body); font-style: normal; font-size: 15px; color: var(--grey); }
 
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .about .ph { aspect-ratio: 1; background: linear-gradient(140deg, #CFC7BC, #8C8579); display: grid; place-items: end start; padding: 16px; color: var(--white); font-size: 14px; }
+  .about img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   .about p { color: var(--grey); }
 
   details { border-bottom: 1px solid var(--line); padding: 22px 0; }
@@ -118,7 +120,7 @@
 <header class="wrap">
   <nav>
     <a class="logo" href="#">Мария Ветрова</a>
-    <div class="links"><a href="#works">Работы</a><a href="#prices">Пакеты</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
+    <div class="links"><a href="#works">Работы</a><a href="#about">Обо мне</a><a href="#prices">Пакеты</a><a href="#contact">Контакты</a></div>
     <a class="btn" href="#contact">Узнать дату</a>
   </nav>
 </header>
@@ -132,7 +134,8 @@
     </div>
     <div>
       <div class="frame" role="img" aria-label="Главная фотография">
-        <span>Замените на свой лучший кадр</span>
+        <!-- Фото: Unsplash, бесплатная лицензия. Замените на свой лучший кадр -->
+        <img src="img/1532712938310-34cb3982ef74.jpg" width="1100" height="880" alt="Жених и невеста идут по холму">
         <div class="shutter" aria-hidden="true"></div>
         <div class="blades" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div>
       </div>
@@ -144,23 +147,25 @@
     <div class="wrap">
       <h2>Свадьбы этого сезона</h2>
       <div class="strip" tabindex="0" aria-label="Галерея, листается вбок">
-        <div tabindex="0" style="--a:#D9D2C7;--b:#6E665B">Анна и Дмитрий</div>
-        <div tabindex="0" style="--a:#E8D5CF;--b:#9C7F76">Катя и Олег</div>
-        <div tabindex="0" style="--a:#C9D3D6;--b:#55656B">Лиза и Артём</div>
-        <div tabindex="0" style="--a:#E3DCCB;--b:#8A7B5A">Вера и Илья</div>
-        <div tabindex="0" style="--a:#D6C8C0;--b:#6B5850">Соня и Макс</div>
+        <!-- Фото: Unsplash, бесплатная лицензия. Замените на свои кадры -->
+        <figure tabindex="0"><img src="img/1606216794079-73f85bbd57d5.jpg" width="600" height="900" alt="Невеста в белом платье" loading="lazy"><figcaption>Анна и Дмитрий, август</figcaption></figure>
+        <figure tabindex="0"><img src="img/1519741497674-611481863552.jpg" width="600" height="900" alt="Жених и невеста с букетом" loading="lazy"><figcaption>Катя и Олег, июнь</figcaption></figure>
+        <figure tabindex="0"><img src="img/1606216794074-735e91aa2c92.jpg" width="600" height="900" alt="Пара идёт через поле" loading="lazy"><figcaption>Лиза и Артём, сентябрь</figcaption></figure>
+        <figure tabindex="0"><img src="img/1769540209843-c1e6a462b9d3.jpg" width="600" height="900" alt="Пара в лесу" loading="lazy"><figcaption>Вера и Илья, июль</figcaption></figure>
+        <figure tabindex="0"><img src="img/1591604466107-ec97de577aff.jpg" width="600" height="900" alt="Жених и невеста" loading="lazy"><figcaption>Соня и Макс, май</figcaption></figure>
       </div>
       <p class="hint">Листайте вбок. Наведите на кадр, чтобы увидеть его в цвете.</p>
     </div>
   </section>
 
-  <section id="prices">
-    <div class="wrap">
-      <h2>Пакеты</h2>
-      <div class="packs">
-        <div class="pack"><h3>Роспись</h3><div class="sum">25 000 ₽</div><ul><li>2 часа съёмки</li><li>150+ фотографий</li><li>Онлайн-галерея</li></ul></div>
-        <div class="pack"><h3>Полный день</h3><div class="sum">70 000 ₽</div><ul><li>До 10 часов: сборы, прогулка, банкет</li><li>600+ фотографий</li><li>20 кадров в ретуши</li></ul></div>
-        <div class="pack"><h3>Love story</h3><div class="sum">15 000 ₽</div><ul><li>1,5 часа на локации</li><li>80+ фотографий</li><li>Помогу с идеей и образами</li></ul></div>
+  <section id="about">
+    <div class="wrap about">
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на свой портрет или кадр -->
+      <img src="img/1520854221256-17451cc331bf.jpg" width="800" height="800" alt="Руки жениха и невесты" loading="lazy">
+      <div>
+        <h2>Обо мне</h2>
+        <p>Я снимаю свадьбы 9 лет и за сезон беру не больше 25 пар — чтобы на каждую хватало внимания.</p>
+        <p>На съёмке я почти незаметна: не командую и не прошу «улыбнуться в камеру». Вы проживаете день, а я его сохраняю.</p>
       </div>
     </div>
   </section>
@@ -171,13 +176,13 @@
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap about">
-      <div class="ph" role="img" aria-label="Фото фотографа">Ваш портрет</div>
-      <div>
-        <h2>Обо мне</h2>
-        <p>Я снимаю свадьбы 9 лет и за сезон беру не больше 25 пар — чтобы на каждую хватало внимания.</p>
-        <p>На съёмке я почти незаметна: не командую и не прошу «улыбнуться в камеру». Вы проживаете день, а я его сохраняю.</p>
+  <section id="prices">
+    <div class="wrap">
+      <h2>Пакеты</h2>
+      <div class="packs">
+        <div class="pack"><h3>Роспись</h3><div class="sum">25 000 ₽</div><ul><li>2 часа съёмки</li><li>150+ фотографий</li><li>Онлайн-галерея</li></ul></div>
+        <div class="pack"><h3>Полный день</h3><div class="sum">70 000 ₽</div><ul><li>До 10 часов: сборы, прогулка, банкет</li><li>600+ фотографий</li><li>20 кадров в ретуши</li></ul></div>
+        <div class="pack"><h3>Love story</h3><div class="sum">15 000 ₽</div><ul><li>1,5 часа на локации</li><li>80+ фотографий</li><li>Помогу с идеей и образами</li></ul></div>
       </div>
     </div>
   </section>

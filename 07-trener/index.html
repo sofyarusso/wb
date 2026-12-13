@@ -58,16 +58,24 @@
   .program b { font-family: var(--display); font-size: 30px; color: var(--sun); white-space: nowrap; }
 
   .results { background: var(--white); color: var(--black); }
-  .results .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card { background: var(--blue); color: var(--white); padding: 24px; }
-  .card .ph { aspect-ratio: 1; background: linear-gradient(160deg, var(--deep), #4D66FF); display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 18px; font-size: 13px; }
-  .card .ph span { display: grid; place-items: end start; padding: 10px; }
-  .card .ph span + span { background: rgba(255,201,60,.25); }
-  .card h3 { font-size: 32px; }
-  .card p { margin: 6px 0 0; color: var(--muted); }
+  .results .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .results img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .wins { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--black); }
+  .wins li { padding: 22px 0; border-bottom: 2px solid var(--black); }
+  .wins b { display: block; font-family: var(--display); font-size: clamp(40px, 5vw, 64px); line-height: 1; text-transform: uppercase; color: var(--blue); }
+  .wins span { color: #333; }
+
+  /* Неделя под цель */
+  .goal { display: flex; gap: 0; flex-wrap: wrap; margin-bottom: 28px; }
+  .goal button { font: 700 20px var(--display); text-transform: uppercase; padding: 14px 22px; background: transparent; color: var(--white); border: 2px solid var(--white); margin: 0 -2px -2px 0; cursor: pointer; }
+  .goal button[aria-pressed="true"] { background: var(--sun); color: var(--black); border-color: var(--sun); position: relative; }
+  .week { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.3); margin: 0; }
+  .week div { background: var(--blue); padding: 22px; }
+  .week dt { font-family: var(--display); font-size: 28px; text-transform: uppercase; color: var(--sun); }
+  .week dd { margin: 8px 0 0; color: var(--white); }
 
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .about .ph { aspect-ratio: 4 / 5; background: linear-gradient(170deg, #4D66FF, var(--deep)); display: grid; place-items: end start; padding: 16px; font-size: 14px; }
+  .about img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
   .about p { color: var(--muted); }
   .about ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; }
   .about li { font-family: var(--display); font-size: 22px; text-transform: uppercase; }
@@ -92,7 +100,7 @@
   @media (max-width: 860px) {
     .links { display: none; }
     .program { grid-template-columns: 1fr; gap: 8px; }
-    .results .grid, .about { grid-template-columns: 1fr; }
+    .results .grid, .about, .week { grid-template-columns: 1fr; }
     .pulse { height: 90px; }
     section { padding: 68px 0; }
   }
@@ -119,7 +127,7 @@
 <header class="wrap">
   <nav>
     <a class="logo" href="#">Денис Ким</a>
-    <div class="links"><a href="#programs">Программы</a><a href="#results">Результаты</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
+    <div class="links"><a href="#programs">Программы</a><a href="#week">Неделя</a><a href="#results">Результаты</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
     <a class="btn" href="#contact">Записаться</a>
   </nav>
 </header>
@@ -151,20 +159,37 @@
     </div>
   </section>
 
-  <section id="results" class="results">
+  <section id="week">
     <div class="wrap">
-      <h2>Результаты</h2>
-      <div class="grid">
-        <div class="card"><div class="ph" role="img" aria-label="Фото до и после"><span>До</span><span>После</span></div><h3>−12 кг</h3><p>Ольга, 4 месяца</p></div>
-        <div class="card"><div class="ph" role="img" aria-label="Фото до и после"><span>До</span><span>После</span></div><h3>Жим 100 кг</h3><p>Сергей, 6 месяцев</p></div>
-        <div class="card"><div class="ph" role="img" aria-label="Фото до и после"><span>До</span><span>После</span></div><h3>Без боли в спине</h3><p>Ирина, 3 месяца</p></div>
+      <h2>Ваша неделя</h2>
+      <div class="goal" role="group" aria-label="Цель">
+        <button type="button" data-g="fat" aria-pressed="true">Похудеть</button>
+        <button type="button" data-g="power" aria-pressed="false">Стать сильнее</button>
+        <button type="button" data-g="back" aria-pressed="false">Спина без боли</button>
+      </div>
+      <dl class="week" id="week-plan" aria-live="polite"></dl>
+    </div>
+  </section>
+
+  <section id="results" class="results">
+    <div class="wrap grid">
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на фото из своего зала -->
+      <img src="img/1689877020200-403d8542d95d.jpg" width="800" height="1000" alt="Зал с тренажёрами и свободными весами" loading="lazy">
+      <div>
+        <h2>Результаты</h2>
+        <ul class="wins">
+          <li><b>−12 кг</b><span>Ольга, 4 месяца: три тренировки в неделю и питание без запретов</span></li>
+          <li><b>Жим 100 кг</b><span>Сергей, 6 месяцев: начинал с 60 кг</span></li>
+          <li><b>Без боли</b><span>Ирина, 3 месяца: спина перестала болеть после работы за компьютером</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap about">
-      <div class="ph" role="img" aria-label="Фото тренера">Ваше фото</div>
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на своё фото -->
+      <img src="img/1517836357463-d25dfeac3438.jpg" width="800" height="1000" alt="Подход к штанге" loading="lazy">
       <div>
         <h2>Обо мне</h2>
         <p>Я тренирую 10 лет. Начинал с реабилитации после собственной травмы спины, поэтому техника и безопасность для меня на первом месте.</p>
@@ -204,6 +229,23 @@
     formHint: "Ваша цель и удобные дни",
     privacy: "privacy.html"
   };
+</script>
+<script>
+  // «Ваша неделя»: пример плана под выбранную цель. Поменяйте упражнения на свои
+  (function () {
+    var plans = {
+      fat: [["Пн", "Круговая тренировка на всё тело, 45 минут"], ["Ср", "Интервалы на дорожке и пресс"], ["Пт", "Ноги и ягодицы, лёгкие веса и много повторов"]],
+      power: [["Пн", "Присед и жим лёжа, 5 подходов по 5"], ["Ср", "Становая тяга и подтягивания"], ["Пт", "Жим стоя, выпады, работа на слабые места"]],
+      back: [["Пн", "Мобильность грудного отдела и ягодицы"], ["Ср", "Мышцы кора: планка, «птица-собака», мост"], ["Пт", "Тяги в наклоне и растяжка задней поверхности"]]
+    };
+    var box = document.getElementById("week-plan"), btns = document.querySelectorAll(".goal button");
+    var show = function (g) {
+      box.innerHTML = plans[g].map(function (d) { return "<div><dt>" + d[0] + "</dt><dd>" + d[1] + "</dd></div>"; }).join("");
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.g === g); });
+    };
+    btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.g); }); });
+    show("fat");
+  })();
 </script>
 <script src="kit.js" defer></script>
 <script src="demo.js" defer></script>

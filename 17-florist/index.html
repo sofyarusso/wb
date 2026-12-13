@@ -34,7 +34,7 @@
   .links { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
   .links a { text-decoration: none; color: var(--muted); }
   .links a:hover { color: var(--leaf); }
-  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--leaf); color: var(--cream); text-decoration: none; font-weight: 500; transition: background .2s; border: 0; cursor: pointer; font-family: inherit; font-size: inherit; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 8px; background: var(--leaf); color: var(--cream); text-decoration: none; font-weight: 500; transition: background .2s; border: 0; cursor: pointer; font-family: inherit; font-size: inherit; }
   .btn:hover { background: var(--leaf-2); }
   .btn.soft { background: var(--blush); color: var(--leaf); }
   .btn.soft:hover { background: #F8D7E3; }
@@ -52,18 +52,11 @@
   .bloom .leafs path:last-child { transform-origin: 100% 50%; }
   @keyframes open { to { transform: scale(1) rotate(var(--a)); } }
   @keyframes grow { to { transform: scaleX(1); } }
-  .perks { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-  .perks span { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; color: var(--muted); background: #fff; }
 
   /* Каталог с выбором размера */
   .catalog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .card .ph { aspect-ratio: 4 / 5; border-radius: 200px 200px 16px 16px; display: grid; place-items: end center; padding: 18px; color: rgba(255,255,255,.85); font-size: 14px; }
-  .card:nth-child(1) .ph { background: radial-gradient(circle at 50% 35%, #FBD3E1, #E58BAE 70%); }
-  .card:nth-child(2) .ph { background: radial-gradient(circle at 50% 35%, #FFF1D8, #E9B872 70%); }
-  .card:nth-child(3) .ph { background: radial-gradient(circle at 50% 35%, #E9F1E6, #8FB59C 70%); }
-  .card:nth-child(4) .ph { background: radial-gradient(circle at 50% 35%, #F2E6FF, #B79AD9 70%); }
-  .card:nth-child(5) .ph { background: radial-gradient(circle at 50% 35%, #FFE3DA, #E99A82 70%); }
-  .card:nth-child(6) .ph { background: radial-gradient(circle at 50% 35%, #FFFFFF, #D9CFC7 70%); }
+  .card .ph { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px 16px 16px; }
+  .card .order { margin-top: 14px; border: 0; font: inherit; font-weight: 500; cursor: pointer; padding: 11px 20px; }
   .card h3 { font-size: 28px; color: var(--leaf); margin: 16px 0 2px; }
   .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
   .card .buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -85,8 +78,8 @@
   .what h3 { font-size: 26px; color: var(--leaf); margin-bottom: 8px; }
   .what p { margin: 0 0 20px; color: var(--muted); }
 
-  .delivery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .delivery div { border-top: 1px solid var(--leaf); padding-top: 20px; }
+  .delivery { max-width: 860px; }
+  .delivery div { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: baseline; border-top: 1px solid var(--leaf); padding: 20px 0; }
   .delivery h3 { font-size: 26px; color: var(--leaf); margin-bottom: 6px; }
   .delivery p { margin: 0; color: var(--muted); }
 
@@ -115,7 +108,7 @@
     .hero, .bgrid, .contact .wrap { grid-template-columns: 1fr; }
     .bloom { max-width: 340px; }
     .catalog { grid-template-columns: 1fr 1fr; }
-    .delivery, .quotes { grid-template-columns: 1fr; }
+    .delivery div, .quotes { grid-template-columns: 1fr; gap: 6px; }
     .budget { margin: 0 8px; border-radius: 28px; }
     section { padding: 64px 0; }
   }
@@ -148,9 +141,8 @@
   <div class="wrap hero">
     <div>
       <h1>Букет, который скажет всё за вас</h1>
-      <p>Собираем из свежих цветов в день доставки. Перед отправкой присылаем фото — если что-то не так, переделаем.</p>
+      <p>Собираем из свежих цветов в день доставки. Перед отправкой присылаем фото — если что-то не так, переделаем. Привезём за 2 часа, открытка в подарок.</p>
       <div class="actions"><a class="btn" href="#catalog">Выбрать букет</a><a class="btn soft" href="#budget">Собрать по бюджету</a></div>
-      <div class="perks"><span>Доставка за 2 часа</span><span>Фото перед отправкой</span><span>Открытка в подарок</span></div>
     </div>
     <div class="bloom" aria-hidden="true">
       <svg viewBox="0 0 200 200" id="flower">
@@ -166,13 +158,14 @@
     <div class="wrap">
       <h2>Букеты</h2>
       <p class="lead">Выберите размер — цена обновится. Состав может немного отличаться в зависимости от сезона, но стиль и гамма сохранятся.</p>
+      <!-- Фото: Unsplash, бесплатная лицензия. Замените на фото своих букетов -->
       <div class="catalog">
-        <div class="card"><div class="ph">Фото букета</div><h3>Нежность</h3><p>Пионы, эустома, эвкалипт</p><div class="buy"><div class="size" data-prices="4200,5900,8400"></div><b></b></div></div>
-        <div class="card"><div class="ph">Фото букета</div><h3>Солнечный</h3><p>Кустовые розы, ранункулюсы, мимоза</p><div class="buy"><div class="size" data-prices="3500,4900,6900"></div><b></b></div></div>
-        <div class="card"><div class="ph">Фото букета</div><h3>Сад</h3><p>Гортензия, маттиола, зелень</p><div class="buy"><div class="size" data-prices="3900,5400,7600"></div><b></b></div></div>
-        <div class="card"><div class="ph">Фото букета</div><h3>Сирень</h3><p>Сирень, тюльпаны, анемоны</p><div class="buy"><div class="size" data-prices="4500,6300,8900"></div><b></b></div></div>
-        <div class="card"><div class="ph">Фото букета</div><h3>Коралл</h3><p>Пионовидные розы, гвоздика, хлопок</p><div class="buy"><div class="size" data-prices="3800,5300,7400"></div><b></b></div></div>
-        <div class="card"><div class="ph">Фото букета</div><h3>Невеста</h3><p>Белые розы, фрезия, гипсофила</p><div class="buy"><div class="size" data-prices="4800,6700,9500"></div><b></b></div></div>
+        <div class="card"><img class="ph" src="img/1523693916903-027d144a2b7d.jpg" width="500" height="625" alt="Нежный букет в розовых тонах" loading="lazy"><h3>Нежность</h3><p>Пионы, эустома, эвкалипт</p><div class="buy"><div class="size" data-prices="4200,5900,8400"></div><b></b></div></div>
+        <div class="card"><img class="ph" src="img/1572454591674-2739f30d8c40.jpg" width="500" height="625" alt="Яркий весенний букет" loading="lazy"><h3>Солнечный</h3><p>Кустовые розы, ранункулюсы, мимоза</p><div class="buy"><div class="size" data-prices="3500,4900,6900"></div><b></b></div></div>
+        <div class="card"><img class="ph" src="img/1561181286-d3fee7d55364.jpg" width="500" height="625" alt="Розовые тюльпаны в вазе" loading="lazy"><h3>Тюльпаны</h3><p>Пионовидные тюльпаны, эвкалипт</p><div class="buy"><div class="size" data-prices="3900,5400,7600"></div><b></b></div></div>
+        <div class="card"><img class="ph" src="img/1561848355-890d054dc55a.jpg" width="500" height="625" alt="Букет из гвоздик и ромашек" loading="lazy"><h3>Персик</h3><p>Гвоздика, маттиола, ромашка</p><div class="buy"><div class="size" data-prices="4500,6300,8900"></div><b></b></div></div>
+        <div class="card"><img class="ph" src="img/1487530811176-3780de880c2d.jpg" width="500" height="625" alt="Букет из роз" loading="lazy"><h3>Коралл</h3><p>Пионовидные розы, гвоздика, хлопок</p><div class="buy"><div class="size" data-prices="3800,5300,7400"></div><b></b></div></div>
+        <div class="card"><img class="ph" src="img/1622658641558-235f26dd270b.jpg" width="500" height="625" alt="Светлая композиция из сухоцветов" loading="lazy"><h3>Пудра</h3><p>Сухоцветы, лагурус, хлопок. Стоит годами</p><div class="buy"><div class="size" data-prices="4800,6700,9500"></div><b></b></div></div>
       </div>
     </div>
   </section>
@@ -191,7 +184,7 @@
         <div class="what">
           <h3 id="whatT"></h3>
           <p id="whatP"></p>
-          <a class="btn" href="#contact">Заказать за эту сумму</a>
+          <a class="btn" href="#contact" id="budgetBtn">Заказать за эту сумму</a>
         </div>
       </div>
     </div>
@@ -265,12 +258,16 @@
   const fmt = n => n.toLocaleString("ru-RU") + " ₽";
   document.querySelectorAll(".size").forEach(box => {
     const prices = box.dataset.prices.split(",").map(Number), out = box.parentElement.querySelector("b");
+    const order = document.createElement("button");
+    order.type = "button"; order.className = "btn order"; order.textContent = "Заказать"; order.setAttribute("data-kit-form", "");
+    box.closest(".card").appendChild(order);
     ["S", "M", "L"].forEach((s, i) => {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = s; b.setAttribute("aria-label", "Размер " + s);
       b.addEventListener("click", () => {
         box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
         out.textContent = fmt(prices[i]);
+        order.setAttribute("data-kit-note", "Букет «" + box.closest(".card").querySelector("h3").textContent + "», размер " + s + ", " + fmt(prices[i]) + ". Адрес и время: ");
       });
       box.appendChild(b);
     });
@@ -291,6 +288,7 @@
     document.getElementById("moneyV").textContent = fmt(+money.value);
     document.getElementById("whatT").textContent = t[1];
     document.getElementById("whatP").textContent = t[2];
+    document.getElementById("budgetBtn").setAttribute("data-kit-note", "Букет на " + fmt(+money.value) + ". Повод, адрес и время доставки: ");
   }
   money.addEventListener("input", updateBudget);
   updateBudget();
